@@ -3,7 +3,7 @@
 
 :root {
   --ground: #eceef0; --ink: #131416; --quiet: #565b62; --line: #131416; --hair: #c3c7cc;
-  --amber: #ffb700; --on-amber: #131416;
+  --sky-top: #2f4760; --sky: #57728c; --haze: #a8bfd0; --glow: #f8e4bd; --sea: #34495a; --on-sky: #fff;
   --edge: clamp(1rem, 4vw, 3rem);
 }
 @media (prefers-color-scheme: dark) {
@@ -20,15 +20,21 @@ h1, h2, h3 { font-stretch: 125%; font-weight: 800; line-height: 1.08; letter-spa
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 0; padding: .5rem 1rem; background: var(--ink); color: var(--ground); z-index: 1; }
 
-/* The amber block: the bar, and the title of every page */
-.bar, .hero, .title { background: var(--amber); color: var(--on-amber); padding-inline: var(--edge); }
-.bar :focus-visible, .hero :focus-visible, .title :focus-visible { outline-color: var(--on-amber); }
+/* The sky: the bar, and the title of every page. Text stays on the blue; the pale horizon is below it. */
+.bar, .hero, .title { color: var(--on-sky); padding-inline: var(--edge); }
+.bar { background: var(--sky-top); }
+.hero, .title {
+  --horizon: clamp(6rem, 12vw, 9rem);
+  background: linear-gradient(var(--sky-top), var(--sky) calc(100% - var(--horizon)), #6a859c calc(100% - var(--horizon) * .78), var(--haze) calc(100% - var(--horizon) * .38), var(--glow));
+  border-bottom: .5rem solid var(--sea);
+}
+.bar :focus-visible, .hero :focus-visible, .title :focus-visible { outline-color: var(--on-sky); }
 .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem .8rem; }
 .name { font: 400 1.05rem/1.3 Michroma, Archivo, sans-serif; text-decoration: none; }
 .bar nav { display: flex; gap: 1.5rem; }
 .bar nav a { font-weight: 600; font-size: .95rem; text-decoration: none; padding-block: .3rem; }
-.bar nav a:hover, .bar nav a[aria-current] { box-shadow: 0 2px var(--on-amber); }
-.hero, .title { border-top: 1px solid var(--on-amber); padding-block: clamp(2.5rem, 8vw, 6rem) 1.5rem; }
+.bar nav a:hover, .bar nav a[aria-current] { box-shadow: 0 2px var(--on-sky); }
+.hero, .title { border-top: 1px solid rgb(255 255 255 / .35); padding-block: clamp(2.5rem, 6vw, 4.5rem) calc(var(--horizon) + .5rem); }
 .hero h1, .title h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 850; max-width: 17ch; overflow-wrap: break-word; }
 .hero p, .lede { max-width: 56ch; font-size: 1.15rem; line-height: 1.5; margin: 1.5rem 0 0; }
 .platforms { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 2rem 0 0; padding: 0; font-weight: 600; }
@@ -42,7 +48,7 @@ h1, h2, h3 { font-stretch: 125%; font-weight: 800; line-height: 1.08; letter-spa
 .posts p { margin: 0; }
 .posts h2 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
 .posts h2 + p { margin-top: .5rem; max-width: 62ch; color: var(--quiet); }
-.posts a:hover h2 { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: .16em; text-underline-offset: .14em; }
+.posts a:hover h2 { text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: .16em; text-underline-offset: .14em; }
 .when, .state { font-size: .9rem; line-height: 1.45; padding-top: .3rem; }
 .when time { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
 .when span, .state { color: var(--quiet); }
@@ -66,7 +72,7 @@ figure img { width: 100%; background: #000; }
 figure img[src$=".png"] { image-rendering: pixelated; }
 figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--quiet); }
 .stereo figcaption { display: flex; align-items: flex-start; gap: 1rem; }
-.stereo button { flex: none; font: 700 .92rem/1 Archivo, sans-serif; min-width: 7.5rem; padding: .7rem .9rem; border: 0; background: var(--amber); color: var(--on-amber); cursor: pointer; }
+.stereo button { flex: none; font: 700 .92rem/1 Archivo, sans-serif; min-width: 7.5rem; padding: .7rem .9rem; border: 0; background: var(--sea); color: var(--on-sky); cursor: pointer; }
 .eyes { position: relative; }
 .eyes .right { position: absolute; inset: 0; visibility: hidden; }
 .flipping .right { animation: flip .3s step-end infinite; }
