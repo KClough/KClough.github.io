@@ -7,7 +7,7 @@ state: Personal build, one fix in review
 tested: Anbernic RG DS Plus
 builton: { text: ship3out by hueponik, url: "https://codeberg.org/hueponik/ship3out" }
 links:
-  - { text: "Rumble setting (ship3out 4)", url: "https://codeberg.org/hueponik/ship3out/pulls/4" }
+  - { text: "Rumble, pull request 4", url: "https://codeberg.org/hueponik/ship3out/pulls/4" }
 ---
 Ship3out rebuilds WipEout 3: Special Edition for modern systems, with a Classic renderer and a sharper Remastered one. I wanted Remastered on the RG DS Plus at the screen's full 1024×768. We tried rendering at 768×576, and I ruled it out. The GPU work had to get cheaper instead.
 

@@ -1,0 +1,22 @@
+---
+title: Quake II in stereo
+date: 2026-11-15
+platform: 3ds
+summary: The 3D slider for Quake II on the 3DS, and a second eye that wandered off while you walked.
+state: In review
+tested: New 3DS and the Azahar emulator
+builton: { text: Quake2CTR by masterfeizz, url: "https://github.com/masterfeizz/Quake2CTR" }
+links:
+  - { text: "Pull request 8", url: "https://github.com/masterfeizz/Quake2CTR/pull/8" }
+---
+Quake II already had code for drawing one picture per eye, left over from stereo glasses on the PC. The 3DS port didn't use it. Now the 3D slider does, and a new setting controls how strong the effect is.
+
+As in [Quake](/quake-3ds/), the gun needed its own treatment. It's so close to the camera that each eye would see it in a different place, so it's drawn as one solid object just in front of the screen.
+
+## The wandering eye
+
+The original stereo code rebuilt the scene for each eye. Rebuilding it also moved the player's predicted position, so while you walked, the second eye was about 30 units away from where it should have been.
+
+The scene is now built once and used for both eyes. That bug affected the original stereo mode on other systems too.
+
+With the slider down, the game still draws once in the sharper 800-pixel mode, so 3D costs nothing when it's off. The change needs the stereo support we added to [picaGL](/picagl-3ds/).

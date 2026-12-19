@@ -7,7 +7,7 @@ state: In review
 tested: Retroid Pocket Flip 2
 builton: { text: OpenMinotaur by Frogacuda, url: "https://github.com/Frogacuda/OpenMinotaur" }
 links:
-  - { text: "Newer SDL (OpenMinotaur 5)", url: "https://github.com/Frogacuda/OpenMinotaur/pull/5" }
+  - { text: "Pull request 5", url: "https://github.com/Frogacuda/OpenMinotaur/pull/5" }
 ---
 OpenMinotaur brings Llamasoft's Minotaur Project games to modern systems. On my Flip 2 the sound crackled.
 

@@ -7,8 +7,7 @@ state: Port merged, camera in review
 tested: M4 Pro Mac
 builton: { text: Lightsynth Collection, url: "https://github.com/jedeyesniv-art/Lightsynth-Collection" }
 links:
-  - { text: "Mac port (1)", url: "https://github.com/jedeyesniv-art/Lightsynth-Collection/pull/1" }
-  - { text: "Lightsynth Camera (2)", url: "https://github.com/jedeyesniv-art/Lightsynth-Collection/pull/2" }
+  - { text: "Camera, pull request 2", url: "https://github.com/jedeyesniv-art/Lightsynth-Collection/pull/2" }
 image: lightsynth.jpg
 ---
 The Lightsynth Collection gathers Jeff Minter's light synthesizers from 1984 to 2005, from Psychedelia on the Commodore 64 to Neon on the Xbox 360. They play along with your music. The collection was made for Windows, and it now runs natively on Apple silicon.

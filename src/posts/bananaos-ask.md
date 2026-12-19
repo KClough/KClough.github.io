@@ -8,8 +8,7 @@ tested: Anbernic RG DS Plus
 builton: { text: BananaOS, url: "https://github.com/Bananalinux/BananaLinux" }
 image: ask-moves.png
 links:
-  - { text: "Game panel (BananaLinux 540)", url: "https://github.com/Bananalinux/BananaLinux/pull/540" }
-  - { text: "DS games (SuperDrastic 63)", url: "https://github.com/Bananalinux/SuperDrastic/pull/63" }
+  - { text: "Pull request 540", url: "https://github.com/Bananalinux/BananaLinux/pull/540" }
 ---
 When I'm stuck in a game, I reach for my phone and dig through guide sites full of ads. The RG DS Plus has a second screen with nothing much to do while a game runs on the first, so we put the help there.
 
@@ -24,6 +23,8 @@ Every question includes the game's name and system. By default it also includes 
 Ask for a character's moves and you get rows of arrows and buttons instead of "quarter circle forward". Any answer can be pinned. Pins are saved as text files for each game, so a move list you've looked up once should still be there without Wi-Fi.
 
 {% shot "ask-moves.png", "A list of Sub-Zero's special moves, each with arrows and button boxes on the right", "A move list on the second screen, from the automated tests with made-up moves." %}
+
+DS games use both screens, so they get Ask in their own menu instead. That part is in [SuperDrastic](/superdrastic/).
 
 ## Your own key
 

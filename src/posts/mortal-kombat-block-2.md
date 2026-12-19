@@ -7,7 +7,7 @@ state: Fixed in FBNeo by the maintainer
 tested: 19 versions of the arcade game
 builton: { text: FBNeo, url: "https://github.com/finalburnneo/FBNeo" }
 links:
-  - { text: "Our pull request (1134)", url: "https://github.com/libretro/FBNeo/pull/1134" }
+  - { text: "Pull request 1134", url: "https://github.com/libretro/FBNeo/pull/1134" }
   - { text: "The fix", url: "https://github.com/finalburnneo/FBNeo/commit/bd9b8c0b447dc052f44e176e70e9d5524a943b15" }
 ---
 In FBNeo, the first Mortal Kombat listed two Block buttons. They look interchangeable, but Sub-Zero's slide only works with the first. Map the second one and special moves that use Block quietly stop working.

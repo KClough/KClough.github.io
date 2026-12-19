@@ -7,8 +7,8 @@ state: In review
 tested: New 3DS
 builton: { text: DXX-3DS by Ross Meikleham, url: "https://github.com/RossMeikleham/DXX-3DS" }
 links:
-  - { text: "Controls and fixes (3)", url: "https://github.com/RossMeikleham/DXX-3DS/pull/3" }
-  - { text: "GPU and stereo 3D (5)", url: "https://github.com/RossMeikleham/DXX-3DS/pull/5" }
+  - { text: "Controls, pull request 3", url: "https://github.com/RossMeikleham/DXX-3DS/pull/3" }
+  - { text: "GPU and stereo, pull request 5", url: "https://github.com/RossMeikleham/DXX-3DS/pull/5" }
 image: descent.png
 ---
 Descent supported VR headsets in 1995, so its engine already knows how to draw the mine once for each eye. The 3DS port didn't use that. Now the 3D slider does.

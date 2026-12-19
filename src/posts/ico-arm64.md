@@ -6,8 +6,6 @@ summary: A native 64-bit ARM Linux build of the ICO PC port, made and tested on 
 state: Merged
 tested: Retroid Pocket Flip 2
 builton: { text: ico-pc by nathanialf, url: "https://github.com/nathanialf/ico-pc" }
-links:
-  - { text: "ARM64 Linux build (44)", url: "https://github.com/nathanialf/ico-pc/pull/44" }
 ---
 ico-pc turns the decompiled PlayStation 2 game into a native program. It had Windows, PC Linux and Android versions, but nothing for Linux handhelds with ARM processors. Running the PC version there means translating every instruction.
 

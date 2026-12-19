@@ -7,8 +7,8 @@ state: In review
 tested: Retroid Pocket Flip 2
 builton: { text: ROCKNIX, url: "https://github.com/ROCKNIX/distribution" }
 links:
-  - { text: "Shutdown fix (ROCKNIX 3749)", url: "https://github.com/ROCKNIX/distribution/pull/3749" }
-  - { text: "Shader presets fix (ROCKNIX 3736)", url: "https://github.com/ROCKNIX/distribution/pull/3736" }
+  - { text: "Shutdown, pull request 3749", url: "https://github.com/ROCKNIX/distribution/pull/3749" }
+  - { text: "Shaders, pull request 3736", url: "https://github.com/ROCKNIX/distribution/pull/3736" }
 ---
 I shut my Flip 2 down, or thought I had, and found it flat. We set up a small logger that wrote down the charge once a minute, and then it happened again.
 

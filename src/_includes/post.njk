@@ -10,7 +10,7 @@ layout: base.njk
   <dl class="facts">
     <div><dt>State</dt><dd>{{ state }}</dd></div>
     {% if tested %}<div><dt>Tested on</dt><dd>{{ tested }}</dd></div>{% endif %}
-    {% if builton %}<div><dt>Built on</dt><dd><a href="{{ builton.url }}">{{ builton.text }}</a></dd></div>{% endif %}
+    {% if builton %}<div><dt>Original project</dt><dd><a href="{{ builton.url }}">{{ builton.text }}</a></dd></div>{% endif %}
     {% if links %}<div><dt>Code</dt><dd>{% for l in links %}<a href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</dd></div>{% endif %}
   </dl>
   <div class="prose">

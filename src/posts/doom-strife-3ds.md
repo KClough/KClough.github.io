@@ -7,8 +7,8 @@ state: In review
 tested: New 3DS and the Azahar emulator
 builton: { text: Crispy Doom for 3DS by AlexanderV387, url: "https://github.com/AlexanderV387/crispy-doom" }
 links:
-  - { text: "Doom (1)", url: "https://github.com/AlexanderV387/crispy-doom/pull/1" }
-  - { text: "Strife (2)", url: "https://github.com/AlexanderV387/crispy-doom/pull/2" }
+  - { text: "Doom, pull request 1", url: "https://github.com/AlexanderV387/crispy-doom/pull/1" }
+  - { text: "Strife, pull request 2", url: "https://github.com/AlexanderV387/crispy-doom/pull/2" }
 image: doom-l.png
 ---
 Doom draws its world in vertical strips and isn't true 3D, but it can still be drawn from two positions. With the slider up, the port renders the view once for each eye.
