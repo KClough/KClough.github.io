@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}Kevin Clough</title>
+<meta name="description" content="{{ summary or 'Ports, patches and stereo 3D for old games.' }}">
+<meta property="og:title" content="{{ title or 'Kevin Clough' }}">
+<meta property="og:description" content="{{ summary or 'Ports, patches and stereo 3D for old games.' }}">
+{% if image %}<meta property="og:image" content="https://kclough.github.io/img/{{ image }}">{% endif %}
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Posts</a>
+    <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <h1>Ports, patches and stereo&nbsp;3D for old games</h1>
+  <p>What I've been building for the 3DS, Linux handhelds and the Mac. Each post is a short summary. Setup and build notes live with the code.</p>
+  <ul class="platforms">{% for key, name in platforms %}<li><a href="/platform/{{ key }}/">{{ name }}</a></li>{% endfor %}</ul>
+</section>
+{% set list = collections.posts %}{% include "list.njk" %}

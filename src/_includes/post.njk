@@ -1,0 +1,26 @@
+---
+layout: base.njk
+---
+<article>
+  <header class="title">
+    <p><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time> <a href="/platform/{{ platform }}/">{{ platform | platformName }}</a></p>
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ summary }}</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>{{ state }}</dd></div>
+    {% if tested %}<div><dt>Tested on</dt><dd>{{ tested }}</dd></div>{% endif %}
+    {% if builton %}<div><dt>Built on</dt><dd><a href="{{ builton.url }}">{{ builton.text }}</a></dd></div>{% endif %}
+    {% if links %}<div><dt>Code</dt><dd>{% for l in links %}<a href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</dd></div>{% endif %}
+  </dl>
+  <div class="prose">
+{{ content | safe }}
+  </div>
+</article>
+{% set newer = collections.posts | getPreviousCollectionItem(page) %}
+{% set older = collections.posts | getNextCollectionItem(page) %}
+<nav class="more" aria-label="More posts">
+  {% if newer %}<a href="{{ newer.url }}"><span>Newer</span>{{ newer.data.title }}</a>{% endif %}
+  {% if older %}<a href="{{ older.url }}"><span>Older</span>{{ older.data.title }}</a>{% endif %}
+</nav>
+<script src="/js/stereo.js" defer></script>

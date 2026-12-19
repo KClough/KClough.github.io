@@ -1,0 +1,14 @@
+<ol class="posts">
+{% for post in list %}
+  <li>
+    <a href="{{ post.url }}">
+      <p class="when"><time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time><span>{{ post.data.platform | platformName }}</span></p>
+      <div>
+        <h2>{{ post.data.title }}</h2>
+        <p>{{ post.data.summary }}</p>
+      </div>
+      <p class="state">{{ post.data.state }}</p>
+    </a>
+  </li>
+{% endfor %}
+</ol>

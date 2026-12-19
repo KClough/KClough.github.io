@@ -1,0 +1,90 @@
+@font-face { font-family: Archivo; src: url(/fonts/archivo-latin-standard-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Michroma; src: url(/fonts/michroma-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --ground: #eceef0; --ink: #131416; --quiet: #565b62; --line: #131416; --hair: #c3c7cc;
+  --amber: #ffb700; --on-amber: #131416;
+  --edge: clamp(1rem, 4vw, 3rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #121315; --ink: #eceef0; --quiet: #a0a6ae; --line: #eceef0; --hair: #363a40; }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 Archivo, "Helvetica Neue", Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-stretch: 125%; font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 0; padding: .5rem 1rem; background: var(--ink); color: var(--ground); z-index: 1; }
+
+/* The amber block: the bar, and the title of every page */
+.bar, .hero, .title { background: var(--amber); color: var(--on-amber); padding-inline: var(--edge); }
+.bar :focus-visible, .hero :focus-visible, .title :focus-visible { outline-color: var(--on-amber); }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem .8rem; }
+.name { font: 400 1.05rem/1.3 Michroma, Archivo, sans-serif; text-decoration: none; }
+.bar nav { display: flex; gap: 1.5rem; }
+.bar nav a { font-weight: 600; font-size: .95rem; text-decoration: none; padding-block: .3rem; }
+.bar nav a:hover, .bar nav a[aria-current] { box-shadow: 0 2px var(--on-amber); }
+.hero, .title { border-top: 1px solid var(--on-amber); padding-block: clamp(2.5rem, 8vw, 6rem) 1.5rem; }
+.hero h1, .title h1 { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 850; max-width: 17ch; overflow-wrap: break-word; }
+.hero p, .lede { max-width: 56ch; font-size: 1.15rem; line-height: 1.5; margin: 1.5rem 0 0; }
+.platforms { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 2rem 0 0; padding: 0; font-weight: 600; }
+.platforms a { display: inline-block; padding-block: .25rem; }
+.title > p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 1rem; font-weight: 600; font-size: .95rem; }
+
+/* Post list */
+.posts { list-style: none; margin: 0; padding: 0 var(--edge); }
+.posts li { border-bottom: 1px solid var(--hair); }
+.posts a { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 10rem; gap: .5rem 2rem; padding-block: 1.6rem; text-decoration: none; }
+.posts p { margin: 0; }
+.posts h2 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+.posts h2 + p { margin-top: .5rem; max-width: 62ch; color: var(--quiet); }
+.posts a:hover h2 { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: .16em; text-underline-offset: .14em; }
+.when, .state { font-size: .9rem; line-height: 1.45; padding-top: .3rem; }
+.when time { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+.when span, .state { color: var(--quiet); }
+
+/* Post */
+.facts { margin: 0; padding: 0 var(--edge); display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); font-size: .95rem; line-height: 1.45; }
+.facts div { padding: 1rem 2.5rem 1rem 0; max-width: 24rem; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; color: var(--quiet); }
+.facts dd a { display: block; color: var(--ink); }
+.prose { padding: 2.5rem var(--edge) 3rem; max-width: calc(68ch + 2 * var(--edge)); }
+.prose > * { margin: 0 0 1.25rem; }
+.prose h2 { font-size: 1.35rem; margin-top: 2.75rem; }
+.prose li + li { margin-top: .4rem; }
+.prose code { font-size: .92em; overflow-wrap: anywhere; }
+.prose table { border-collapse: collapse; width: 100%; font-size: .98rem; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--hair); }
+.prose th { border-color: var(--line); }
+.prose > figure { margin: 2rem 0; }
+figure img { width: 100%; background: #000; }
+figure img[src$=".png"] { image-rendering: pixelated; }
+figcaption { margin-top: .6rem; font-size: .92rem; line-height: 1.45; color: var(--quiet); }
+.stereo figcaption { display: flex; align-items: flex-start; gap: 1rem; }
+.stereo button { flex: none; font: 700 .92rem/1 Archivo, sans-serif; min-width: 7.5rem; padding: .7rem .9rem; border: 0; background: var(--amber); color: var(--on-amber); cursor: pointer; }
+.eyes { position: relative; }
+.eyes .right { position: absolute; inset: 0; visibility: hidden; }
+.flipping .right { animation: flip .3s step-end infinite; }
+@keyframes flip { 50% { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .flipping .right { animation-duration: 2s; } }
+
+.more { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); padding-inline: var(--edge); gap: 2rem; }
+.more a { padding-block: 1.25rem; font-weight: 700; font-stretch: 115%; line-height: 1.3; text-decoration: none; }
+.more a:hover { text-decoration: underline; }
+.more span { display: block; font-weight: 400; font-stretch: 100%; font-size: .9rem; color: var(--quiet); }
+footer { border-top: 1px solid var(--hair); padding: 1.25rem var(--edge) 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .9rem; color: var(--quiet); }
+footer p { margin: 0; }
+
+@media (max-width: 48rem) {
+  .posts a { grid-template-columns: minmax(0, 1fr); padding-block: 1.25rem; }
+  .when { display: flex; gap: 1rem; padding: 0; }
+  .state { padding: 0; }
+  .facts { padding-block: .75rem; }
+  .facts div { padding-block: .35rem; width: 100%; max-width: none; }
+  .stereo figcaption { flex-direction: column; gap: .6rem; }
+}

@@ -1,0 +1,12 @@
+---
+layout: base.njk
+pagination:
+  data: platforms
+  size: 1
+  alias: key
+permalink: "/platform/{{ key }}/"
+eleventyComputed:
+  title: "{{ key | platformName }}"
+---
+<section class="hero"><h1>{{ key | platformName }}</h1></section>
+{% set list = collections.posts | onPlatform(key) %}{% include "list.njk" %}

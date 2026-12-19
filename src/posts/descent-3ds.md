@@ -1,0 +1,35 @@
+---
+title: Descent on the 3DS, using a 1995 VR headset mode
+date: 2026-11-16
+platform: 3ds
+summary: GPU rendering, working controls and stereo 3D for Descent, with Descent II following.
+state: In review
+tested: New 3DS
+builton: { text: DXX-3DS by Ross Meikleham, url: "https://github.com/RossMeikleham/DXX-3DS" }
+links:
+  - { text: "Controls and fixes (3)", url: "https://github.com/RossMeikleham/DXX-3DS/pull/3" }
+  - { text: "GPU and stereo 3D (5)", url: "https://github.com/RossMeikleham/DXX-3DS/pull/5" }
+image: descent.png
+---
+Descent supported VR headsets in 1995, so its engine already knows how to draw the mine once for each eye. The 3DS port didn't use that. Now the 3D slider does.
+
+{% shot "descent.png", "A mine tunnel in Descent with yellow and black hazard stripes and a green targeting reticle", "Descent drawn by the 3DS's GPU." %}
+
+## The ship that spun on its own
+
+First, the port had to be playable. The ship slowly rolled by itself, and the cause was a good one. An unassigned mouse axis was stored as number 255, and the game used it to read past the end of a three-item list. What it found there was the lighting data, so the ship rolled according to how bright the room was.
+
+The same pull request adds:
+
+- controls for the C-stick and the extra shoulder buttons
+- a menu for saving and loading, which the 3DS had no button for
+- a touch panel with your shields, weapons and keys
+- fixes for several ways the game could hang when closed
+
+## Onto the GPU
+
+The original port drew every polygon on the processor. Doing that twice for stereo would have been too slow, so Descent now uses the GPU. On the console it's smoother than before, with 3D on or off, though I haven't measured by how much.
+
+The real hardware showed problems the emulator hid. Parts of the screen were bright green, because the emulator clears memory that the console doesn't.
+
+Descent II has the same renderer, stereo and touch panel in a branch that hasn't been submitted yet.
