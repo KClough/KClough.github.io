@@ -3,8 +3,10 @@ title: Ridge Racer Type 4, running natively on a 3DS
 date: 2026-12-19
 platform: 3ds
 summary: The PlayStation game's machine code, translated to C and running at full speed on a New 3DS, with sound and stereo 3D.
-state: Personal build
+state: Work in progress, tools available
 tested: New 3DS
+links:
+  - { text: "KClough/ridge-racer-type-4-3ds", url: "https://github.com/KClough/ridge-racer-type-4-3ds" }
 image: r4-bb-l.png
 ---
 R4 runs on a New 3DS without emulating the PlayStation's processor. A translator we wrote reads the code off the disc and turns it into plain C, which is compiled for the 3DS like any other program.
@@ -34,6 +36,6 @@ Both are confirmed fixed on the console.
 
 ## What's left
 
-With the 3D slider up, races slowed by about 10% in the last timed runs. A newer, faster build is on the console but hasn't been timed yet. Memory card saves work in the Mac build but are untested on the 3DS. A 60 fps mode is planned and not started.
+In the latest timed runs on the console, races hold full speed. Memory card saves work there too. I haven't played it from start to finish, and a 60 fps mode is planned but not started.
 
-The translated code comes straight from the game disc, so this build won't be released.
+The translated code comes straight from the game disc, so the finished build won't be released. The tools are on GitHub instead. They contain none of the game's code, and make the 3DS version from your own disc on your own computer.

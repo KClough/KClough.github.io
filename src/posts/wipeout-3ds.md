@@ -4,7 +4,7 @@ date: 2026-12-14
 platform: 3ds
 summary: phoboslab's WipEout rewrite with a new renderer for the 3DS, plus a fix for a shield with a hole in it.
 state: Work in progress, source available
-tested: Azahar emulator
+tested: New 3DS and the Azahar emulator
 builton: { text: wipeout-rewrite by phoboslab, url: "https://github.com/phoboslab/wipeout-rewrite" }
 links:
   - { text: "KClough/wipeout-rewrite, branch n3ds", url: "https://github.com/KClough/wipeout-rewrite/tree/n3ds" }
@@ -22,6 +22,6 @@ The stereo effect records one frame's drawing and plays it back once per eye. In
 
 With the cockpit view on, the shield had a gap straight ahead. This one wasn't a 3DS problem. The code meant to flip the shield's triangles to face inwards, but it swapped a corner with itself, so nothing changed and the GPU skipped them.
 
-In the emulator, races run at 60 fps. I haven't measured it on a console yet, or played it from start to finish.
+In the emulator, races run at 60 fps. It runs great on my New 3DS too, though I haven't measured the frame rate there or played it from start to finish.
 
 The source is now on GitHub, with instructions for building and running it. There's no ready-made download, and you need your own copy of the game. The original project has no license, and its author asks that the code isn't used commercially.
