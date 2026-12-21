@@ -8,8 +8,11 @@ tested: New 3DS and the Azahar emulator
 builton: { text: Quake2CTR by masterfeizz, url: "https://github.com/masterfeizz/Quake2CTR" }
 links:
   - { text: "Pull request 8", url: "https://github.com/masterfeizz/Quake2CTR/pull/8" }
+image: quake2-1.png
 ---
 Quake II already had code for drawing one picture per eye, left over from stereo glasses on the PC. The 3DS port didn't use it. Now the 3D slider does, and a new setting controls how strong the effect is.
+
+{% shots "Quake II's own demos, played back in the emulator with the slider down.", "quake2-1.png", "A soldier on a ledge under a red sky, seen over the player's gun", "quake2-2.png", "Firing the chaingun at an enemy in a dark orange hallway" %}
 
 As in [Quake](/quake-3ds/), the gun needed its own treatment. It's so close to the camera that each eye would see it in a different place, so it's drawn as one solid object just in front of the screen.
 

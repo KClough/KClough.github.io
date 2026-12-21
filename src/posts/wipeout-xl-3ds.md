@@ -26,6 +26,8 @@ That left room for extras:
 
 With all of it turned on, races ran at about 86% of full speed when we last profiled on the console. Some optimization has gone in since and hasn't been measured there.
 
+{% shot "xl-start.png", "A ship crossing the checkered start line, with a Red Bull billboard and striped pillars ahead", "The start line in widescreen, captured in the emulator." %}
+
 ## Using both screens
 
 Position, laps, checkpoint times and your weapon move to the bottom screen, along with touch buttons to change the music. The speedometer stays on top.

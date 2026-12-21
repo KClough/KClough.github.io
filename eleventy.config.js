@@ -29,6 +29,15 @@ export default function (config) {
   config.addShortcode("shot", (file, alt, caption) =>
     `<figure><img src="/img/${file}" alt="${escape(alt)}" loading="lazy"><figcaption>${caption}</figcaption></figure>`);
 
+  // {% shots "caption", "a.png", "alt text", "b.png", "alt text", ... %} shows two or three pictures as one group.
+  config.addShortcode("shots", (caption, ...files) => {
+    let images = "";
+    for (let i = 0; i < files.length; i += 2) {
+      images += `<img src="/img/${files[i]}" alt="${escape(files[i + 1])}" width="400" height="240" loading="lazy">`;
+    }
+    return `<figure class="shots"><div>${images}</div><figcaption>${caption}</figcaption></figure>`;
+  });
+
   // {% stereo "name", "alt text", "caption" %} shows img/name-l.png and img/name-r.png, the two eyes of one frame.
   config.addShortcode("stereo", (name, alt, caption) =>
     `<figure class="stereo"><div class="eyes"><img src="/img/${name}-l.png" alt="${escape(alt)}" width="400" height="240">` +

@@ -8,11 +8,13 @@ tested: New 3DS and the Azahar emulator
 builton: { text: wipeout-rewrite by phoboslab, url: "https://github.com/phoboslab/wipeout-rewrite" }
 links:
   - { text: "KClough/wipeout-rewrite, branch n3ds", url: "https://github.com/KClough/wipeout-rewrite/tree/n3ds" }
-image: wipeout-l.png
+image: wipeout-race-2.png
 ---
 Before XL and WipEout 3, we started with the 1995 original. Dominic Szablewski's wipeout-rewrite is compact C with a clean split between the game and its renderer, so the port is mostly two new files: one that draws with the 3DS's GPU, and one for sound, files and controls.
 
 {% stereo "wipeout", "The WipEout options menu with a ship turning behind the text", "The menu in both eyes. The text floats in front of the ship." %}
+
+{% shots "A race in the emulator.", "wipeout-race-2.png", "A green and yellow ship climbing between pale cliffs at night", "wipeout-race-1.png", "The ship crossing the checkered start line under a Tenka banner, with full grandstands", "wipeout-race-3.png", "The ship banking through a wide curve under the stars, past a large screen" %}
 
 ## Depth in the menus
 

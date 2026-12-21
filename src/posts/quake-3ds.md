@@ -18,6 +18,8 @@ The 3DS version of Quake already had a stereo mode, but the gun was so close to 
 
 Now both eyes agree on one solid gun. The HUD and crosshair float slightly in front of it, so they never cut into the weapon.
 
+{% shots "Flat views of the GPU version, from the emulator.", "quake-play-1.png", "Three enemies waiting at the end of a brown stone corridor, seen over a grenade launcher", "quake-play-2.png", "A metal hall with a raised walkway, seen over the shotgun" %}
+
 The pull request also adds circle pad and C-stick controls to the GPU version, which only had buttons, and plays the soundtrack from Ogg files.
 
 It needs the stereo support we added to [picaGL](/picagl-3ds/), the graphics library it draws with. [Quake II](/quake-2-3ds/) got the same treatment.

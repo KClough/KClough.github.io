@@ -32,6 +32,7 @@ image: name.png          # optional, the picture shown when the post is shared
 Pictures go in `src/img/`:
 
 - `{% shot "name.png", "alt text", "caption" %}` for one picture
+- `{% shots "caption", "a.png", "alt text", "b.png", "alt text" %}` for a group of two or three (400×240)
 - `{% stereo "name", "alt text", "caption" %}` for both eyes of a frame, from `name-l.png` and `name-r.png` (400×240)
 
 Keep setup and build instructions in each project's own README. Posts are summaries.

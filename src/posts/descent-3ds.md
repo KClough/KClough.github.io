@@ -9,7 +9,7 @@ builton: { text: DXX-3DS by Ross Meikleham, url: "https://github.com/RossMeikleh
 links:
   - { text: "Controls, pull request 3", url: "https://github.com/RossMeikleham/DXX-3DS/pull/3" }
   - { text: "GPU and stereo, pull request 5", url: "https://github.com/RossMeikleham/DXX-3DS/pull/5" }
-image: descent.png
+image: descent-1.png
 ---
 Descent supported VR headsets in 1995, so its engine already knows how to draw the mine once for each eye. The 3DS port didn't use that. Now the 3D slider does.
 
@@ -31,5 +31,7 @@ The same pull request adds:
 The original port drew every polygon on the processor. Doing that twice for stereo would have been too slow, so Descent now uses the GPU. On the console it's smoother than before, with 3D on or off, though I haven't measured by how much.
 
 The real hardware showed problems the emulator hid. Parts of the screen were bright green, because the emulator clears memory that the console doesn't.
+
+{% shots "Fights from recorded demos, played back in the emulator.", "descent-1.png", "Green plasma shots flying down a rocky mine tunnel between yellow lights", "descent-2.png", "A burst of green smart missile fragments in a dark cavern", "descent-3.png", "A robot and other lights at the far end of a mine tunnel, next to an open door" %}
 
 Descent II has the same renderer, stereo and touch panel in a branch that hasn't been submitted yet.

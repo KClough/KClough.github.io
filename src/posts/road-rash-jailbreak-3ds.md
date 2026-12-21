@@ -20,6 +20,8 @@ Races ran for minutes in the emulator. On the console, the first one crashed whi
 
 The game reads some tables of 16-bit numbers two at a time. The PlayStation's compiler always placed them where that was safe; ours didn't. The 3DS stops a program that does this, and the emulator lets it through. The build now places them the way the PlayStation did, and a special test build reports any that are left.
 
+{% shots "Two more moments from races in the emulator.", "rrj-race-1.png", "Chasing another bike on a city road, with a right-turn sign ahead", "rrj-race-2.png", "A rider passing an oncoming car on a wide road lined with shops" %}
+
 ## Floating shadows
 
 With the slider up, the shadows looked wrong. They are flat shapes drawn over the road, which is fine on a TV. In 3D each one needs a depth, and the port was guessing it from the position on screen.

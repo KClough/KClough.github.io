@@ -18,6 +18,8 @@ This is a port of ship3out, a reconstruction of WipEout 3: Special Edition, to t
 
 The game runs on the New 3DS's extra core. While it works on the next frame, the main core draws the previous one on the GPU. Depth comes from the game's own geometry calculations, so each corner of each polygon is placed properly for each eye.
 
+{% shots "A race in the emulator, at three points on the same track.", "wo3-race-1.png", "A ship leaving the start line towards a large screen showing a green robot, with a crane behind", "wo3-race-2.png", "The ship passing a stack of colored shipping containers", "wo3-race-3.png", "The ship on a dark straight at dusk with a city on the horizon" %}
+
 ## What broke on real hardware
 
 The emulator was happy well before the console was.

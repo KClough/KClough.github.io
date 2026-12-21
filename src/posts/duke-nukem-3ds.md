@@ -19,6 +19,8 @@ I played the first version on the console. The depth felt right apart from two t
 - **Walls came out further than the gun.** Standing close to one pushed it up to 35 pixels out of the screen. Anything nearer than a set distance now stops coming forward.
 - **Garbage at the left edge.** Moving each eye's picture sideways left a thin strip nobody had drawn. Each eye is now zoomed in just enough to cover it.
 
+{% shot "duke-red-light.png", "The start of Red Light District, under a glowing red and yellow ceiling, pistol in hand", "The start of the second level, Red Light District, in the emulator." %}
+
 The version with both fixes works well on my New 3DS. I haven't measured the frame rate with 3D on, or played the game from start to finish.
 
 The source is on GitHub. There's no ready-made download, and you need your own copy of the game.

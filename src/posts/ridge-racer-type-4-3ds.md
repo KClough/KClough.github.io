@@ -7,7 +7,7 @@ state: Work in progress, tools available
 tested: New 3DS
 links:
   - { text: "KClough/ridge-racer-type-4-3ds", url: "https://github.com/KClough/ridge-racer-type-4-3ds" }
-image: r4-bb-l.png
+image: r4-race-1.png
 ---
 R4 runs on a New 3DS without emulating the PlayStation's processor. A translator we wrote reads the code off the disc and turns it into plain C, which is compiled for the 3DS like any other program.
 
@@ -18,6 +18,8 @@ That was the third attempt:
 3. **Our own translator.** It drops the timing model completely. Calls into Sony's libraries go to native code where that's simpler, and the drawing goes through the graphics layer from the [WipEout XL port](/wipeout-xl-3ds/).
 
 {% stereo "r4-bb", "R4's Helter Skelter track from the driver's seat, with the rear-view mirror and speedometer", "Attempt two: both eyes of R4 in BreadBox, from an emulator on the Mac." %}
+
+{% shots "The native version in widescreen, showing the game's own demo race in the emulator.", "r4-race-1.png", "Close-up of a red and blue race car with the number 83 on its door", "r4-race-2.png", "A yellow and red car leading another through a night-time curve", "r4-race-3.png", "Two cars sweeping through a tunnel lit in orange" %}
 
 ## Getting to full speed
 
