@@ -27,6 +27,12 @@ R4 draws 30 pictures a second. The first race on the console ran at 75 to 100% o
 
 Sound then cost some of that speed back. It took a cheaper reverb, a write queue and a move to another core to recover it. Music now reads ahead from the SD card on its own thread.
 
+A later pass borrowed two lessons from the WipEout XL port. The sound mixer used to let go of its lock and grab it straight back, so the game could wait on it. It now steps aside when the game is waiting. The timing log is now written on a background thread, though writes to a large SD card can still stall for a second or two, so logging stays off for normal play.
+
+## Two screens
+
+Races fill the wide top screen, with the speedometer where the game puts it. The bottom screen shows the lap times and the course map at twice its size. A tap moves the speedometer down and back.
+
 ## Stereo
 
 Every corner of every polygon keeps the depth the game calculated for it, and each eye is drawn from that depth. Two bugs took longer than the feature itself:
@@ -38,6 +44,6 @@ Both are confirmed fixed on the console.
 
 ## What's left
 
-In the latest timed runs on the console, races hold full speed. Memory card saves work there too. I haven't played it from start to finish, and a 60 fps mode is planned but not started.
+In the latest timed runs on the console, races hold full speed. Memory card saves work there too, and a Grand Prix no longer hangs after the new-car screen: the game was asking for a file while the music still streamed, and the position moved under it. I haven't played it from start to finish, and a 60 fps mode is planned but not started.
 
 The translated code comes straight from the game disc, so the finished build won't be released. The tools are on GitHub instead. They contain none of the game's code, and make the 3DS version from your own disc on your own computer.
