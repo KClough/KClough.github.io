@@ -7,7 +7,7 @@ state: Work in progress, source available
 tested: New 3DS and the Azahar emulator
 builton: { text: Lucky & Wild Reloaded HD by LUCKYnWILD, url: "https://github.com/LUCKYnWILD/Lucky-and-Wild-Reloaded-HD" }
 links:
-  - { text: "KClough/Lucky-and-Wild-Reloaded-HD, branch steel-gunner", url: "https://github.com/KClough/Lucky-and-Wild-Reloaded-HD/tree/steel-gunner/n3ds/STEEL-GUNNER.md" }
+  - { text: "KClough/Lucky-and-Wild-Reloaded-HD, branch steel-gunner", url: "https://github.com/KClough/Lucky-and-Wild-Reloaded-HD/blob/steel-gunner/n3ds/STEEL-GUNNER.md" }
 image: steelgunner-1.png
 ---
 Steel Gunner 2, Steel Gunner and Burning Force run on the same Namco arcade board as [Lucky & Wild](/lucky-and-wild-3ds/). LUCKYnWILD's recompiler already translated that board's main processors into C, and my 3DS version already drew its graphics with the 3D slider. So these three games mostly needed what makes each of them different.

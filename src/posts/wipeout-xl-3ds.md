@@ -8,6 +8,7 @@ tested: New 3DS and the Azahar emulator
 builton: { text: wipeout-xl-rewrite by Yash Singh, url: "https://github.com/Yash-Singh1/wipeout-xl-rewrite" }
 links:
   - { text: "KClough/wipeout-xl-rewrite, branch n3ds", url: "https://github.com/KClough/wipeout-xl-rewrite/tree/n3ds" }
+  - { text: "KClough/wipeout-xl-rewrite, branch rgds (RG DS Plus)", url: "https://github.com/KClough/wipeout-xl-rewrite/tree/rgds" }
 image: xl-wide.png
 ---
 WipEout XL (2097 in Europe) now runs on the New 3DS, built from a rewrite based on the decompiled PlayStation game.
@@ -53,4 +54,10 @@ An early version let the ship pop out of the screen, which was uncomfortable. No
 
 ## On the RG DS Plus
 
-We also built it for the Anbernic RG DS Plus, where it runs well at 30 fps and double resolution. A two-screen version worked in test captures but was slow and garbled on the device, so we went back to one screen.
+We also built it for the Anbernic RG DS Plus. The first build seemed fine in the menus, but measured races ran at only 4 to 13 frames a second. The Mali graphics driver copied a whole texture, up to 32 MB, whenever the game updated one the GPU was still reading. Waiting for the GPU before each update, and only uploading what the next draw needs, fixed that. A trick from the 3DS port helped as well: the game's drawing buffers are found by address instead of by hash.
+
+It now holds a steady 30 fps at double resolution. A second entry runs at 60 fps with in-between pictures at the original resolution, with a median of 59 in test races.
+
+The two-screen layout from the 3DS works here too: the race on top, the HUD and music buttons on the bottom. Our first try with a second SDL window was slow and drew the game across both panels. This time the game drives the bottom panel itself and draws the HUD in one pass per frame. At 60 fps the bottom refreshes every other frame so the GPU keeps up.
+
+All the RG DS Plus figures come from races run unattended on autopilot, with both screens captured from the device. Nobody has played the two-screen build by hand yet, and tapping the music buttons is untested.
