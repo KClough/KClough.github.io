@@ -4,7 +4,7 @@ date: 2026-12-22
 platform: 3ds
 summary: Three more Namco arcade games on the code from my Lucky & Wild port, with stereo 3D and touch-screen aiming.
 state: Work in progress, source available
-tested: New 3DS and the Azahar emulator
+tested: Azahar emulator, not properly tested on the New 3DS yet
 builton: { text: Lucky & Wild Reloaded HD by LUCKYnWILD, url: "https://github.com/LUCKYnWILD/Lucky-and-Wild-Reloaded-HD" }
 links:
   - { text: "KClough/Lucky-and-Wild-Reloaded-HD, branch steel-gunner", url: "https://github.com/KClough/Lucky-and-Wild-Reloaded-HD/blob/steel-gunner/n3ds/STEEL-GUNNER.md" }
@@ -36,6 +36,6 @@ The arcade board has no 3D models: everything is a flat picture drawn bigger as 
 
 ## On the console
 
-All three run on my New 3DS. I haven't played any of them to the end. They're one player only.
+All three work in the emulator, but I haven't properly tested them on my New 3DS yet, so expect rough edges. They're one player only.
 
 There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM sets, and you build it yourself. Burning Force also needs the `ordyne` set, for a table of sprite sizes. The original 3DS is too slow.
