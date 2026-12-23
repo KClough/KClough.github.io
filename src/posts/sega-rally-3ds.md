@@ -38,4 +38,4 @@ It runs at full speed on my New 3DS with stereo, widescreen and smoothed edges a
 
 The newest parts have only been checked in the emulator so far: a menu for choosing the region and difficulty, using the C-stick as a gradual gas and brake pedal, and sharper textures.
 
-There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM set, and you build it yourself. The original 3DS is too slow.
+There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM set, and you build it yourself. I haven't tested it on an original 3DS.

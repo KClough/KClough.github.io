@@ -3,7 +3,7 @@ title: Why my handheld kept going flat
 date: 2026-12-12
 platform: linux-handhelds
 summary: A Retroid Pocket Flip 2 that never shut down if you closed it while it was charging.
-state: In review
+state: Merged
 tested: Retroid Pocket Flip 2
 builton: { text: ROCKNIX, url: "https://github.com/ROCKNIX/distribution" }
 links:

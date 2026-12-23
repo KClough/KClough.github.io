@@ -9,6 +9,6 @@ builton: { text: MarathonTrilogy3DS by benny04131985-lab, url: "https://github.c
 ---
 ZPC came out in 1996 and runs on a modified version of the Marathon 2 engine. There's already a 3DS port of the Marathon trilogy, so most of the work for ZPC was done.
 
-One build option now turns that port into a ZPC player. It skips the menu that picks between the three Marathon games, loads ZPC's files from their own folder, and has its own name and icon. Without the option, the trilogy builds exactly as before.
+One build option now turns that port into a ZPC player. It skips the menu that picks between the three Marathon games, loads ZPC's files from their own folder, and has its own name and icon. Without the option, the trilogy should build exactly as before.
 
 Some gaps are known. ZPC stores its skies in a format the engine doesn't read, so they may be missing or wrong, and the bottom screen still shows Marathon 2's artwork.

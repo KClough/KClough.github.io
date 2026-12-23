@@ -27,8 +27,8 @@ The emulator was happy well before the console was.
 - **Missing track and HUD.** Textures were cached in blocks that were too large. The cache ran out and thousands of polygons a second were dropped. Smaller blocks fixed it.
 - **Flickering depth.** A quarter of the depth lookups were missing because newer entries overwrote older ones.
 - **A five-second freeze.** The likely cause was writing a log line to the SD card. Logging and CD audio now have threads of their own.
-- **4× anti-aliasing hangs the console's GPU** on the first frame, so 2× is the default.
+- **4× anti-aliasing hung my console's GPU** on the first frame, so 2× is the default.
 
-In a profiled race on the console it ran at the PAL version's full speed.
+In a profiled race on the console it ran at the PAL version's full speed. The intro movies don't play at full speed there yet. I haven't gone through every track, or tested it on an original 3DS.
 
 You need the European disc of WipEout 3: Special Edition, as a CUE and BIN. CHD images don't open on the 3DS yet.

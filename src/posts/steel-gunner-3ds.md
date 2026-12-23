@@ -28,7 +28,7 @@ The first Steel Gunner and Burning Force use an older input chip than Lucky & Wi
 
 Burning Force was silent on the console. Shortly after starting, it releases the sound processor and expects an answer within about two frames, or it holds the sound processor off for good. The 3DS port runs sound one frame behind, on a second core, so the answer came too late. Now sound runs in step with the game on the main core for the first ten seconds, then moves to the second core.
 
-Burning Force's sea is a single layer whose colours rotate every frame. Decoding it again each frame cost too much, so each patch of the layer remembers which colours it uses and is recoloured in place. That roughly halved the time to draw a picture.
+Burning Force's sea is a single layer whose colours rotate every frame. Decoding it again each frame cost too much, so each patch of the layer remembers which colours it uses and is recoloured in place. In testing off the console, that roughly halved the time to draw a picture.
 
 ## Depth
 
@@ -38,4 +38,4 @@ The arcade board has no 3D models: everything is a flat picture drawn bigger as 
 
 I've played these on my New 3DS, but none of them to the end. They're one player only.
 
-There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM sets, and you build it yourself. Burning Force also needs the `ordyne` set, for a table of sprite sizes. The original 3DS is too slow.
+There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM sets, and you build it yourself. Burning Force also needs the `ordyne` set, for a table of sprite sizes. I haven't tested on an original 3DS.

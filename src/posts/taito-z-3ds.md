@@ -27,6 +27,6 @@ In the emulator at the clock speed I use as a stand-in for the console, Chase H.
 
 ## On the console
 
-All three run on my New 3DS. I haven't played them to the end.
+All three run on my New 3DS, and Chase H.Q. and S.C.I. run great. I haven't measured their frame rates there or played them to the end. In Night Striker, buildings behind a sloping road can still show, and I don't know whether the arcade did the same.
 
-There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own `chasehq`, `nightstr` or `sci` ROM set, and you build it yourself. The original 3DS is too slow.
+There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own `chasehq`, `nightstr` or `sci` ROM set, and you build it yourself. I haven't tested on an original 3DS.

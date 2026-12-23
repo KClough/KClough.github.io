@@ -34,4 +34,4 @@ The same exact positions stop the textures from bending and wobbling as they did
 
 Races average about 40 fps on the console, and range from 28 to 56. The log shows why: the processor core that prepares the drawing and the graphics chip mostly take turns. Getting them to work at the same time is the next job.
 
-It isn't finished. Saving, sleep mode and going through every race type still need testing on the console, and multiplayer hasn't been tried. You need a New 3DS and your own disc image of the US version, and for now you have to build it yourself.
+It isn't finished. Saving, sleep mode and going through every race type still need testing on the console, and multiplayer hasn't been tried. It's made for the New 3DS, and I haven't tested it on an original 3DS. You need your own disc image of the US version, and for now you have to build it yourself.

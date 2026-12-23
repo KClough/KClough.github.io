@@ -11,4 +11,4 @@ ico-pc turns the decompiled PlayStation 2 game into a native program. It had Win
 
 Most of the work was in the tools, not the game. Microsoft's shader compiler has no ARM Linux download, so the build compiles it from source. All 54 shaders it produces are byte-for-byte the same as the PC build's.
 
-On the Flip 2 it plays at double resolution, with sound and the gamepad working. The project now builds the ARM version automatically, so it won't quietly break.
+On the Flip 2 it plays at double resolution, with sound and the gamepad working. The project now builds the ARM version automatically, so a change that breaks it should show up.

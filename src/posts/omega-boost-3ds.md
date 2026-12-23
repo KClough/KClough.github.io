@@ -27,12 +27,12 @@ Each corner the game sends through the PlayStation's geometry chip gets its real
 
 ## Wider, and save states
 
-Stages fill the whole width of the 3DS screen. The game draws more on each side, and the energy bars and score move out to the edges. The game also skips effects it thinks are off the screen, so those checks are widened as the code is translated, or explosions at the sides would vanish.
+Stages fill the whole width of the 3DS screen. The game draws more on each side, and the energy bars and score move out to the edges. The game also skips effects it thinks are off the screen, so those checks are widened as the code is translated. I think they were why explosions looked broken at the sides.
 
 A button on the bottom screen opens three save state slots, drawn in the game's own HUD style with its own font.
 
 ## On the console
 
-It runs very well on my New 3DS, and the 3D is close to right. I haven't measured the frame rate on the console yet; stages are meant to run at 30 pictures a second. I've mostly played the first stage. I haven't played it to the end, and saving to the memory card is untested.
+It runs very well on my New 3DS, and the 3D is close to right. I haven't measured the frame rate on the console yet; stages are meant to run at 30 pictures a second. I've mostly played the first stage. I haven't played it to the end, saving to the memory card is untested, and I've only confirmed the save states in the emulator.
 
-There's no ready-made download, because it would contain code made from the disc. You need your own copy of the US version, and you build it yourself. The original 3DS is too slow.
+There's no ready-made download, because it would contain code made from the disc. You need your own copy of the US version, and you build it yourself. I haven't tested it on an original 3DS.

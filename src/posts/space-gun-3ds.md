@@ -31,4 +31,4 @@ The translated code gives the same memory, frame for frame, as a plain 68000 int
 
 It plays well on my New 3DS. I haven't played it to the end, and only one player is supported on the 3DS.
 
-There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own `spacegun` ROM set, and you build it yourself. The original 3DS is too slow.
+There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own `spacegun` ROM set, and you build it yourself. I haven't tested it on an original 3DS.

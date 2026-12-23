@@ -28,7 +28,7 @@ The same pull request adds:
 
 ## Onto the GPU
 
-The original port drew every polygon on the processor. Doing that twice for stereo would have been too slow, so Descent now uses the GPU. On the console it's smoother than before, with 3D on or off, though I haven't measured by how much.
+The original port drew every polygon on the processor. I expected doing that twice for stereo to be too slow, so Descent now uses the GPU. On the console it's smoother than before, with 3D on or off, though I haven't measured by how much.
 
 The real hardware showed problems the emulator hid. Parts of the screen were bright green, because the emulator clears memory that the console doesn't.
 

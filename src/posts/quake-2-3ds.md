@@ -20,6 +20,6 @@ As in [Quake](/quake-3ds/), the gun needed its own treatment. It's so close to t
 
 The original stereo code rebuilt the scene for each eye. Rebuilding it also moved the player's predicted position, so while you walked, the second eye was about 30 units away from where it should have been.
 
-The scene is now built once and used for both eyes. That bug affected the original stereo mode on other systems too.
+The scene is now built once and used for both eyes. The bug is in the original stereo code, so it probably affected other systems too.
 
-With the slider down, the game still draws once in the sharper 800-pixel mode, so 3D costs nothing when it's off. The change needs the stereo support we added to [picaGL](/picagl-3ds/).
+With the slider down, the game still draws once in the sharper 800-pixel mode, so having the option shouldn't slow it down. The change needs the stereo support we added to [picaGL](/picagl-3ds/).
