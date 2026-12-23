@@ -26,7 +26,7 @@ The first version replayed the PlayStation's own drawing commands. It worked, bu
 
 This is the European version, which updates 25 times a second. Speeding it up to 30 would make the game itself 20% faster. Instead, the game keeps its own pace and the 3DS draws pictures in between its steps.
 
-On my New 3DS XL that gives up to 30 pictures a second. With the slider up, busy parts of a track drop to about 25, but the game keeps its speed.
+On my New 3DS XL, my longest measured race in 3D averaged about 29 pictures a second. It isn't a locked 30 yet: busy spots can dip to about 25, with the slider up or down. The game itself keeps its speed.
 
 ## The movies
 
