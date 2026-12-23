@@ -8,6 +8,7 @@ tested: New 3DS and the Azahar emulator
 builton: { text: EDuke32 for 3DS by AlexanderV387, url: "https://github.com/AlexanderV387/NBlood" }
 links:
   - { text: "KClough/NBlood, branch stereo-3d", url: "https://github.com/KClough/NBlood/tree/stereo-3d" }
+  - { text: "Stereo 3D, pull request 1", url: "https://github.com/AlexanderV387/NBlood/pull/1" }
 image: duke-l.png
 ---
 This is the same idea as [Descent](/descent-3ds/) and [Quake](/quake-3ds/), applied to the 3DS version of Duke Nukem 3D. With the slider up, the rooms are drawn once for each eye and the HUD stays flat on the screen.
