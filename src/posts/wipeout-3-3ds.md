@@ -3,11 +3,12 @@ title: WipEout 3 on the 3DS
 date: 2026-12-16
 platform: 3ds
 summary: A New 3DS port of the ship3out reconstruction, with the 3D slider controlling real depth.
-state: Playable, source available
+state: Playable, download available
 tested: New 3DS XL and the Azahar emulator
 builton: { text: ship3out by hueponik, url: "https://codeberg.org/hueponik/ship3out" }
 links:
   - { text: "KClough/ship3out, branch n3ds", url: "https://github.com/KClough/ship3out" }
+  - { text: "Download (.3dsx)", url: "https://github.com/KClough/ship3out/releases" }
 image: wo3-l.png
 ---
 This is a port of ship3out, a reconstruction of WipEout 3: Special Edition, to the New 3DS. It's the third WipEout we've brought to the console, after [the original](/wipeout-3ds/) and [XL](/wipeout-xl-3ds/).
@@ -53,4 +54,4 @@ The emulator was happy well before the console was.
 
 I haven't gone through every track, or tested it on an original 3DS.
 
-You need the European disc of WipEout 3: Special Edition, as a CUE and BIN. CHD images don't open on the 3DS yet.
+There's a ready-made .3dsx on the [Releases page](https://github.com/KClough/ship3out/releases), built by GitHub. You need the European disc of WipEout 3: Special Edition, as a CUE and BIN. CHD images don't open on the 3DS yet. The release notes say where the files go, and how to convert the movies so they play at full speed.
