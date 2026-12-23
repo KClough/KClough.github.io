@@ -3,11 +3,12 @@ title: The first WipEout on the 3DS
 date: 2026-12-14
 platform: 3ds
 summary: phoboslab's WipEout rewrite with a new renderer for the 3DS, at 60 fps with the 3D slider up.
-state: Work in progress, source available
+state: Work in progress, download available
 tested: New 3DS and the Azahar emulator
 builton: { text: wipeout-rewrite by phoboslab, url: "https://github.com/phoboslab/wipeout-rewrite" }
 links:
   - { text: "KClough/wipeout-rewrite, branch n3ds", url: "https://github.com/KClough/wipeout-rewrite/tree/n3ds" }
+  - { text: "Download (.3dsx)", url: "https://github.com/KClough/wipeout-rewrite/releases" }
 image: wipeout-terramax.jpg
 ---
 Before XL and WipEout 3, we started with the 1995 original. Dominic Szablewski's wipeout-rewrite is compact C with a clean split between the game and its renderer, so the port is mostly two new files: one that draws with the 3DS's GPU, and one for sound, files and controls.
@@ -42,4 +43,4 @@ Each race starts a random track. If you pick one, it lasts until that race ends.
 
 ## Try it
 
-I haven't played it from start to finish. The source is on GitHub, with instructions for building and running it. There's no ready-made download yet, but GitHub now builds it on Linux, so you no longer need a Mac like mine. You do need your own copy of the game. The original project has no license, and its author asks that the code isn't used commercially.
+I haven't played it from start to finish. There's a ready-made .3dsx on the [Releases page](https://github.com/KClough/wipeout-rewrite/releases), so you don't have to build anything. You do need your own copy of the game, and the [instructions](https://github.com/KClough/wipeout-rewrite/blob/n3ds/src/n3ds/README.md#running-it) list the files and where they go. The original project has no license, and its author asks that the code isn't used commercially.
