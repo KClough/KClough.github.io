@@ -3,10 +3,12 @@ title: Descent on the 3DS, using a 1995 VR headset mode
 date: 2026-11-16
 platform: 3ds
 summary: GPU rendering, working controls and stereo 3D for Descent, with Descent II following.
-state: In review
+state: Work in progress, download available
 tested: New 3DS
 builton: { text: DXX-3DS by Ross Meikleham, url: "https://github.com/RossMeikleham/DXX-3DS" }
 links:
+  - { text: "KClough/DXX-3DS, branch n3ds", url: "https://github.com/KClough/DXX-3DS/tree/n3ds" }
+  - { text: "Download (.3dsx)", url: "https://github.com/KClough/DXX-3DS/releases" }
   - { text: "Controls, pull request 3", url: "https://github.com/RossMeikleham/DXX-3DS/pull/3" }
   - { text: "GPU and stereo, pull request 5", url: "https://github.com/RossMeikleham/DXX-3DS/pull/5" }
 image: descent-1.png
@@ -34,4 +36,8 @@ The real hardware showed problems the emulator hid. Parts of the screen were bri
 
 {% shots "Fights from recorded demos, played back in the emulator.", "descent-1.png", "Green plasma shots flying down a rocky mine tunnel between yellow lights", "descent-2.png", "A burst of green smart missile fragments in a dark cavern", "descent-3.png", "A robot and other lights at the far end of a mine tunnel, next to an open door" %}
 
-Descent II has the same renderer, stereo and touch panel in a branch that hasn't been submitted yet.
+Descent II has the same renderer, stereo and a touch panel with weapon icons and Guide-Bot commands.
+
+## Try it
+
+The pull requests haven't been merged, and the original project hasn't changed since 2018, so there are now ready-made .3dsx files for both games on the [Releases page](https://github.com/KClough/DXX-3DS/releases) of my fork. They need a New 3DS and the data files from your own copy of each game; the release notes say where they go. Both games have run in 3D on the console. Descent II's touch panel has only been checked in the emulator, and I haven't played either game from start to finish.
