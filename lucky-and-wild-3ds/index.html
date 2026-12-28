@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky &amp; Wild on the 3DS | Kevin Clough</title>
+<meta name="description" content="Namco&#39;s 1993 driving and shooting arcade game, recompiled for the New 3DS, with a real sense of depth beyond the windshield.">
+<meta property="og:title" content="Lucky &amp; Wild on the 3DS">
+<meta property="og:description" content="Namco&#39;s 1993 driving and shooting arcade game, recompiled for the New 3DS, with a real sense of depth beyond the windshield.">
+<meta property="og:image" content="https://kclough.github.io/img/luckywild-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-21">December 21, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Lucky &amp; Wild on the 3DS</h1>
+    <p class="lede">Namco&#39;s 1993 driving and shooting arcade game, recompiled for the New 3DS, with a real sense of depth beyond the windshield.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/LUCKYnWILD/Lucky-and-Wild-Reloaded-HD">Lucky &amp; Wild Reloaded HD by LUCKYnWILD</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/Lucky-and-Wild-Reloaded-HD/tree/n3ds/n3ds">KClough/Lucky-and-Wild-Reloaded-HD, branch n3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>In the arcade, one player steered and shot while a second player just shot. LUCKYnWILD's project translates the game's code into C and runs it on Windows. I added a New 3DS version with its own renderer and the 3D slider. You steer with the Circle Pad and shoot by touching the bottom screen.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/luckywild-l.png" alt="A city street seen over a red dashboard, with a black convertible ahead under a round gun sight and trees and shops on both sides" width="400" height="240"><img class="right" src="/img/luckywild-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of a chase, captured in the emulator.</span></figcaption></figure>
+<h2>Depth from a flat game</h2>
+<p>The arcade board has no 3D models. The road is a stack of flat lines, and every car, tree and building is a flat picture drawn larger as it gets closer.</p>
+<p>The road turned out to be the key. The board zooms each line of it to match its distance, so the exact depth was already there. For everything else, I had a bot play the game and compared the size of each picture with the road under its feet. That gave a table of real sizes for about 400 kinds of object, and the size on screen then says how far away each one is.</p>
+<p>The dashboard, mirror and score stay level with the screen, and the world sits behind them. The gun sight moves to the depth of whatever it points at, because otherwise you'd see it double.</p>
+<figure class="shots"><div><img src="/img/luckywild-1.png" alt="A black car and a helicopter ahead on a city street, with bombs coming down on parachutes" width="400" height="240" loading="lazy"><img src="/img/luckywild-2.png" alt="A neon-lit theater at night, with a gunman tumbling off a black car" width="400" height="240" loading="lazy"><img src="/img/luckywild-3.png" alt="Red rock walls on both sides of a desert valley under an orange sky" width="400" height="240" loading="lazy"></div><figcaption>Three of the stages, running in the emulator.</figcaption></figure>
+<h2>Too many pixels</h2>
+<p>The first version ran at full speed in the emulator, which can't tell you how fast the real graphics chip is. On the console it dropped about one picture in seven, even in 2D.</p>
+<p>The game stacks up to six full-screen layers, and most of each one is empty or hidden behind the dashboard. I was drawing all of it, about eight screens' worth of pixels for every picture. Leaving out what you can't see brought that down to about three.</p>
+<h2>On the console</h2>
+<p>It works great on my New 3DS. In a two-and-a-half-minute session, nearly all of it in 3D, the game held the arcade's pace (within about 1%) the whole time and showed 98% of its pictures while driving. The busiest five seconds dropped about one picture in six. The first version dropped nearly that many in ordinary 2D driving.</p>
+<p>I had hoped to draw both eyes at double width and smooth them down, as the 2D picture is. That was too much for the graphics chip, so the game switched to its lighter 3D mode within the first ten seconds. In 3D, the edges are a little rougher than in 2D.</p>
+<p>I haven't played it from start to finish on the console, and it's one player only.</p>
+<p>The same code now also builds three more games for this arcade board: <a href="/steel-gunner-3ds/">Steel Gunner 2, Steel Gunner and Burning Force</a>.</p>
+<p>There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM set, and you build it yourself. I haven't tested it on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/super-chase-3ds/"><span>Newer</span>Super Chase on the 3DS</a>
+  <a href="/sega-rally-3ds/"><span>Older</span>Sega Rally on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

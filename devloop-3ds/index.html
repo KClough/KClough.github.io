@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing on a real 3DS without touching it | Kevin Clough</title>
+<meta name="description" content="Dev Loop sends a build to my 3DS over Wi-Fi, starts it, waits for it to finish and brings back the log. It&#39;s now open source.">
+<meta property="og:title" content="Testing on a real 3DS without touching it">
+<meta property="og:description" content="Dev Loop sends a build to my 3DS over Wi-Fi, starts it, waits for it to finish and brings back the log. It&#39;s now open source.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Testing on a real 3DS without touching it</h1>
+    <p class="lede">Dev Loop sends a build to my 3DS over Wi-Fi, starts it, waits for it to finish and brings back the log. It&#39;s now open source.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>First version, open source (MIT)</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/devloop-3ds">Source and setup</a><a href="https://github.com/KClough/devloop-3ds/tree/main/skills/devloop-3ds">Skill for coding agents</a><a href="https://github.com/KClough/devloop-3ds/releases">Downloads</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>An emulator tells me whether a 3DS port works. It doesn't tell me how fast it is. For that I need the real console, and until this week I was the slow part.</p>
+<p>Every test went the same way: copy the build over, find it in the Homebrew Launcher, play the same stretch of the game, quit, and copy the log back. Then change one thing and do it again.</p>
+<p><a href="/sega-rally-3ds/">Sega Rally</a> is where that stopped being good enough. It was missing its time limit by less than a millisecond per picture on the console, and tuning something that small takes a lot of tries.</p>
+<h2>One command</h2>
+<p>Dev Loop is a small program that stays open on the 3DS, plus a script on the computer.</p>
+<pre><code>$ ./devloop.py play build/game-test.3dsx /3ds/game-test.3dsx \
+      --put script.txt=/3ds/game/test.txt --get /3ds/game/log.txt=log.txt
+sent /3ds/game-test.3dsx: 3284144 bytes, 903 KB/s
+sent /3ds/game/test.txt: 241 bytes, 1 KB/s
+started /3ds/game-test.3dsx
+back after 97 s
+fetched log.txt
+</code></pre>
+<p>The game reads the script, plays itself, writes down how long each picture took and exits. Then the 3DS goes back to Dev Loop, ready for the next build.</p>
+<p>Coming back is the part that makes it a loop. Luma3DS, the custom firmware, lets a program choose what the console starts next. So a test build makes one call when it starts, asking for Dev Loop. That's the only thing you have to add, as long as your program can run by itself and exit.</p>
+<h2>A day with Bulk Slash</h2>
+<p>Today I used it on <a href="/bulk-slash/">Bulk Slash</a>, and it made a huge difference. Between 1:39 and 4:59 in the afternoon, the 3DS went through at least 25 scripted runs of about a minute and a half each. They covered the opening of all seven stages.</p>
+<p>I didn't have to carry a single one of those builds. Claude Code could change the code, run it on the console and read the result, while I spent my time on what a log can't tell me: how the game feels, how it sounds and whether the 3D is comfortable.</p>
+<p>It can also install a CIA, the kind of package that puts a game on the HOME Menu, without going through an installer on the 3DS. For Bulk Slash that took 8 seconds, including the transfer.</p>
+<h2>Making it safe to share</h2>
+<p>My own version had a secret key built into the program, so that only my computer could use it. That's no good for a public download, where everyone would get the same key.</p>
+<p>Now the 3DS makes its own random pairing code the first time it starts. You type it on the computer once.</p>
+<p>Installing is switched off until you say which title IDs are yours. It replaces the old version without asking, and I don't want it anywhere near the games you own.</p>
+<p>Nothing is encrypted, so use it on your home network and close it when you're done.</p>
+<h2>A skill for coding agents</h2>
+<p>The repo also has <a href="https://github.com/KClough/devloop-3ds/tree/main/skills/devloop-3ds">a skill</a> that teaches a coding agent how to use all this. It holds what we learned along the way: how to make a build that tests itself, how to get timings you can trust, and how to look after a console that belongs to someone else. There's a small template to start from.</p>
+<p>To see whether it was enough, a fresh agent got only the skill and the repo, and had to time a 1 MB memory copy on my New 3DS. Its program worked the first time: about 2.3 milliseconds with the New 3DS's faster mode on, and 9.9 with it off. It also came back with a list of what the skill had left out, starting with how to compile anything. Those gaps are filled now, but no fresh agent has tried the new version yet.</p>
+<p>It's written for Claude Code, but it's plain Markdown, so other agents can read it too.</p>
+<h2>What it can't do</h2>
+<p>If a build freezes, you still have to restart the console yourself. And if you only want to send a program and start it, devkitPro's <code>3dslink</code> already does that.</p>
+<h2>What's been tested</h2>
+<p>The public version ran on my New 3DS today: pairing, sending and fetching files, the full loop, and installing a CIA over the copy that was already there. Installing a game that isn't on the console yet has only been tested in the emulator. The 25 Bulk Slash runs used my earlier version, and one short run since then used the public one.</p>
+<p>I haven't tried it on an original 3DS, and I've only used it from a Mac.</p>
+<p>GitHub builds the downloads from the source, and it's all under the MIT license. If something doesn't work, please <a href="https://github.com/KClough/devloop-3ds/issues">open an issue</a>.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/quake-3-3ds/"><span>Newer</span>Quake III Arena in stereo</a>
+  <a href="/capcom-fighters-rg-ds-plus/"><span>Older</span>Three Capcom crossover fighters on the RG DS Plus</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

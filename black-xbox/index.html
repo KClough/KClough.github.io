@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black: sound that adapts | Kevin Clough</title>
+<meta name="description" content="Reporting a sound queue that ran dry on ARM handhelds, and getting a better fix than mine.">
+<meta property="og:title" content="Black: sound that adapts">
+<meta property="og:description" content="Reporting a sound queue that ran dry on ARM handhelds, and getting a better fix than mine.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-10-16">October 16, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>Black: sound that adapts</h1>
+    <p class="lede">Reporting a sound queue that ran dry on ARM handhelds, and getting a better fix than mine.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Fixed by the author</dd></div>
+    <div><dt>Tested on</dt><dd>Retroid Pocket Flip 2</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/TGP482/BLACK-XBERecomp">BLACK-XBERecomp by TGP482</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/TGP482/BLACK-XBERecomp/pull/24">Pull request 24</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Black, the 2006 shooter, has been recompiled from its Xbox version by the same author as <a href="/splinter-cell-double-agent/">Splinter Cell: Double Agent</a>. It shares the sound code, and it shared the problem: with only 30 milliseconds of sound queued, it crackled on the Flip 2.</p>
+<p>I sent the same change, a fixed queue of 100 milliseconds. The catch is that everyone gets the extra delay, even on a PC that never needed it.</p>
+<p>The author wrote something smarter. The queue starts at 30 milliseconds and grows, up to 100, only when the sound actually runs out. My pull request was closed in favor of that.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/marathon-zpc-3ds/"><span>Newer</span>ZPC, a forgotten Marathon game, on the 3DS</a>
+  <a href="/splinter-cell-double-agent/"><span>Older</span>Splinter Cell: Double Agent without the crackle</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

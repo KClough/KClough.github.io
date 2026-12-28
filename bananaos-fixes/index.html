@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small fixes to BananaOS | Kevin Clough</title>
+<meta name="description" content="Per-system screen filters, games that kept playing with the lid shut, and updates from a fork.">
+<meta property="og:title" content="Small fixes to BananaOS">
+<meta property="og:description" content="Per-system screen filters, games that kept playing with the lid shut, and updates from a fork.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-12">December 12, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>Small fixes to BananaOS</h1>
+    <p class="lede">Per-system screen filters, games that kept playing with the lid shut, and updates from a fork.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Merged</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a></dd></div>
+    
+  </dl>
+  <div class="prose">
+<p>BananaOS is a light Linux system for Anbernic's two-screen handhelds. These are changes I wanted on my own RG DS Plus and sent back.</p>
+<ul>
+<li><strong>The right screen filter for each system.</strong> The filter was one setting for everything, so a Game Boy and a Super Nintendo had to look the same. The new &quot;Display appropriate&quot; choice gives handheld games an LCD look and console games a CRT look.</li>
+<li><strong>Games that didn't pause.</strong> With the lid shut on the charger, AM2R's music kept playing. Sleep was pausing the script that started the game, and not the game itself.</li>
+<li><strong>A dark bottom screen.</strong> The system turned off the bottom screen's light for every ported game, even ones that draw on it. It now checks once a second whether the game is using that screen.</li>
+<li><strong>Updates from a fork.</strong> One line in the settings file points the updater at another GitHub repository. My handheld can now install my own builds from the normal Updates page.</li>
+</ul>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/lightsynth-mac/"><span>Newer</span>Jeff Minter&#39;s light synths on the Mac</a>
+  <a href="/flip-2-battery/"><span>Older</span>Why my handheld kept going flat</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WipEout XL on the 3DS | Kevin Clough</title>
+<meta name="description" content="A steady 30 fps with stereo 3D, widescreen, smooth textures and a race display on the bottom screen.">
+<meta property="og:title" content="WipEout XL on the 3DS">
+<meta property="og:description" content="A steady 30 fps with stereo 3D, widescreen, smooth textures and a race display on the bottom screen.">
+<meta property="og:image" content="https://kclough.github.io/img/xl-wide.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-15">December 15, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>WipEout XL on the 3DS</h1>
+    <p class="lede">A steady 30 fps with stereo 3D, widescreen, smooth textures and a race display on the bottom screen.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Playable, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Yash-Singh1/wipeout-xl-rewrite">wipeout-xl-rewrite by Yash Singh</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/wipeout-xl-rewrite/tree/n3ds">KClough/wipeout-xl-rewrite, branch n3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>WipEout XL (2097 in Europe) now runs on the New 3DS, built from a rewrite based on the decompiled PlayStation game.</p>
+<figure><img src="/img/xl-wide.png" alt="A ship on a banked track in WipEout XL, filling the wide 3DS screen" loading="lazy"><figcaption>The top screen in widescreen, with the speedometer moved to the corner.</figcaption></figure>
+<h2>From software to the GPU</h2>
+<p>The first version drew everything on the processor and reached about 60 to 65% of full speed on the console. Moving the drawing to the 3DS's GPU brought the test track to about 95%. Moving it again, to a second core, made the flat picture full speed.</p>
+<p>That left room for extras:</p>
+<ul>
+<li><strong>Widescreen.</strong> The game only lists scenery for a 4:3 view, so the extra columns had gaps. The port gathers objects from nearby track sections to fill them.</li>
+<li><strong>Straight textures.</strong> The PlayStation bends textures on large polygons. With real depth available, the port corrects that, with no measurable cost on the console.</li>
+<li><strong>Smoother edges and filtered textures</strong>, which you can switch by tapping the bottom screen.</li>
+</ul>
+<p>With all of it turned on, and the 3D slider up, races first ran at about 85% of full speed on the console.</p>
+<figure><img src="/img/xl-start.png" alt="A ship crossing the checkered start line, with a Red Bull billboard and striped pillars ahead" loading="lazy"><figcaption>The start line in widescreen, captured in the emulator.</figcaption></figure>
+<h2>Getting to a steady 30</h2>
+<p>The game draws 30 pictures a second, and I had thought the port was close enough. Measured on the console with the 3D slider up, it managed about 25, and the heavy parts, like tunnels, felt it. So each change below was checked with a race on the console and a profile of where each second went.</p>
+<ul>
+<li><strong>Fewer, bigger draws.</strong> Each small piece of texture was its own GPU texture, so almost every polygon became a separate draw, about 40,000 a second. In tunnels, the thread sending them to the GPU couldn't keep up. Packing the pieces into a few large shared textures lets neighbouring polygons go out together. Draws fell by about 40%, and that thread went from overloaded to about a quarter busy.</li>
+<li><strong>Sharing a lock fairly.</strong> The game and the sound mixer take turns at the sound chip's state. The mixer let go between short pieces of work but grabbed it straight back before the waiting game could wake up, so the game lost about 15% of its time waiting. The mixer now steps aside when the game is waiting.</li>
+<li><strong>Quicker 3D lookups.</strong> For the 3D slider, every corner of every polygon looks up its real depth. A direct lookup by memory address replaced most of the hashing.</li>
+<li><strong>A quiet profiler.</strong> The profile log itself caused a hitch every second, and a two-second freeze every half minute while the memory card found space for it. It now writes from a background thread.</li>
+</ul>
+<p>Over three and a half minutes of racing on Valparaiso, the median is now 29.8 pictures a second, and the heaviest moments dip to about 24. On the console it feels locked at 30, smoother than I remember the PlayStation.</p>
+<h2>Using both screens</h2>
+<p>Position, laps, checkpoint times and your weapon move to the bottom screen, along with touch buttons to change the music. The speedometer, race alerts, the pause menu and results stay on top.</p>
+<figure><img src="/img/xl-bottom.png" alt="The bottom screen: position 12 of 12, lap 1 of 2, a checkpoint timer, and previous and next buttons around a Chemical Brothers track" loading="lazy"><figcaption>The bottom screen during a race.</figcaption></figure>
+<h2>Stereo</h2>
+<figure class="stereo"><div class="eyes"><img src="/img/xl-l.png" alt="A ship heading towards an overhead gantry in WipEout XL" width="400" height="240"><img class="right" src="/img/xl-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of the same frame.</span></figcaption></figure>
+<p>An early version let the ship pop out of the screen, which was uncomfortable. Nothing comes forward of the screen now.</p>
+<h2>On the RG DS Plus</h2>
+<p>There's also a build for the Anbernic RG DS Plus, with the same two-screen layout. It has <a href="/wipeout-xl-rg-ds-plus/">its own post</a>.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/superdrastic/"><span>Newer</span>SuperDrastic: help and color for the DS menu</a>
+  <a href="/virtua-racing-sound/"><span>Older</span>Recording a cartridge&#39;s sound without the emulator it asked for</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

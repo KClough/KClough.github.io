@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>120 clicks every ten seconds | Kevin Clough</title>
+<meta name="description" content="Tracking down crackling sound in OpenMinotaur to an old version of SDL, after blaming the wrong thing.">
+<meta property="og:title" content="120 clicks every ten seconds">
+<meta property="og:description" content="Tracking down crackling sound in OpenMinotaur to an old version of SDL, after blaming the wrong thing.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-07">December 7, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>120 clicks every ten seconds</h1>
+    <p class="lede">Tracking down crackling sound in OpenMinotaur to an old version of SDL, after blaming the wrong thing.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>In review</dd></div>
+    <div><dt>Tested on</dt><dd>Retroid Pocket Flip 2</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Frogacuda/OpenMinotaur">OpenMinotaur by Frogacuda</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/Frogacuda/OpenMinotaur/pull/5">Pull request 5</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>OpenMinotaur brings Llamasoft's Minotaur Project games to modern systems. On my Flip 2 the sound crackled.</p>
+<p>My first report blamed a missing audio library in the build. We recorded the game's output, counted the clicks, and found that theory was wrong.</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Clicks in 10 seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released version, SDL 3.2.0</td>
+<td>about 120</td>
+</tr>
+<tr>
+<td>SDL 3.2.0 with the missing library</td>
+<td>about 122</td>
+</tr>
+<tr>
+<td>SDL 3.2.24</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>SDL 3.2.0 was converting the game's 44.1 kHz sound to 48 kHz itself, and left a click at every join between chunks. The newer version leaves that job to the system.</p>
+<p>The Android build already used 3.2.24. The pull request moves the desktop builds to the same version and corrects my first report.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/crusader-no-remorse/"><span>Newer</span>Crusader: No Remorse gets a sidestep button</a>
+  <a href="/streets-of-rage-remake-rg-ds-plus/"><span>Older</span>32-bit games on a system with no 32-bit libraries</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

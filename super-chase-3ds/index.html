@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Chase on the 3DS | Kevin Clough</title>
+<meta name="description" content="Taito&#39;s 1992 follow-up to Chase H.Q., with its three processors recompiled for the New 3DS and the road in stereo 3D.">
+<meta property="og:title" content="Super Chase on the 3DS">
+<meta property="og:description" content="Taito&#39;s 1992 follow-up to Chase H.Q., with its three processors recompiled for the New 3DS and the road in stereo 3D.">
+<meta property="og:image" content="https://kclough.github.io/img/superchase-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-22">December 22, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Super Chase on the 3DS</h1>
+    <p class="lede">Taito&#39;s 1992 follow-up to Chase H.Q., with its three processors recompiled for the New 3DS and the road in stereo 3D.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/super-chase-3ds">KClough/super-chase-3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Super Chase: Criminal Termination (1992) is the sequel to Chase H.Q. that Taito built for a heavier board: a 68EC020 runs the game, a 68000 works out the road, and the sound board has a 68000 of its own. The port reuses the recompiler from my <a href="/taito-z-3ds/">Taito Z</a> and <a href="/lucky-and-wild-3ds/">Lucky &amp; Wild</a> ports: all three processors' code is turned into C ahead of time, from your own ROMs. The game runs on one core of the New 3DS, and the road and sound processors on another.</p>
+<figure class="shots"><div><img src="/img/superchase-1.png" alt="The cockpit view on a coastal road with palm trees and shops, in Super Chase" width="400" height="240" loading="lazy"><img src="/img/superchase-2.png" alt="The player's red car from behind at a crossing with traffic lights and palm trees" width="400" height="240" loading="lazy"><img src="/img/superchase-3.png" alt="A man in a red suit clutching his head as a blue convertible drives off, from the attract mode" width="400" height="240" loading="lazy"></div><figcaption>From the port's test build on a Mac, which runs the same translated code.</figcaption></figure>
+<h2>Matching the arcade</h2>
+<p>I checked the Mac build against MAME frame by frame. Every picture of the attract mode and a whole race, up to frame 6,000, matches MAME's apart from a few marks MAME draws itself. A few of the problems found on the way:</p>
+<ul>
+<li>One background layer's tile pixels were in the wrong order, which scrambled the title text.</li>
+<li>The vblank interrupt has to come after the picture is taken, not before.</li>
+<li>Zoomed sprites need to pick their pixels exactly the way the arcade chip does.</li>
+<li>To compare races at all, MAME needed the same steering-wheel calibration as the port. Otherwise its car steers hard to one side.</li>
+</ul>
+<p>The cockpit shakes all the time. I think that's the arcade's own engine vibration, because MAME's hood moves the same 4 pixels on the same 4-frame cycle.</p>
+<p>The two cores exchange results 4 times a frame. Swapping once per frame made the car jitter, because each side was always a frame behind the other.</p>
+<h2>Depth from the road</h2>
+<p>As in the Taito Z games, there are no 3D models. The road is drawn line by line, so each line's distance gives its depth, and cars, trees and buildings take the depth of the road line they stand on. The sky sits far back. The score, timer and gauges stay at the screen.</p>
+<h2>On the console</h2>
+<p>It runs well on my New 3DS. I haven't measured the frame rate there or played it to the end. The console's graphics chip samples textures differently from the emulator, which put stray lines in zoomed sprites until I moved the sampling away from texel edges.</p>
+<p>There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own <code>superchs</code> ROM set, and you build it yourself. I haven't tested it on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/steel-gunner-3ds/"><span>Newer</span>Steel Gunner and Burning Force on the 3DS</a>
+  <a href="/lucky-and-wild-3ds/"><span>Older</span>Lucky &amp; Wild on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

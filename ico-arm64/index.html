@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICO on ARM handhelds | Kevin Clough</title>
+<meta name="description" content="A native 64-bit ARM Linux build of the ICO PC port, made and tested on a Retroid Pocket Flip 2.">
+<meta property="og:title" content="ICO on ARM handhelds">
+<meta property="og:description" content="A native 64-bit ARM Linux build of the ICO PC port, made and tested on a Retroid Pocket Flip 2.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-10-09">October 9, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>ICO on ARM handhelds</h1>
+    <p class="lede">A native 64-bit ARM Linux build of the ICO PC port, made and tested on a Retroid Pocket Flip 2.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Merged</dd></div>
+    <div><dt>Tested on</dt><dd>Retroid Pocket Flip 2</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/nathanialf/ico-pc">ico-pc by nathanialf</a></dd></div>
+    
+  </dl>
+  <div class="prose">
+<p>ico-pc turns the decompiled PlayStation 2 game into a native program. It had Windows, PC Linux and Android versions, but nothing for Linux handhelds with ARM processors. Running the PC version there means translating every instruction.</p>
+<p>Most of the work was in the tools, not the game. Microsoft's shader compiler has no ARM Linux download, so the build compiles it from source. All 54 shaders it produces are byte-for-byte the same as the PC build's.</p>
+<p>On the Flip 2 it plays at double resolution, with sound and the gamepad working. The project now builds the ARM version automatically, so a change that breaks it should show up.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/splinter-cell-double-agent/"><span>Newer</span>Splinter Cell: Double Agent without the crackle</a>
+  
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

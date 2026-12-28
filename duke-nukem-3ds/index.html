@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duke Nukem 3D in stereo | Kevin Clough</title>
+<meta name="description" content="Stereo 3D for the GPU version of Duke on the 3DS, tuned from what felt wrong on the console.">
+<meta property="og:title" content="Duke Nukem 3D in stereo">
+<meta property="og:description" content="Stereo 3D for the GPU version of Duke on the 3DS, tuned from what felt wrong on the console.">
+<meta property="og:image" content="https://kclough.github.io/img/duke-l.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-14">November 14, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Duke Nukem 3D in stereo</h1>
+    <p class="lede">Stereo 3D for the GPU version of Duke on the 3DS, tuned from what felt wrong on the console.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/AlexanderV387/NBlood">EDuke32 for 3DS by AlexanderV387</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/NBlood/tree/stereo-3d">KClough/NBlood, branch stereo-3d</a><a href="https://github.com/AlexanderV387/NBlood/pull/1">Stereo 3D, pull request 1</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>This is the same idea as <a href="/descent-3ds/">Descent</a> and <a href="/quake-3ds/">Quake</a>, applied to the 3DS version of Duke Nukem 3D. With the slider up, the rooms are drawn once for each eye and the HUD stays flat on the screen.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/duke-l.png" alt="Duke on the rooftop at the start of Hollywood Holocaust, pistol in hand, with lit buildings behind" width="400" height="240"><img class="right" src="/img/duke-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of the opening rooftop.</span></figcaption></figure>
+<p>I played the first version on the console. The depth felt right apart from two things:</p>
+<ul>
+<li><strong>Walls came out further than the gun.</strong> Standing close to one pushed it up to 35 pixels out of the screen. Anything nearer than a set distance now stops coming forward.</li>
+<li><strong>Garbage at the left edge.</strong> Moving each eye's picture sideways left a thin strip nobody had drawn. Each eye is now zoomed in just enough to cover it.</li>
+</ul>
+<figure><img src="/img/duke-red-light.png" alt="The start of Red Light District, under a glowing red and yellow ceiling, pistol in hand" loading="lazy"><figcaption>The start of the second level, Red Light District, in the emulator.</figcaption></figure>
+<p>The version with both fixes works well on my New 3DS. I haven't measured the frame rate with 3D on, or played the game from start to finish.</p>
+<p>The source is on GitHub. There's no ready-made download, and you need your own copy of the game.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/fex-profiler/"><span>Newer</span>The profiler that slowed down Windows games on ARM</a>
+  <a href="/picagl-3ds/"><span>Older</span>picaGL: two eyes and a sideways bug</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

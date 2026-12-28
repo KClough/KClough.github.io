@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeff Minter&#39;s light synths on the Mac | Kevin Clough</title>
+<meta name="description" content="A native Mac port of the Lightsynth Collection, and a camera that puts the lightshow behind you in video calls.">
+<meta property="og:title" content="Jeff Minter&#39;s light synths on the Mac">
+<meta property="og:description" content="A native Mac port of the Lightsynth Collection, and a camera that puts the lightshow behind you in video calls.">
+<meta property="og:image" content="https://kclough.github.io/img/lightsynth.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-12">December 12, 2026</time> <a href="/platform/mac/">Mac</a></p>
+    <h1>Jeff Minter&#39;s light synths on the Mac</h1>
+    <p class="lede">A native Mac port of the Lightsynth Collection, and a camera that puts the lightshow behind you in video calls.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Port merged, camera in review</dd></div>
+    <div><dt>Tested on</dt><dd>M4 Pro Mac</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/jedeyesniv-art/Lightsynth-Collection">Lightsynth Collection</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/jedeyesniv-art/Lightsynth-Collection/pull/2">Camera, pull request 2</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>The Lightsynth Collection gathers Jeff Minter's light synthesizers from 1984 to 2005, from Psychedelia on the Commodore 64 to Neon on the Xbox 360. They play along with your music. The collection was made for Windows, and it now runs natively on Apple silicon.</p>
+<figure><img src="/img/lightsynth.jpg" alt="The Lightsynth Collection launcher with Psychedelia selected between other light synths" loading="lazy"><figcaption>The launcher on the Mac.</figcaption></figure>
+<h2>Hearing the music</h2>
+<p>The synths listen to whatever the Mac is playing through a feature Apple added in macOS 14.2, so there's no audio driver to install.</p>
+<p>Neon is the Xbox 360 program, recompiled. On the Mac it draws through Metal at 60 fps. When the maintainer released version 2.0 partway through, we rebuilt the port on top of it, which cut the app from about 100 MB to 56 MB.</p>
+<figure><img src="/img/vlm.jpg" alt="A burst of purple and blue squares radiating from the centre of a black screen" loading="lazy"><figcaption>The Virtual Light Machine.</figcaption></figure>
+<h2>Lightsynth Camera</h2>
+<p>The second part is a virtual camera. Pick it in Zoom or FaceTime, and it cuts you out of your webcam picture and puts you in front of the running lightshow. The webcam only turns on while something is watching.</p>
+<p>On macOS 26 it leaves call apps out of the audio it listens to, so the lights follow the music and not the voices. It has been through a real Zoom call.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/mortal-kombat-block-2/"><span>Newer</span>Mortal Kombat&#39;s button that does nothing useful</a>
+  <a href="/bananaos-fixes/"><span>Older</span>Small fixes to BananaOS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

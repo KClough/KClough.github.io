@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A remote that knows what the amplifier is doing | Kevin Clough</title>
+<meta name="description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.">
+<meta property="og:title" content="A remote that knows what the amplifier is doing">
+<meta property="og:description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.">
+<meta property="og:image" content="https://kclough.github.io/img/nad-remote.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/home-audio/">Home audio</a></p>
+    <h1>A remote that knows what the amplifier is doing</h1>
+    <p class="lede">NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>In use at home, code not public</dd></div>
+    <div><dt>Tested on</dt><dd>NAD C388, Raspberry Pi 4, iPhone Air</dd></div>
+    
+    
+  </dl>
+  <div class="prose">
+<p>My living room amplifier is a NAD C388. One reason I chose it was the NAD Remote app: I could change the volume, the source and the speakers from the other side of the house.</p>
+<p>Then the app went away. It still worked on the iPhone I had, but when I tried to install it on a new device, the App Store said it was no longer listed.</p>
+<h2>Asking NAD</h2>
+<p>I'm an app developer, so I know what it costs to keep an old app in the store. In December 2024 I wrote to NAD's support and asked whether there was another app for the C388. If not, I asked, would they open source theirs or share the code, so that I could update it myself?</p>
+<p>The reply was polite, but it was no help. It confirmed that the app was gone and suggested Google Home, the infrared remote or the front panel. About the code, it said: &quot;We currently have no plans to share the source code or making it open source.&quot;</p>
+<p>That annoyed me. I expect to use an amplifier like this for many years, and the hardware is up to it. The app was part of what I paid for, and it was left to rot. A company doesn't have to maintain an app forever, but when it stops, it could let its customers take over.</p>
+<h2>Making my own</h2>
+<p>NAD did leave one door open. The C388 has an RS232 serial port on the back that accepts commands. In early 2025 I connected a Raspberry Pi to it and made a small phone app with buttons for power, speakers, source and volume.</p>
+<p>My first version only sent commands. It couldn't tell you whether the amplifier was on, how loud it was or which source was playing. This week we rebuilt it.</p>
+<figure><img src="/img/nad-remote.jpg" alt="Two phone screens side by side. The left one shows the amplifier on at -25 dB with TV and speaker A selected. The right one is grayed out and says the receiver doesn't answer." loading="lazy"><figcaption>The remote in normal use, and when the amplifier stops answering. Both are from test runs with a simulated amplifier.</figcaption></figure>
+<h2>Asking instead of guessing</h2>
+<p>The C388 answers questions over the serial port as well as taking commands. Send <code>Main.Volume?</code> and it replies with the level in dB. Ask about its inputs and it gives the name of each one and whether it's enabled.</p>
+<p>So the app holds no list of its own. It shows only the inputs I've enabled, under the names set on the amplifier. The Pi passes every change on to all the open remotes, and a button press only counts as done once the amplifier has confirmed it.</p>
+<p>The Pi also refuses to go above -10 dB, so holding the volume button too long can't get out of hand.</p>
+<h2>Visuals</h2>
+<p>The button with the sound waves opens MilkDrop visuals, drawn by <a href="https://github.com/jberg/butterchurn">Butterchurn</a>. They follow the music through the phone's microphone, so they work with a record as well as a stream. They can also run dimmed behind the controls. The Pi picks the preset, so that every remote shows the same one.</p>
+<h2>Then the power went out</h2>
+<p>This morning we had a power cut, and the Pi restarted twice. When I opened the remote, it said the amplifier was on. It was actually stuck in standby.</p>
+<p>The Pi had come back by itself both times, and its log showed the amplifier answering for almost two hours afterwards. Then I pressed power off, and the replies stopped. The Pi was still sending, but not one byte came back. Reopening the port, resetting the USB adapter and sending a serial break all changed nothing.</p>
+<p>The amplifier's own power button didn't work either. It had crashed. I unplugged it and plugged it back in, and the Pi picked up the connection without being touched.</p>
+<p>My best guess is that the power cut left the amplifier in a bad state, and that it was still reporting &quot;on&quot; until it hung completely. The log doesn't record each reply, so I can't prove it.</p>
+<h2>What changed afterwards</h2>
+<ul>
+<li>If a command gets no reply at all, every remote now says &quot;Not connected&quot; as soon as that command times out. Before, it took a few more missed checks.</li>
+<li>If reopening the port doesn't help, the Pi resets the USB adapter by itself after about a minute.</li>
+<li>The log says when the Pi has run out of things to try and the amplifier needs unplugging.</li>
+</ul>
+<p>The adapter reset ran on the real Pi during the hang, though it couldn't help that time. The faster &quot;Not connected&quot; has only been tested with the simulated amplifier, because the real one was working again by then.</p>
+<p>Two things are still out of reach. The Pi can't cut the amplifier's power, and if a half-crashed amplifier says it's on, the remote will believe it until a button press fails.</p>
+<p>Still, this is a problem I can work on. When NAD's app stopped being available, all I could do was ask.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  
+  <a href="/bulk-slash/"><span>Older</span>Bulk Slash on four handhelds</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

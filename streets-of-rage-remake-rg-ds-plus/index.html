@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32-bit games on a system with no 32-bit libraries | Kevin Clough</title>
+<meta name="description" content="Streets of Rage Remake brings its own small runtime to BananaOS.">
+<meta property="og:title" content="32-bit games on a system with no 32-bit libraries">
+<meta property="og:description" content="Streets of Rage Remake brings its own small runtime to BananaOS.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-03">December 3, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>32-bit games on a system with no 32-bit libraries</h1>
+    <p class="lede">Streets of Rage Remake brings its own small runtime to BananaOS.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Personal build</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://portmaster.games">PortMaster</a></dd></div>
+    
+  </dl>
+  <div class="prose">
+<p>The Linux handheld version of Streets of Rage Remake is a 32-bit program. BananaOS on the RG DS Plus is 64-bit only, and lists 32-bit games as unsupported.</p>
+<p>The kernel can still run 32-bit code. What's missing is everything around it. So the game now travels with its own small runtime: the loader and libraries from Debian, a graphics driver, and a copy of SDL built with BananaOS's patches so it finds the right screen and buttons.</p>
+<p>The launcher starts the game through that loader, and nothing in the system changes. Need for Speed II SE uses the same runtime, and other 32-bit ports could too.</p>
+<p>It works on the handheld. Saves came across from my other one.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/openminotaur-clicks/"><span>Newer</span>120 clicks every ten seconds</a>
+  <a href="/blake-stone-3ds/"><span>Older</span>Blake Stone: turning with the second stick</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

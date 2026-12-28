@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chase H.Q., Night Striker and S.C.I. on the 3DS | Kevin Clough</title>
+<meta name="description" content="Three of Taito&#39;s Z-board arcade games, recompiled for the New 3DS, with the road and everything on it in stereo 3D.">
+<meta property="og:title" content="Chase H.Q., Night Striker and S.C.I. on the 3DS">
+<meta property="og:description" content="Three of Taito&#39;s Z-board arcade games, recompiled for the New 3DS, with the road and everything on it in stereo 3D.">
+<meta property="og:image" content="https://kclough.github.io/img/taitoz-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-22">December 22, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Chase H.Q., Night Striker and S.C.I. on the 3DS</h1>
+    <p class="lede">Three of Taito&#39;s Z-board arcade games, recompiled for the New 3DS, with the road and everything on it in stereo 3D.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/taito-z-3ds">KClough/taito-z-3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Chase H.Q. (1988), Night Striker (1989) and S.C.I. (1989) are Taito arcade games built on the same board, the Taito Z. As far as I could find, no Taito Z game had been translated into native code before. The port borrows the recompiler from my <a href="/lucky-and-wild-3ds/">Lucky &amp; Wild</a> port: the games' 68000 code is turned into C ahead of time, from your own ROMs. The sound processor runs on a small interpreter, the 3DS graphics chip draws the picture, and the sound is mixed on a second core.</p>
+<figure class="shots"><div><img src="/img/taitoz-1.png" alt="A black Porsche on a straight road towards a city skyline and green trees, in Chase H.Q." width="400" height="240" loading="lazy"><img src="/img/taitoz-2.png" alt="A flying car over a curving highway between tall buildings at sunset, in Night Striker" width="400" height="240" loading="lazy"><img src="/img/taitoz-3.png" alt="A red Nissan chasing a car on a desert road and firing at it, in S.C.I." width="400" height="240" loading="lazy"></div><figcaption>From the port's test build on a Mac, which runs the same translated code.</figcaption></figure>
+<h2>Depth from the road</h2>
+<p>Like Lucky &amp; Wild, these games have no 3D models. The road is drawn line by line, each line squeezed to suit its distance, so the depth of every line is already there. Cars, trees and signs take the depth of the road line they stand on. In Night Striker, things in the air take theirs from how large they're drawn.</p>
+<p>The sky and scenery sit far back. The score, the timer and the gauges stay at the screen.</p>
+<h2>Checks</h2>
+<p>Over a scripted 15-minute session per game, the translated code gives the same memory as a plain 68000 interpreter, with every instruction translated. The pictures match MAME's, apart from Chase H.Q.'s gear lever, which MAME draws from cabinet artwork. The port draws its own lever beside the picture.</p>
+<p>In the emulator at the clock speed I use as a stand-in for the console, Chase H.Q. and Night Striker run a little faster than needed. S.C.I. is the tightest, at about full speed.</p>
+<h2>On the console</h2>
+<p>All three run on my New 3DS, and Chase H.Q. and S.C.I. run great. I haven't measured their frame rates there or played them to the end. In Night Striker, buildings behind a sloping road can still show, and I don't know whether the arcade did the same.</p>
+<p>There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own <code>chasehq</code>, <code>nightstr</code> or <code>sci</code> ROM set, and you build it yourself. I haven't tested on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/wipeout-rg-ds-plus/"><span>Newer</span>The first WipEout on the RG DS Plus, with the music on the bottom screen</a>
+  <a href="/omega-boost-3ds/"><span>Older</span>Omega Boost on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

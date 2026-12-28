@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Racer Type 4, running natively on a 3DS | Kevin Clough</title>
+<meta name="description" content="The PlayStation game&#39;s machine code, translated from your own disc and running at full speed on a New 3DS, with sound and stereo 3D.">
+<meta property="og:title" content="Ridge Racer Type 4, running natively on a 3DS">
+<meta property="og:description" content="The PlayStation game&#39;s machine code, translated from your own disc and running at full speed on a New 3DS, with sound and stereo 3D.">
+<meta property="og:image" content="https://kclough.github.io/img/r4-race-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-19">December 19, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Ridge Racer Type 4, running natively on a 3DS</h1>
+    <p class="lede">The PlayStation game&#39;s machine code, translated from your own disc and running at full speed on a New 3DS, with sound and stereo 3D.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, test release available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ridge-racer-type-4-3ds">KClough/ridge-racer-type-4-3ds</a><a href="https://github.com/KClough/ridge-racer-type-4-3ds/releases">Releases</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>R4 runs on a New 3DS without emulating the PlayStation's processor. A translator we wrote reads the code off the disc and turns it into code the 3DS can run directly.</p>
+<p>That was the third attempt:</p>
+<ol>
+<li><strong>An existing PC recompilation.</strong> It ran at about 9% of real time on the 3DS. Profiling on the Mac showed why: the game's own code took only 3% of the time, and modelling the PlayStation's timing took 32%.</li>
+<li><strong>An emulator.</strong> <a href="https://github.com/BreadChaser/BreadBox">BreadBox</a> already runs R4 on a New 3DS and has a stereo mode. We tuned its depth for R4, but the frame rate fell as low as 17 with the 3D slider up.</li>
+<li><strong>Our own translator.</strong> It turned the game into C on a computer, and that was compiled for the 3DS. It drops the timing model completely. Calls into Sony's libraries go to native code where that's simpler, and the drawing goes through the graphics layer from the <a href="/wipeout-xl-3ds/">WipEout XL port</a>.</li>
+</ol>
+<figure class="stereo"><div class="eyes"><img src="/img/r4-bb-l.png" alt="R4's Helter Skelter track from the driver's seat, with the rear-view mirror and speedometer" width="400" height="240"><img class="right" src="/img/r4-bb-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Attempt two: both eyes of R4 in BreadBox, from an emulator on the Mac.</span></figcaption></figure>
+<figure class="shots"><div><img src="/img/r4-race-1.png" alt="Close-up of a red and blue race car with the number 83 on its door" width="400" height="240" loading="lazy"><img src="/img/r4-race-2.png" alt="A yellow and red car leading another through a night-time curve" width="400" height="240" loading="lazy"><img src="/img/r4-race-3.png" alt="Two cars sweeping through a tunnel lit in orange" width="400" height="240" loading="lazy"></div><figcaption>The native version in widescreen, showing the game's own demo race in the emulator.</figcaption></figure>
+<h2>Getting to full speed</h2>
+<p>R4 draws 30 pictures a second. The first race on the console ran at 75 to 100% of full speed. Replacing the code that stands in for the PlayStation's geometry chip brought it to 100% for a whole lap.</p>
+<p>Sound then cost some of that speed back. It took a cheaper reverb, a write queue and a move to another core to recover it. Music now reads ahead from the SD card on its own thread.</p>
+<p>A later pass borrowed two lessons from the WipEout XL port. The sound mixer used to let go of its lock and grab it straight back, so the game could wait on it. It now steps aside when the game is waiting. The timing log is now written on a background thread, though writes to a large SD card can still stall for a second or two, so logging stays off for normal play.</p>
+<h2>Two screens</h2>
+<p>Races fill the wide top screen, with the speedometer where the game puts it. The bottom screen shows the lap times and the course map at twice its size.</p>
+<h2>Stereo</h2>
+<p>Every corner of every polygon keeps the depth the game calculated for it, and each eye is drawn from that depth. Two bugs took longer than the feature itself:</p>
+<ul>
+<li><strong>The HUD jittered.</strong> Its sprites were picking up the depth of whatever 3D point happened to land on the same pixel.</li>
+<li><strong>Holes opened at the screen edges in tunnels.</strong> The game skips polygons just outside its own view, but each eye sees a little past that. The translator now widens those checks while the slider is up.</li>
+</ul>
+<p>Both are confirmed fixed on the console.</p>
+<h2>Translated on the 3DS itself</h2>
+<p>A program made that way contains the game's code, so at first I could only share the tools. Anyone who wanted to play had to build it on their own computer.</p>
+<p>Now the 3DS does the translating. Each time the game starts, it reads the code from your disc image and writes ARM code straight into memory. That takes about 5.5 seconds in the emulator. The download holds a list of addresses and none of the game's code, and shrank from 6 MB to half a megabyte.</p>
+<p>To check it, I ran the same races with both versions on a computer and compared the game's whole memory every 50 screen refreshes, for up to 24,000 of them. Every comparison matched.</p>
+<h2>Steering</h2>
+<p>At first the Circle Pad only acted as a D-pad: full left, full right or straight ahead. That was a shortcut in the port. The game itself has code for analog controllers.</p>
+<p>Since version 0.2.0 the car follows how far you push the pad. The port tells the game that a DualShock is plugged in while you steer that way, and a digital pad again when you press the D-pad. The <a href="/ridge-racer-type-4-rg-ds-plus/">RG DS Plus version</a> steers the same way.</p>
+<h2>What's left</h2>
+<p>In timed runs on the console, with the version built on a computer, races held full speed. The new version works there too, but I haven't timed it. Memory card saves work, and a Grand Prix no longer hangs after the new-car screen: the game was asking for a file while the music still streamed, and the position moved under it. I haven't played it from start to finish, and a 60 fps mode is planned but not started.</p>
+<p>There's a test release on GitHub for the New 3DS. You need your own disc image of the US version. I haven't tested it on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/road-rash-jailbreak-3ds/"><span>Newer</span>Road Rash: Jailbreak on the 3DS</a>
+  <a href="/wipeout-3-rg-ds-plus/"><span>Older</span>WipEout 3 at native resolution on the RG DS Plus</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

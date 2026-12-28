@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The profiler that slowed down Windows games on ARM | Kevin Clough</title>
+<meta name="description" content="FEX was spending up to 18% of a game&#39;s main thread on a profiler nobody had turned on.">
+<meta property="og:title" content="The profiler that slowed down Windows games on ARM">
+<meta property="og:description" content="FEX was spending up to 18% of a game&#39;s main thread on a profiler nobody had turned on.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-15">November 15, 2026</time> <a href="/platform/emulation/">Emulation</a></p>
+    <h1>The profiler that slowed down Windows games on ARM</h1>
+    <p class="lede">FEX was spending up to 18% of a game&#39;s main thread on a profiler nobody had turned on.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Fixed in FEX</dd></div>
+    <div><dt>Tested on</dt><dd>Retroid Pocket Flip 2</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/FEX-Emu/FEX">FEX</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/FEX-Emu/FEX/issues/6133">Our report (6133)</a><a href="https://github.com/FEX-Emu/FEX/pull/6134">The fix (6134)</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>FEX lets Windows and Linux PC games run on ARM devices by translating their code as they go. Valve's Proton uses it to run Windows games on ARM Linux.</p>
+<p>I was playing a Windows version of Virtua Fighter on the Flip 2 that should run at 57.5 fps. It kept dropping into the 40s. A profile showed 13% of the game's main thread doing nothing but reading the clock.</p>
+<p>Every time FEX looked up a piece of translated code, it noted the time before and after, for a profiler. It only checked whether the profiler was switched on later, when it had something to write down. On Linux reading the clock is nearly free. Under Wine on ARM, each read is a full system call, and Proton's builds had the profiler included.</p>
+<p>To test the idea, we patched those two functions to do nothing:</p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Frame rate in eight samples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>43 to 57.5</td>
+</tr>
+<tr>
+<td>Clock reads removed</td>
+<td>57.1 to 57.9</td>
+</tr>
+</tbody>
+</table>
+<p>I reported it with those numbers and some possible fixes. One of FEX's developers had a fix in place within a day: it now reads the processor's own counter, which is cheap everywhere.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/quake-3ds/"><span>Newer</span>Quake in stereo</a>
+  <a href="/duke-nukem-3ds/"><span>Older</span>Duke Nukem 3D in stereo</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

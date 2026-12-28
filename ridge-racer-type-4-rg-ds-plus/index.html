@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Racer Type 4 at 1024×768 on the RG DS Plus | Kevin Clough</title>
+<meta name="description" content="The native 3DS version, moved to a Linux handheld with a new renderer, at full speed and full resolution.">
+<meta property="og:title" content="Ridge Racer Type 4 at 1024×768 on the RG DS Plus">
+<meta property="og:description" content="The native 3DS version, moved to a Linux handheld with a new renderer, at full speed and full resolution.">
+<meta property="og:image" content="https://kclough.github.io/img/r4-rgds.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-27">December 27, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>Ridge Racer Type 4 at 1024×768 on the RG DS Plus</h1>
+    <p class="lede">The native 3DS version, moved to a Linux handheld with a new renderer, at full speed and full resolution.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, tools available</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ridge-racer-type-4-3ds">KClough/ridge-racer-type-4-3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>The first <a href="/ridge-racer-type-4-3ds/">3DS version of R4</a> translated the PlayStation game's machine code to C. C can be compiled for other machines too, so we tried it on Anbernic's RG DS Plus. The translated game code was exactly the same. The renderer and the code that talks to the handheld are new.</p>
+<figure><img src="/img/r4-rgds.png" alt="Three race cars coming over a rise on a two-lane road, a white one in front" loading="lazy"><figcaption>The game's own demo race at 1024×768, drawn by the new renderer on the Mac.</figcaption></figure>
+<h2>Drawing at the screen's size</h2>
+<p>The PlayStation draws a race at 320×240. Here every polygon is drawn at 1024×768, with smooth textures that no longer bend as they get close.</p>
+<figure class="shots"><div><img src="/img/r4-rgds-ps1.png" alt="Close-up of the white car at low resolution, its lettering hard to read" width="400" height="240" loading="lazy"><img src="/img/r4-rgds-native.png" alt="The same car at high resolution, with clean edges and readable lettering" width="400" height="240" loading="lazy"></div><figcaption>The same moment at the PlayStation's resolution and at the handheld's.</figcaption></figure>
+<p>The higher resolution showed thin gaps between polygons. The renderer now makes solid ones slightly larger, by less than a pixel, to cover them.</p>
+<h2>Checking it without the handheld</h2>
+<p>We built most of this before it ever ran on the device. A test version on the Mac played 24,000 fields, about six and a half minutes of game time, once with the new renderer and once with a simple software one. The game's memory was identical at every check. The sound matched the Mac version byte for byte in the 20 seconds we compared.</p>
+<h2>On the handheld</h2>
+<p>The first session on the handheld was already at full speed. In the 3D scenes it held R4's own 30 pictures a second, with about two thirds of the time to spare. The longest delay after the scene loaded was a single 38 ms picture.</p>
+<h2>Steering with the stick</h2>
+<p>At first the stick only acted as a D-pad: full left, full right or straight ahead. Now it steers by how far you push it. The port tells the game that a DualShock is plugged in while you use the stick, and a digital pad again when you press the D-pad. The rest is the game's own analog code. I've tried it on the handheld, and it feels good.</p>
+<h2>What's left</h2>
+<p>Saving and loading pass a test on the Mac, but aren't confirmed on the handheld yet. The bottom screen stays dark for now. It could show the lap times and the map, as on the 3DS.</p>
+<p>The finished build contains the game's code, so there's no download. The tools on GitHub make it from your own disc.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/doom-gpu-3ds/"><span>Newer</span>Doom on the 3DS&#39;s GPU</a>
+  <a href="/lot-radio-rg-ds-plus/"><span>Older</span>The Lot Radio on a dual-screen handheld</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

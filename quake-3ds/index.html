@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quake in stereo | Kevin Clough</title>
+<meta name="description" content="Fixing the double shotgun in the 3DS version of Quake.">
+<meta property="og:title" content="Quake in stereo">
+<meta property="og:description" content="Fixing the double shotgun in the 3DS version of Quake.">
+<meta property="og:image" content="https://kclough.github.io/img/quake-after.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-15">November 15, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Quake in stereo</h1>
+    <p class="lede">Fixing the double shotgun in the 3DS version of Quake.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, download available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/masterfeizz/ctrQuake">ctrQuake by masterfeizz</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ctrQuake/tree/n3ds">KClough/ctrQuake, branch n3ds</a><a href="https://github.com/KClough/ctrQuake/releases">Download (.3dsx)</a><a href="https://github.com/masterfeizz/ctrQuake/pull/41">Pull request 41</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>The 3DS version of Quake already had a stereo mode, but the gun was so close to the camera that each eye saw it in a different place. You got two shotguns.</p>
+<figure><img src="/img/quake-before.png" alt="A Quake corridor as a red and cyan overlay, with two separate gun barrels" loading="lazy"><figcaption>Before: both eyes overlaid in red and cyan. The gun splits in two.</figcaption></figure>
+<figure><img src="/img/quake-after.png" alt="The same corridor, with the two gun barrels almost overlapping" loading="lazy"><figcaption>After: one gun, just in front of the screen, with the corridor behind it.</figcaption></figure>
+<p>Now both eyes agree on one solid gun. The HUD and crosshair float slightly in front of it, so they never cut into the weapon.</p>
+<figure class="shots"><div><img src="/img/quake-play-1.png" alt="Three enemies waiting at the end of a brown stone corridor, seen over a grenade launcher" width="400" height="240" loading="lazy"><img src="/img/quake-play-2.png" alt="A metal hall with a raised walkway, seen over the shotgun" width="400" height="240" loading="lazy"></div><figcaption>Flat views of the GPU version, from the emulator.</figcaption></figure>
+<p>The pull request also adds circle pad and C-stick controls to the GPU version, which only had buttons, and plays the soundtrack from Ogg files.</p>
+<p>It needs the stereo support we added to <a href="/picagl-3ds/">picaGL</a>, the graphics library it draws with. <a href="/quake-2-3ds/">Quake II</a> got the same treatment.</p>
+<h2>Try it</h2>
+<p>The pull request hasn't been merged, and the original project hasn't changed since 2020, so there's now a ready-made .3dsx on the <a href="https://github.com/KClough/ctrQuake/releases">Releases page</a> of my fork. It needs a New 3DS and your own Quake data files; the release notes say where they go. I played an earlier build of the 3D and the new controls on the console. The music and the HUD depth have only been checked in the emulator, and I haven't played the game from start to finish.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/quake-2-3ds/"><span>Newer</span>Quake II in stereo</a>
+  <a href="/fex-profiler/"><span>Older</span>The profiler that slowed down Windows games on ARM</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

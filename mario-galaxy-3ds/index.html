@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picking up the Mario Galaxy 3DS port | Kevin Clough</title>
+<meta name="description" content="A short look at an archived port of Super Mario Galaxy, and one change that made it faster.">
+<meta property="og:title" content="Picking up the Mario Galaxy 3DS port">
+<meta property="og:description" content="A short look at an archived port of Super Mario Galaxy, and one change that made it faster.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-15">November 15, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Picking up the Mario Galaxy 3DS port</h1>
+    <p class="lede">A short look at an archived port of Super Mario Galaxy, and one change that made it faster.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Paused</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/cmyksoda/SMG-3DS">SMG-3DS by cmyksoda</a></dd></div>
+    
+  </dl>
+  <div class="prose">
+<p>SMG-3DS runs the decompiled code of Super Mario Galaxy on a New 3DS, translating the Wii's graphics commands every frame. Its author archived it in October and left careful handoff notes, including one speed idea they hadn't tried on a console.</p>
+<p>The idea is to let the GPU start on each part of a frame as soon as that part is ready, instead of waiting for the whole frame. We built it both ways and compared them on the console. The new way was faster, though graphical errors remain.</p>
+<p>We also traced the hang when you close the game from the HOME menu. The port skips one step that normally tells the system the program is finished. That fix is written down but not made.</p>
+<p>I've stopped here for now.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/mario-kart-wii-3ds/"><span>Newer</span>Mario Kart WiiDS: slide for 3D, or for sharpness</a>
+  <a href="/quake-2-3ds/"><span>Older</span>Quake II in stereo</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

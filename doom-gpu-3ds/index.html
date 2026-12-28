@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom on the 3DS&#39;s GPU | Kevin Clough</title>
+<meta name="description" content="Smooth textures and anti-aliasing for Crispy Doom in stereo 3D, and the one texture setting that took half the GPU&#39;s time.">
+<meta property="og:title" content="Doom on the 3DS&#39;s GPU">
+<meta property="og:description" content="Smooth textures and anti-aliasing for Crispy Doom in stereo 3D, and the one texture setting that took half the GPU&#39;s time.">
+<meta property="og:image" content="https://kclough.github.io/img/doom-gpu-imp-2.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-27">December 27, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Doom on the 3DS&#39;s GPU</h1>
+    <p class="lede">Smooth textures and anti-aliasing for Crispy Doom in stereo 3D, and the one texture setting that took half the GPU&#39;s time.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Playable, download available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/AlexanderV387/crispy-doom">Crispy Doom for 3DS by AlexanderV387</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/crispy-doom/tree/gpu-renderer">KClough/crispy-doom, branch gpu-renderer</a><a href="https://github.com/KClough/crispy-doom/releases/tag/gpu-v0.1.0">Download (.cia and .3dsx)</a></dd></div>
+  </dl>
+  <div class="prose">
+<p><a href="/doom-strife-3ds/">Doom in stereo</a> drew every pixel on the processor, twice with the 3D slider up. Now the 3DS's GPU draws the world, which leaves room to make it look better too.</p>
+<figure class="shots"><div><img src="/img/doom-gpu-imp-1.png" alt="An imp beside a pool of green slime, with blocky pixels" width="400" height="240" loading="lazy"><img src="/img/doom-gpu-imp-2.png" alt="The same imp and slime with smooth textures and edges" width="400" height="240" loading="lazy"></div><figcaption>The same spot in E1M3, drawn by the game (left) and by the GPU (right).</figcaption></figure>
+<h2>Still Doom's light</h2>
+<p>Doom darkens things in steps, by the light in a room and by distance. Those steps go into a small texture that the GPU looks up for every pixel, so rooms keep the mood they had.</p>
+<p>Menus, messages, the status bar and the map are still drawn by the game and laid on top. That kept most of the game's own code as it was.</p>
+<h2>Smooth, not blurry</h2>
+<p>Doom's textures are small, and simply smoothing them turns a wall into fog. Each one is first enlarged to twice its size by a filter that rounds off the pixel steps, and only then smoothed. Smaller copies are used in the distance, so far floors don't shimmer.</p>
+<figure class="shots"><div><img src="/img/doom-gpu-hell-1.png" alt="A box of ammo on a pink and brown floor under a red sky, with grainy distant ground" width="400" height="240" loading="lazy"><img src="/img/doom-gpu-hell-2.png" alt="The same view with calmer distant ground and rounder shapes" width="400" height="240" loading="lazy"></div><figcaption>The start of E3M1, drawn by the game (left) and by the GPU (right).</figcaption></figure>
+<p>Anti-aliasing is on as well. When a scene gets too heavy, it steps back until there's time for it again.</p>
+<h2>Half the time in one setting</h2>
+<p>The first version with enlarged textures looked great but ran at only 42 to 53 pictures a second in 3D. I had blamed the bigger textures. The emulator couldn't help, because it doesn't show how long a real GPU takes.</p>
+<p>So the console timed ten settings by itself, in three scenes. The cost was the blending between a texture's near and far copies. This is GPU time for one picture, both eyes, without anti-aliasing:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>E1M1</th>
+<th>E1M5</th>
+<th>E4M2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With blending</td>
+<td>12.2 ms</td>
+<td>11.8 ms</td>
+<td>10.4 ms</td>
+</tr>
+<tr>
+<td>Without</td>
+<td>6.2 ms</td>
+<td>6.1 ms</td>
+<td>8.2 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Without it, the still pictures look almost the same, and it runs great on my New 3DS. I haven't measured the final frame rate yet.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/doom-gpu-l.png" alt="A wooden corridor in Doom's E1M1 leading to a dark blue room" width="400" height="240"><img class="right" src="/img/doom-gpu-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of the same frame.</span></figcaption></figure>
+<p>It's for the New 3DS, and for Doom only. Strife is still drawn by the processor, in stereo. I've tested it with The Ultimate Doom, not with mods.</p>
+<h2>Try it</h2>
+<p>The <a href="https://github.com/KClough/crispy-doom/releases/tag/gpu-v0.1.0">first release</a> has a <code>.cia</code> and a <code>.3dsx</code> for each game. You need the WAD files from your own copy. The <code>.cia</code> replaces AlexanderV387's version if you have it installed, and your saved games stay.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/capcom-fighters-rg-ds-plus/"><span>Newer</span>Three Capcom crossover fighters on the RG DS Plus</a>
+  <a href="/ridge-racer-type-4-rg-ds-plus/"><span>Older</span>Ridge Racer Type 4 at 1024×768 on the RG DS Plus</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

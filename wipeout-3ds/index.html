@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first WipEout on the 3DS | Kevin Clough</title>
+<meta name="description" content="phoboslab&#39;s WipEout rewrite with a new renderer for the 3DS, at 60 fps with the 3D slider up.">
+<meta property="og:title" content="The first WipEout on the 3DS">
+<meta property="og:description" content="phoboslab&#39;s WipEout rewrite with a new renderer for the 3DS, at 60 fps with the 3D slider up.">
+<meta property="og:image" content="https://kclough.github.io/img/wipeout-terramax.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-14">December 14, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>The first WipEout on the 3DS</h1>
+    <p class="lede">phoboslab&#39;s WipEout rewrite with a new renderer for the 3DS, at 60 fps with the 3D slider up.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, download available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/phoboslab/wipeout-rewrite">wipeout-rewrite by phoboslab</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/wipeout-rewrite/tree/n3ds">KClough/wipeout-rewrite, branch n3ds</a><a href="https://github.com/KClough/wipeout-rewrite/releases">Download (.3dsx)</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Before XL and WipEout 3, we started with the 1995 original. Dominic Szablewski's wipeout-rewrite is compact C with a clean split between the game and its renderer, so the port is mostly two new files: one that draws with the 3DS's GPU, and one for sound, files and controls.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/wipeout-l.png" alt="The WipEout options menu with a ship turning behind the text" width="400" height="240"><img class="right" src="/img/wipeout-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>The menu in both eyes. The text floats in front of the ship.</span></figcaption></figure>
+<figure class="shots"><div><img src="/img/wipeout-terramax.jpg" alt="A green and yellow ship heading for an uphill bend between green hills, under a blue sky" width="400" height="240" loading="lazy"><img src="/img/wipeout-karbonis.jpg" alt="The ship approaching a tunnel, with fir trees and pagodas beside the track" width="400" height="240" loading="lazy"><img src="/img/wipeout-arridos.jpg" alt="The ship racing through a canyon of striped orange rock" width="400" height="240" loading="lazy"></div><figcaption>Terramax, Karbonis V and Arridos IV in the emulator, at the 800x480 the port draws with the 3D slider down.</figcaption></figure>
+<h2>Depth in the menus</h2>
+<p>The stereo effect records one frame's drawing and plays it back once per eye. In the menus, the spinning ships poked through the text in front of them. Text drawn after a 3D model now sits nearer than the model does.</p>
+<h2>The hole in the shield</h2>
+<p>With the cockpit view on, the shield had a gap straight ahead. This one wasn't a 3DS problem. The code meant to flip the shield's triangles to face inwards, but it swapped a corner with itself, so nothing changed and the GPU skipped them.</p>
+<h2>A sharper picture</h2>
+<p>The first version drew 400x240 with unfiltered textures. With the 3D slider down, it now draws 800x480 and uses the screen's full 800 columns. With the slider up, each eye gets 400x480. The spare rows smooth the edges, and textures are filtered.</p>
+<p>That looked better, but in 3D it ran at around 50 fps on my New 3DS. The new picture options weren't the cause: it was just as slow with them off. The game was waiting for the GPU to finish one frame before preparing the next. Now it prepares a frame while the GPU draws the last one.</p>
+<p>Races run at 60 fps on my New 3DS, with the slider down or up. In 80 measured seconds with it up, two frames came late, apart from the pauses for loading.</p>
+<h2>Music on the bottom screen</h2>
+<figure><img src="/img/wipeout-music.png" alt="The bottom screen, showing track 5 of 8, Messij by Cold Storage, with PREV, RANDOM and NEXT below" loading="lazy"><figcaption>The bottom screen in the emulator, with NEXT being tapped.</figcaption></figure>
+<p>The bottom screen now shows the track and lets you change it. It uses the game's own font and menu background and little else. An early version had a progress gauge and pointing hands, and I took both out because WipEout's look is minimal.</p>
+<p>Each race starts a random track. If you pick one, it lasts until that race ends.</p>
+<h2>Try it</h2>
+<p>I haven't played it from start to finish. There's a ready-made .3dsx on the <a href="https://github.com/KClough/wipeout-rewrite/releases">Releases page</a>, so you don't have to build anything. You do need your own copy of the game, and the <a href="https://github.com/KClough/wipeout-rewrite/blob/n3ds/src/n3ds/README.md#running-it">instructions</a> list the files and where they go. The original project has no license, and its author asks that the code isn't used commercially.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/virtua-racing-sound/"><span>Newer</span>Recording a cartridge&#39;s sound without the emulator it asked for</a>
+  <a href="/mortal-kombat-block-2/"><span>Older</span>Mortal Kombat&#39;s button that does nothing useful</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

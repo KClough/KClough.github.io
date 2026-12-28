@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WipEout XL on the RG DS Plus, with the race display on the bottom screen | Kevin Clough</title>
+<meta name="description" content="From 4 to 13 pictures a second in races up to 30, or 60 with in-between pictures, using both screens.">
+<meta property="og:title" content="WipEout XL on the RG DS Plus, with the race display on the bottom screen">
+<meta property="og:description" content="From 4 to 13 pictures a second in races up to 30, or 60 with in-between pictures, using both screens.">
+<meta property="og:image" content="https://kclough.github.io/img/xl-rgds-race.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-26">December 26, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>WipEout XL on the RG DS Plus, with the race display on the bottom screen</h1>
+    <p class="lede">From 4 to 13 pictures a second in races up to 30, or 60 with in-between pictures, using both screens.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, ready-made download</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus with BananaOS</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Yash-Singh1/wipeout-xl-rewrite">wipeout-xl-rewrite by Yash Singh</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/wipeout-xl-rewrite/releases/tag/rgds-v0.2.0">Download, rgds-v0.2.0</a><a href="https://github.com/KClough/wipeout-xl-rewrite/tree/rgds">KClough/wipeout-xl-rewrite, branch rgds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>This is the same rewrite of WipEout XL (2097 in Europe) that my <a href="/wipeout-xl-3ds/">3DS port</a> is built on, running on Anbernic's two-screen Linux handheld. The race is on the top screen, and the race display and the music are on the bottom one.</p>
+<figure><img src="/img/xl-rgds-two-screens.jpg" alt="Top screen: a blue and yellow ship on the checkered floor of a tunnel, with the speedometer on the right. Bottom screen: position 11 of 12, lap 0 of 2, the checkpoint timer, an empty weapon display, and PREV and NEXT around Firestarter Instr. by The Prodigy" loading="lazy"><figcaption>Both screens, captured on the handheld during an autopilot race. The top screen is shown above the bottom one.</figcaption></figure>
+<h2>Finding the speed</h2>
+<p>The first build seemed fine in the menus, but measured races ran at only 4 to 13 pictures a second. Whenever the game updated a texture the GPU was still reading, the graphics driver made a copy of the whole texture first, and the largest one was 32 MB.</p>
+<p>Three changes fixed most of it:</p>
+<ul>
+<li><strong>Wait, then update.</strong> The game lets the GPU finish before it changes a texture, so there is nothing to copy.</li>
+<li><strong>Upload less.</strong> A changed part of the PlayStation's video memory is sent only when something is about to be drawn from it. The 32 MB texture, a cache of decoded pictures, is switched off.</li>
+<li><strong>Quicker lookups.</strong> The game's drawing buffers are found by their address instead of through a hash table, a trick borrowed from the 3DS port.</li>
+</ul>
+<h2>Finding the rest</h2>
+<p>This post first said that version held &quot;a steady 30 fps&quot;. That was wrong. I had counted the game's own steps, not the pictures that reached the screen. Counting pictures, on all eight tracks, showed 26 to 30 a second and pauses of up to about two seconds. The 60 fps version showed only 30 to 33 on three of the tracks.</p>
+<p>What was left turned out to be mostly waiting:</p>
+<ul>
+<li><strong>Send only what changed.</strong> An animated texture made the game resend a large part of video memory every frame. Now the GPU draws just the changed pieces into it.</li>
+<li><strong>Copy on the GPU.</strong> The video screens beside two of the tracks show the race itself. The game was reading that picture back from the GPU every frame.</li>
+<li><strong>Don't wait for a new texture.</strong> The game waited for the GPU before filling a texture it had only just made. On Valparaiso that cost 4 to 8 ms of every frame.</li>
+<li><strong>Draw once, on time.</strong> Each frame was drawn twice, and after a hiccup the game skipped pictures to catch up.</li>
+</ul>
+<p>There is now one entry in Ports, and a new line in the game's OPTIONS menu picks the mode:</p>
+<ul>
+<li><strong>FAVOR RESOLUTION:</strong> double the PlayStation's resolution at the game's own 30 fps. A new install starts with this.</li>
+<li><strong>FAVOR PERFORMANCE:</strong> the PlayStation's resolution, with in-between pictures at 60 fps.</li>
+</ul>
+<p>These are pictures shown per second in two-lap autopilot races, before and after this round:</p>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Resolution</th>
+<th>Performance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Talon's Reach</td>
+<td>28.0 → 30.0</td>
+<td>56.9 → about 60</td>
+</tr>
+<tr>
+<td>Sagarmatha</td>
+<td>28.4 → not measured</td>
+<td>55.0 → 60.0</td>
+</tr>
+<tr>
+<td>Valparaiso</td>
+<td>26.5 → 30.0</td>
+<td>30.0 → 60.0</td>
+</tr>
+<tr>
+<td>Vostok Island</td>
+<td>28.2 → 30.0</td>
+<td>30.0 → 60.0</td>
+</tr>
+<tr>
+<td>Spilskinanke</td>
+<td>27.3 → 30.0</td>
+<td>32.5 → 60.0</td>
+</tr>
+</tbody>
+</table>
+<p>I haven't measured Gare d'Europa, Odessa Keys or Phenitia Park since these changes. I also haven't tried double resolution and 60 fps together again; that was too much for the GPU before.</p>
+<p>If you downloaded v0.1.0, please update. It was missing the settings I use on my own handheld, so it started with much heavier ones. The new version starts with the right ones, and replaces the old ones if you never changed them. Delete the old <code>Wipeout XL 60fps.sh</code> from <code>roms/ports/</code>.</p>
+<h2>Two screens</h2>
+<p>Position, lap, checkpoint timer, lap times, weapon and music move to the bottom screen, with PREV and NEXT to change the song. The speedometer, race alerts, the pause menu and results stay on top.</p>
+<figure><img src="/img/xl-rgds-hud.png" alt="The bottom screen: position 1 of 12, lap 2 of 2, lap times, a large weapon icon, and PREV and NEXT around Loops of Fury by the Chemical Brothers" loading="lazy"><figcaption>The bottom screen, captured during another autopilot race.</figcaption></figure>
+<p>My first try opened a second window for the bottom screen. It was slow, and the game was drawn across both panels. Now the game drives the bottom panel itself and draws the race display in one pass. With FAVOR PERFORMANCE, the bottom screen refreshes every other frame so the GPU keeps up.</p>
+<h2>What's been tested</h2>
+<p>I've played the earlier version on my RG DS Plus, but not from start to finish or through every track and mode. The new version has been through unattended tests on the handheld: the races above, switching FAVOR, saving, loading and quitting. Its music hasn't been checked by ear yet, and I haven't confirmed that tapping PREV and NEXT changes the song.</p>
+<p>If the second screen gets in the way, a setting puts everything back on the top one.</p>
+<p>You need your own disc image of the game. The download contains no game data, and its notes cover installing it.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/lot-radio-rg-ds-plus/"><span>Newer</span>The Lot Radio on a dual-screen handheld</a>
+  <a href="/x-wing-rg-ds-plus/"><span>Older</span>X-Wing on both screens of the RG DS Plus</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

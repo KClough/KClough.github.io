@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sega Rally on the 3DS | Kevin Clough</title>
+<meta name="description" content="The 1995 arcade game on the New 3DS, running from your own ROM set, drawing about 57.5 pictures a second in stereo 3D like the arcade, with widescreen races.">
+<meta property="og:title" content="Sega Rally on the 3DS">
+<meta property="og:description" content="The 1995 arcade game on the New 3DS, running from your own ROM set, drawing about 57.5 pictures a second in stereo 3D like the arcade, with widescreen races.">
+<meta property="og:image" content="https://kclough.github.io/img/srally-demo-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-21">December 21, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Sega Rally on the 3DS</h1>
+    <p class="lede">The 1995 arcade game on the New 3DS, running from your own ROM set, drawing about 57.5 pictures a second in stereo 3D like the arcade, with widescreen races.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, test release available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/RetroValou/Sega-Model2-recomp-PSVita">Sega-Model2-recomp-PSVita by RetroValou</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/Sega-Model2-recomp-3ds/releases/tag/3ds-v0.1.0">Download: test release 3ds-v0.1.0</a><a href="https://github.com/KClough/Sega-Model2-recomp-3ds/tree/n3ds">KClough/Sega-Model2-recomp-3ds, branch n3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>This is the arcade version of Sega Rally Championship, not the Saturn one. RetroValou's project translates games for Sega's Model 2 arcade board into C++ that runs on the PS Vita. I started from that and added a New 3DS version, with its own renderer and the 3D slider.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/srally-l.png" alt="A white Toyota Celica sliding along a gravel road between green hills, seen from behind" width="400" height="240"><img class="right" src="/img/srally-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of a race, captured in the emulator.</span></figcaption></figure>
+<h2>Will it fit?</h2>
+<p>Before writing a renderer, I ran the game on the console with no picture at all, just to time it. The arcade board steps the game 57.5 times a second, which leaves 17.4 milliseconds for each step. On one processor core it needed 22.4, before drawing anything.</p>
+<p>So the work is split. The game and the drawing lists run on the main core, and the geometry and sound run on one of the New 3DS's extra cores. In the first version the geometry was only worked out in full for every second step. The game ran at the arcade's speed, but you saw 28.8 pictures a second where the arcade showed 57.5.</p>
+<figure class="shots"><div><img src="/img/srally-demo-1.png" alt="A Lancia Delta in Martini colors leaping over a crest on a red dirt road, with a Toyota behind it" width="400" height="240" loading="lazy"><img src="/img/srally-demo-2.png" alt="The Lancia kicking up gravel beside the Toyota on an open bend" width="400" height="240" loading="lazy"><img src="/img/srally-demo-3.png" alt="The Lancia sliding through a tunnel lit in orange" width="400" height="240" loading="lazy"></div><figcaption>The arcade's own demo, running in the emulator in widescreen.</figcaption></figure>
+<h2>Twice the pictures</h2>
+<p><em>Added December 24, 2026.</em> The newest version draws a picture for every step, about 57.5 a second in stereo 3D, without skipping any. Three changes made room for that:</p>
+<ul>
+<li><strong>Cheaper sound.</strong> The sound board's code does less work, and its output is still the same bit for bit.</li>
+<li><strong>Overlapping work.</strong> The graphics chip draws one picture while the processor works on the next.</li>
+<li><strong>Textures in video memory.</strong> This was the big one. A reader suggested a compressed texture format called ETC1. Tests on the console showed that reading textures was the bottleneck, and copying them to the 3DS's faster video memory was enough without compressing them. In the test race, the graphics chip's time fell from 14.7 to 9.5 milliseconds a picture, and the picture stayed the same.</li>
+</ul>
+<p>The timings below are from one race on my New 3DS, with widescreen on and the 3D slider up nearly the whole time. Each step has 17.4 milliseconds.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Average</th>
+<th>Slowest 2 seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pictures a second</td>
+<td>57.5</td>
+<td>52.0</td>
+</tr>
+<tr>
+<td>Game, main core</td>
+<td>10.5 ms</td>
+<td>13.6 ms</td>
+</tr>
+<tr>
+<td>Drawing lists, main core</td>
+<td>3.7 ms</td>
+<td>7.4 ms</td>
+</tr>
+<tr>
+<td>Geometry and sound, second core</td>
+<td>11.2 ms</td>
+<td>15.2 ms</td>
+</tr>
+<tr>
+<td>Graphics chip</td>
+<td>10.5 ms</td>
+<td>14.4 ms</td>
+</tr>
+</tbody>
+</table>
+<h2>Straight from your own ROMs</h2>
+<p><em>Added December 27, 2026.</em> Until now, the finished program contained code made from the arcade ROMs, so I couldn't share it. The new version contains none. Each time it starts, it reads your own ROM set from the SD card, and small interpreters run the game's code from there.</p>
+<p>Interpreting costs time, and the first version of this ran a little slower and its sound broke up in places. After that I gave the main core less to do, and let the sound carry on when a picture is late. These are timings of the same scripted race on my New 3DS, two runs each:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Before, with translated code</th>
+<th>First interpreter version</th>
+<th>Interpreters now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps over 17.4 ms, of 6,000</td>
+<td>411 and 418</td>
+<td>337 and 343</td>
+<td>70 and 71</td>
+</tr>
+<tr>
+<td>Speed at the start of the race</td>
+<td>90%</td>
+<td>90%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Gaps in the sound</td>
+<td>8 and 9</td>
+<td>8 and 8</td>
+<td>3 and 3</td>
+</tr>
+</tbody>
+</table>
+<h2>A crash the emulator allowed</h2>
+<p>That first test ran in the emulator and crashed on the console before it had started. It asked for one block of 116 MB of memory. The console refuses that, but the emulator hands it over without complaint. Splitting the memory the usual way and keeping one copy of the large tables, not two, fixed it.</p>
+<h2>Depth and a wider road</h2>
+<p>With the slider up, both eyes draw the same scene, moved sideways according to distance. The rev counter's needle and the mirror's frame are flat overlays, so they stay level with the screen.</p>
+<p>Races also fill the whole width of the 3DS screen. The picture isn't stretched: the port keeps more of the scenery at each side, and moves the times and your position out to the edges. Menus stay in the original shape. Tapping the bottom screen switches it on and off.</p>
+<h2>On the console</h2>
+<p>It runs at about 57.5 pictures a second on my New 3DS with stereo and widescreen on, apart from a few short dips. The 3D is comfortable. Smoothed edges are now off by default, because they bring it back to 28.8 pictures a second. The Y button switches them on.</p>
+<p>A menu before the game lets you choose the region, difficulty and steering. The Gentle steering, which turns the wheel smoothly, is new and has only been checked in the emulator; Direct is the one I've played with. Using the C-stick as a gradual gas and brake pedal has only been checked in the emulator so far.</p>
+<p>The <a href="https://github.com/KClough/Sega-Model2-recomp-3ds/releases/tag/3ds-v0.1.0">test release</a> has a CIA and a .3dsx. You need your own ROM set, MAME's <code>srallyc</code>. I got to the third race with the build just before it, and I haven't finished the game. I haven't tested it on an original 3DS, and I don't expect it to start there, because it has less memory than the port needs.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/lucky-and-wild-3ds/"><span>Newer</span>Lucky &amp; Wild on the 3DS</a>
+  <a href="/road-rash-jailbreak-3ds/"><span>Older</span>Road Rash: Jailbreak on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

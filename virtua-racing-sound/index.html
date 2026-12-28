@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording a cartridge&#39;s sound without the emulator it asked for | Kevin Clough</title>
+<meta name="description" content="Virtuous Speedway&#39;s build needs a Windows emulator to capture its sound effects. We made the same recordings on a Mac.">
+<meta property="og:title" content="Recording a cartridge&#39;s sound without the emulator it asked for">
+<meta property="og:description" content="Virtuous Speedway&#39;s build needs a Windows emulator to capture its sound effects. We made the same recordings on a Mac.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-14">December 14, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Recording a cartridge&#39;s sound without the emulator it asked for</h1>
+    <p class="lede">Virtuous Speedway&#39;s build needs a Windows emulator to capture its sound effects. We made the same recordings on a Mac.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Personal build</dd></div>
+    <div><dt>Tested on</dt><dd>Build checked, not yet played on the console</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Airrel/Virtuous-Speedway-3DS">Virtuous Speedway 3DS by Airrel</a></dd></div>
+    
+  </dl>
+  <div class="prose">
+<p>Virtuous Speedway 3DS is a port of Virtua Racing Deluxe from the 32X. It ships no game data. Instead, its build script plays your cartridge image in BizHawk and records each sound effect. BizHawk is a Windows program, and its Linux version wouldn't start in Docker on an Apple silicon Mac.</p>
+<p>BizHawk's 32X support is itself built on another emulator, PicoDrive, which does run natively on a Mac. So we wrote a small front end that loads PicoDrive directly and follows the same recording schedule. The project's own script runs unchanged and doesn't know the difference.</p>
+<p>The whole set takes about 75 seconds to record. PicoDrive produces exactly 735 samples per frame, so nothing drifts, and the loop points and lengths matched what the script expects.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/wipeout-xl-3ds/"><span>Newer</span>WipEout XL on the 3DS</a>
+  <a href="/wipeout-3ds/"><span>Older</span>The first WipEout on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

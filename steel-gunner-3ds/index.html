@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Gunner and Burning Force on the 3DS | Kevin Clough</title>
+<meta name="description" content="Three more Namco arcade games on the code from my Lucky &amp; Wild port, with stereo 3D and touch-screen aiming.">
+<meta property="og:title" content="Steel Gunner and Burning Force on the 3DS">
+<meta property="og:description" content="Three more Namco arcade games on the code from my Lucky &amp; Wild port, with stereo 3D and touch-screen aiming.">
+<meta property="og:image" content="https://kclough.github.io/img/steelgunner-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-22">December 22, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Steel Gunner and Burning Force on the 3DS</h1>
+    <p class="lede">Three more Namco arcade games on the code from my Lucky &amp; Wild port, with stereo 3D and touch-screen aiming.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/LUCKYnWILD/Lucky-and-Wild-Reloaded-HD">Lucky &amp; Wild Reloaded HD by LUCKYnWILD</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/Lucky-and-Wild-Reloaded-HD/blob/steel-gunner/n3ds/STEEL-GUNNER.md">KClough/Lucky-and-Wild-Reloaded-HD, branch steel-gunner</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Steel Gunner 2, Steel Gunner and Burning Force run on the same Namco arcade board as <a href="/lucky-and-wild-3ds/">Lucky &amp; Wild</a>. LUCKYnWILD's recompiler already translated that board's main processors into C, and my 3DS version already drew its graphics with the 3D slider. So these three games mostly needed what makes each of them different.</p>
+<figure class="shots"><div><img src="/img/steelgunner-1.png" alt="A street at night with a fireball on the left, a jet-pack trooper in the air and a white car on the right" width="400" height="240" loading="lazy"><img src="/img/steelgunner-2.png" alt="Green robots advancing past orange and white fuel tanks under a grey sky" width="400" height="240" loading="lazy"><img src="/img/steelgunner-3.png" alt="A red and white robot boss rising out of a blue sea, seen from a hovering craft's cockpit" width="400" height="240" loading="lazy"></div><figcaption>Steel Gunner 2, Steel Gunner and Burning Force, from the test build on a Mac, which runs the same translated code.</figcaption></figure>
+<h2>A gun on a touch screen</h2>
+<p>Steel Gunner and its sequel are light-gun games. On the 3DS you drag on the bottom screen to move the sight, like a mouse, and holding the stylus down fires. Left and right on the D-pad change how far the sight moves for each drag. The C-Stick and the Circle Pad aim too.</p>
+<p>The first Steel Gunner has no sight of its own. It only shows a mark where your shots land, a few frames after you fire. When that mark is gone, the port draws the same mark where the gun points, so there's always exactly one.</p>
+<h2>One more chip</h2>
+<p>The first Steel Gunner and Burning Force use an older input chip than Lucky &amp; Wild, a small Hitachi processor. I wrote a core for it, following how MAME describes the chip.</p>
+<h2>A sound check that came too early</h2>
+<p>Burning Force was silent on the console. Shortly after starting, it releases the sound processor and expects an answer within about two frames, or it holds the sound processor off for good. The 3DS port runs sound one frame behind, on a second core, so the answer came too late. Now sound runs in step with the game on the main core for the first ten seconds, then moves to the second core.</p>
+<p>Burning Force's sea is a single layer whose colours rotate every frame. Decoding it again each frame cost too much, so each patch of the layer remembers which colours it uses and is recoloured in place. In testing off the console, that roughly halved the time to draw a picture.</p>
+<h2>Depth</h2>
+<p>The arcade board has no 3D models: everything is a flat picture drawn bigger as it gets closer. Here the size each picture is drawn at gives its distance. In Burning Force the ground also gets deeper towards the horizon. The score and the gauges stay at the screen.</p>
+<h2>On the console</h2>
+<p>I've played these on my New 3DS, but none of them to the end. They're one player only.</p>
+<p>There's no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM sets, and you build it yourself. Burning Force also needs the <code>ordyne</code> set, for a table of sprite sizes. I haven't tested on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/space-gun-3ds/"><span>Newer</span>Space Gun on the 3DS</a>
+  <a href="/super-chase-3ds/"><span>Older</span>Super Chase on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

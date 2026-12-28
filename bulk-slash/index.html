@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk Slash on four handhelds | Kevin Clough</title>
+<meta name="description" content="Thanks to wootbeer&#39;s decompilation, Hudson&#39;s 1997 Saturn mech game now runs on my New 3DS in stereo 3D, and on the RG DS Plus, the Retroid Pocket Flip 2 and the Steam Deck.">
+<meta property="og:title" content="Bulk Slash on four handhelds">
+<meta property="og:description" content="Thanks to wootbeer&#39;s decompilation, Hudson&#39;s 1997 Saturn mech game now runs on my New 3DS in stereo 3D, and on the RG DS Plus, the Retroid Pocket Flip 2 and the Steam Deck.">
+<meta property="og:image" content="https://kclough.github.io/img/bulkslash-3ds-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Bulk Slash on four handhelds</h1>
+    <p class="lede">Thanks to wootbeer&#39;s decompilation, Hudson&#39;s 1997 Saturn mech game now runs on my New 3DS in stereo 3D, and on the RG DS Plus, the Retroid Pocket Flip 2 and the Steam Deck.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>3DS test release available, three pull requests in review</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS, Anbernic RG DS Plus, Retroid Pocket Flip 2, Steam Deck OLED</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/wootbeer/bulkslashdecomp">bulkslashdecomp by wootbeer</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/bulkslashdecomp/releases/tag/3ds-v0.1.0">Download for the New 3DS: test release 3ds-v0.1.0</a><a href="https://github.com/KClough/bulkslashdecomp/tree/n3ds">3DS source, branch n3ds</a><a href="https://github.com/wootbeer/bulkslashdecomp/pull/2">Pull request: save states (2)</a><a href="https://github.com/wootbeer/bulkslashdecomp/pull/3">Pull request: faster stages (3)</a><a href="https://github.com/wootbeer/bulkslashdecomp/pull/4">Pull request: RG DS Plus (4)</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>I'd been trying to get good Saturn performance on my RG DS Plus, and Bulk Slash was one of the games I tried. In an emulator it was painfully slow, with graphics missing. Then wootbeer released a <a href="https://github.com/wootbeer/bulkslashdecomp">complete decompilation</a>.</p>
+<p>It's a wonderful piece of work, and everything below stands on it. All 14 of the game's programs build back to the original, byte for byte. On top of that there's a polished port for Windows, Linux and Android, with widescreen, new effects and clear documentation. Thank you, wootbeer!</p>
+<p>A native port doesn't have to imitate a whole Saturn, so I wanted to see how many of my handhelds could run it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pictures a second in the stages</th>
+<th>Renderer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New 3DS</td>
+<td>30, in stereo 3D</td>
+<td>new</td>
+</tr>
+<tr>
+<td>RG DS Plus</td>
+<td>30, on two screens</td>
+<td>new</td>
+</tr>
+<tr>
+<td>Retroid Pocket Flip 2</td>
+<td>about 60</td>
+<td>wootbeer's, sped up</td>
+</tr>
+<tr>
+<td>Steam Deck OLED</td>
+<td>90, with every effect at its maximum</td>
+<td>wootbeer's, sped up</td>
+</tr>
+</tbody>
+</table>
+<p>The Saturn game runs its stages at 30. Above that, the port's Smooth motion setting draws extra pictures between the game's own.</p>
+<h2>New 3DS</h2>
+<figure class="stereo"><div class="eyes"><img src="/img/bulkslash-l.png" alt="The blue mech hovering over a city crossing, with office towers and a green tree around it" width="400" height="240"><img class="right" src="/img/bulkslash-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of stage 1, captured in the emulator.</span></figcaption></figure>
+<p>The original port draws with Vulkan, which the 3DS doesn't have, so this version has a new renderer. The 3D slider works: your mech sits at the depth of the screen and the city stretches away behind it. The stages fill the wide top screen. The radar, energy, score, time and speed are on the bottom one.</p>
+<p>On my New 3DS, a scripted run through the opening of each of the seven stages held 30 pictures a second with the 3D slider at full. The exception was the first second of a stage, where six to ten pictures came late.</p>
+<figure class="shots"><div><img src="/img/bulkslash-3ds-1.png" alt="The mech above a dark road at night, with a glowing violet dome and towers ahead" width="400" height="240" loading="lazy"><img src="/img/bulkslash-3ds-2.png" alt="The mech on a platform in space, facing four bombs under yellow markers" width="400" height="240" loading="lazy"><img src="/img/bulkslash-3ds-3.png" alt="The mech fighting a large violet boss in a white hangar" width="400" height="240" loading="lazy"></div><figcaption>Stages 2, 4 and 7 on the 3DS, captured in the emulator.</figcaption></figure>
+<h2>RG DS Plus</h2>
+<p>This is the handheld where the emulator had struggled. The Vulkan renderer wasn't an option here either: one picture of stage 1 took 265 milliseconds, and there are only 33 for each. A new OpenGL ES renderer, without the port's added effects, holds 30 in all seven stages.</p>
+<p>It also uses the second screen. The radar moved there and grew, with your energy, score, time and speed around it, over the sky of the stage you're in.</p>
+<figure><img src="/img/bulkslash-rgds.jpg" alt="Left, the mech fighting a tank boss in a long corridor. Right, a large radar with energy, score, time and speed around it" loading="lazy"><figcaption>Stage 7 on the RG DS Plus: the top screen on the left, the bottom one on the right.</figcaption></figure>
+<h2>Flip 2 and Steam Deck</h2>
+<p>These two are fast enough for the original renderer, but not with everything switched on. The most expensive step works out the Saturn's background layers for every dot on the screen, even where most of those layers are empty. Now the screen is checked in small tiles, and each tile only does the work it needs. On the Flip 2, one heavy picture went from 40.6 milliseconds to 14.9.</p>
+<p>The Flip 2 now runs all seven stages at about 60 with the Modern preset. The resolution adjusts itself to between 600 and 996 lines, scaled up to the 1080p screen.</p>
+<p>On the Deck, stage 1 with every effect at its maximum ran at 26 pictures a second in the official 1.0.0 release. With the change, all seven stages hold 90. The one setting that doesn't fit is the strongest edge smoothing, so that stays at 2x2.</p>
+<figure><img src="/img/bulkslash-deck.jpg" alt="The mech with glowing exhaust in front of a dark tower with rows of white lights" loading="lazy"><figcaption>Stage 2 with every effect at its maximum, rendered on the Steam Deck.</figcaption></figure>
+<h2>An arrow that pointed the wrong way</h2>
+<p>While playing on the Flip 2, I noticed that the orange arrow to the next target often pointed somewhere else. The game had worked out the right direction, but one number got lost on the way to the code that turns the arrow. wootbeer merged <a href="https://github.com/wootbeer/bulkslashdecomp/pull/1">the fix</a> the same day.</p>
+<h2>Save anywhere</h2>
+<p>All four versions have save states: six slots, each with a small picture, that work in stages, boss fights, films and menus.</p>
+<p>That's harder here than in an emulator, which can write down the whole imaginary console. In a native port, the game's place in its own code is on the processor's stack. So a state keeps that stack too, along with the game's memory and the sound. In the tests, a loaded game carried on exactly like one that had never stopped.</p>
+<p>There's one catch: a state only works in the exact build that made it. The game's normal saves carry over between versions.</p>
+<h2>What went back</h2>
+<p>Save states and the faster drawing are offered to the original project, and so is the RG DS Plus version, if wootbeer would like it there. The 3DS version lives in my fork.</p>
+<h2>What's been tested</h2>
+<p>The speeds come from scripted runs on each device, covering part of every stage. I've also played some of them by hand, but I haven't gone from start to finish on any of them. The released 3DS build is slightly newer than the one I played, and that exact build has only run in the emulator. I haven't tested an original 3DS. I don't expect it to start there, because the port needs more memory than that has.</p>
+<p>Everything was tested with the English patch 1.001, not the Japanese disc.</p>
+<p>The 3DS version is the only one with a download from me. It includes no disc image, so you need your own. The program does contain the game's code, translated to C, as wootbeer's releases do. Please report 3DS problems to me rather than to wootbeer.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/nad-c388-remote/"><span>Newer</span>A remote that knows what the amplifier is doing</a>
+  <a href="/quake-3-3ds/"><span>Older</span>Quake III Arena in stereo</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

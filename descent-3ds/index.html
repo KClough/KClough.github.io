@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descent on the 3DS, using a 1995 VR headset mode | Kevin Clough</title>
+<meta name="description" content="GPU rendering, working controls and stereo 3D for Descent, with Descent II following.">
+<meta property="og:title" content="Descent on the 3DS, using a 1995 VR headset mode">
+<meta property="og:description" content="GPU rendering, working controls and stereo 3D for Descent, with Descent II following.">
+<meta property="og:image" content="https://kclough.github.io/img/descent-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-16">November 16, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Descent on the 3DS, using a 1995 VR headset mode</h1>
+    <p class="lede">GPU rendering, working controls and stereo 3D for Descent, with Descent II following.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, download available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/RossMeikleham/DXX-3DS">DXX-3DS by Ross Meikleham</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/DXX-3DS/tree/n3ds">KClough/DXX-3DS, branch n3ds</a><a href="https://github.com/KClough/DXX-3DS/releases">Download (.3dsx)</a><a href="https://github.com/RossMeikleham/DXX-3DS/pull/3">Controls, pull request 3</a><a href="https://github.com/RossMeikleham/DXX-3DS/pull/5">GPU and stereo, pull request 5</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Descent supported VR headsets in 1995, so its engine already knows how to draw the mine once for each eye. The 3DS port didn't use that. Now the 3D slider does.</p>
+<figure><img src="/img/descent.png" alt="A mine tunnel in Descent with yellow and black hazard stripes and a green targeting reticle" loading="lazy"><figcaption>Descent drawn by the 3DS's GPU.</figcaption></figure>
+<h2>The ship that spun on its own</h2>
+<p>First, the port had to be playable. The ship slowly rolled by itself, and the cause was a good one. An unassigned mouse axis was stored as number 255, and the game used it to read past the end of a three-item list. What it found there was the lighting data, so the ship rolled according to how bright the room was.</p>
+<p>The same pull request adds:</p>
+<ul>
+<li>controls for the C-stick and the extra shoulder buttons</li>
+<li>a menu for saving and loading, which the 3DS had no button for</li>
+<li>a touch panel with your shields, weapons and keys</li>
+<li>fixes for several ways the game could hang when closed</li>
+</ul>
+<h2>Onto the GPU</h2>
+<p>The original port drew every polygon on the processor. I expected doing that twice for stereo to be too slow, so Descent now uses the GPU. On the console it's smoother than before, with 3D on or off, though I haven't measured by how much.</p>
+<p>The real hardware showed problems the emulator hid. Parts of the screen were bright green, because the emulator clears memory that the console doesn't.</p>
+<figure class="shots"><div><img src="/img/descent-1.png" alt="Green plasma shots flying down a rocky mine tunnel between yellow lights" width="400" height="240" loading="lazy"><img src="/img/descent-2.png" alt="A burst of green smart missile fragments in a dark cavern" width="400" height="240" loading="lazy"><img src="/img/descent-3.png" alt="A robot and other lights at the far end of a mine tunnel, next to an open door" width="400" height="240" loading="lazy"></div><figcaption>Fights from recorded demos, played back in the emulator.</figcaption></figure>
+<p>Descent II has the same renderer, stereo and a touch panel with weapon icons and Guide-Bot commands.</p>
+<h2>Try it</h2>
+<p>The pull requests haven't been merged, and the original project hasn't changed since 2018, so there are now ready-made .3dsx files for both games on the <a href="https://github.com/KClough/DXX-3DS/releases">Releases page</a> of my fork. They need a New 3DS and the data files from your own copy of each game; the release notes say where they go. Both games have run in 3D on the console. Descent II's touch panel has only been checked in the emulator, and I haven't played either game from start to finish.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/blake-stone-3ds/"><span>Newer</span>Blake Stone: turning with the second stick</a>
+  <a href="/doom-strife-3ds/"><span>Older</span>Doom and Strife in stereo</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quake III Arena in stereo | Kevin Clough</title>
+<meta name="description" content="The 3D slider now works in Quake III Arena on the New 3DS, and you can play against others over Wi-Fi.">
+<meta property="og:title" content="Quake III Arena in stereo">
+<meta property="og:description" content="The 3D slider now works in Quake III Arena on the New 3DS, and you can play against others over Wi-Fi.">
+<meta property="og:image" content="https://kclough.github.io/img/quake3-1.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Quake III Arena in stereo</h1>
+    <p class="lede">The 3D slider now works in Quake III Arena on the New 3DS, and you can play against others over Wi-Fi.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/masterfeizz/ioQuake3DS">ioQuake3DS by masterfeizz</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ioQuake3DS">KClough/ioQuake3DS</a><a href="https://github.com/KClough/picaGL/tree/quake3">picaGL, branch quake3</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>After <a href="/quake-3ds/">Quake</a> and <a href="/quake-2-3ds/">Quake II</a>, there was one left. masterfeizz had already brought Quake III Arena to the 3DS, with a separate drawing thread and a sharp 800-pixel mode. It didn't have stereo 3D.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/quake3-l.png" alt="An armed player running past stone steps, seen through the flash of a machine gun, with an empty shell in the air" width="400" height="240"><img class="right" src="/img/quake3-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of the same moment, captured in the emulator.</span></figcaption></figure>
+<h2>One frame, drawn twice</h2>
+<p>The obvious way to make stereo is to run the whole picture twice, once for each eye. That's a lot of work for a small console. Most of it doesn't depend on the eye, though: which walls are in view, where the players are, how the lights flicker.</p>
+<p>So the game now prepares each frame once and produces a list of things to draw. That list is played back for each eye, with only the viewpoint changed. While you play in 3D, the game aims for a steady 30 pictures a second. With the slider down, you get the 800-pixel mode back.</p>
+<p>Your gun is a special case, as it was in Quake. It's so close to the camera that it would split in two, so it gets its own gentle depth, just in front of the screen. The status bar floats in front of that.</p>
+<h2>What the emulator didn't show</h2>
+<p>The first version ran well in the emulator. On my 3DS, it froze on the intro film. Once that was fixed, it froze when I moved the slider.</p>
+<p>That second freeze took two fixes. First, the console's fast video memory was completely full, so the picture for the right eye ended up in ordinary memory. In 3D, each eye only needs half of the 800-pixel picture, so the right eye now uses the half that would sit empty.</p>
+<p>Then it froze again, a few seconds into a match. In 3D there's twice as much to draw, and when a buffer filled up in the middle of an object, the rest of that object was drawn from the wrong place. Since that was fixed, I've played for minutes at a time in 3D without a freeze.</p>
+<h2>Playing together</h2>
+<p>The network code was in the original port. I made it work from start to finish on the 3DS: finding games on your Wi-Fi, hosting them, and choosing one with the buttons instead of the touch screen.</p>
+<p>I tested this on the real console with <a href="/devloop-3ds/">Dev Loop</a>. In one run, my 3DS hosted a match and an emulated 3DS joined it over Wi-Fi. In another, the console found a server on my Mac from the game's menu, joined it and fought bots.</p>
+<p>Many internet servers check that your game files are the originals. This version has the game's own code built in to make it faster, so it can't pass that check. It says so right away and doesn't try to join.</p>
+<figure class="shots"><div><img src="/img/quake3-1.png" alt="A player on dark steps, seen through the flash of a machine gun" width="400" height="240" loading="lazy"><img src="/img/quake3-2.png" alt="A round stone room with a glowing star on the floor" width="400" height="240" loading="lazy"><img src="/img/quake3-4.png" alt="A rocket exploding in a hall lined with skulls" width="400" height="240" loading="lazy"></div><figcaption>Flat views from the demo recording that ships with the game, captured in the emulator.</figcaption></figure>
+<p>There's also gyro aim, a faster C-stick with its own speed setting, and menus that work with the D-pad.</p>
+<h2>What's been tested</h2>
+<p>On my New 3DS, 3D averages 30 pictures a second in matches with bots. Two heavier moments I measured dipped to about 27 and 29. 2D ran at about 60 in the first arena. A map takes around 20 to 30 seconds to load, and the game can pause for a second or two when a new player joins.</p>
+<p>I've played matches on the console, but I haven't gone through all the arenas. I haven't tried gyro aim on the console yet, or a match between two real 3DSes. I haven't tested this version on an original 3DS.</p>
+<p>There's no download yet, but the <a href="https://github.com/KClough/ioQuake3DS">source</a> is public, with build steps. You need the data files from your own copy of the game.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/bulk-slash/"><span>Newer</span>Bulk Slash on four handhelds</a>
+  <a href="/devloop-3ds/"><span>Older</span>Testing on a real 3DS without touching it</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

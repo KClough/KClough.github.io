@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WipEout 3 on the 3DS | Kevin Clough</title>
+<meta name="description" content="A New 3DS port of the ship3out reconstruction, with the 3D slider controlling real depth.">
+<meta property="og:title" content="WipEout 3 on the 3DS">
+<meta property="og:description" content="A New 3DS port of the ship3out reconstruction, with the 3D slider controlling real depth.">
+<meta property="og:image" content="https://kclough.github.io/img/wo3-l.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-16">December 16, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>WipEout 3 on the 3DS</h1>
+    <p class="lede">A New 3DS port of the ship3out reconstruction, with the 3D slider controlling real depth.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Playable, download available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS XL and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://codeberg.org/hueponik/ship3out">ship3out by hueponik</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ship3out">KClough/ship3out, branch n3ds</a><a href="https://github.com/KClough/ship3out/releases">Download (.3dsx)</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>This is a port of ship3out, a reconstruction of WipEout 3: Special Edition, to the New 3DS. It's the third WipEout we've brought to the console, after <a href="/wipeout-3ds/">the original</a> and <a href="/wipeout-xl-3ds/">XL</a>.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/wo3-l.png" alt="A yellow and teal ship racing towards a yellow billboard" width="400" height="240"><img class="right" src="/img/wo3-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of a race in the emulator.</span></figcaption></figure>
+<h2>How it works</h2>
+<p>The game runs on the New 3DS's extra core. While it works on the next step, the main cores draw the previous one.</p>
+<p>The first version replayed the PlayStation's own drawing commands. It worked, but it was the PlayStation picture: 4:3, 25 pictures a second and no real depth buffer. ship3out also describes each scene as 3D data for its Remastered renderer, so races now use that instead. They fill the whole screen and have a real camera for each eye. Menus still use the original drawing.</p>
+<figure class="shots"><div><img src="/img/wo3-race-1.png" alt="A ship passing under a large screen showing a green robot" width="400" height="240" loading="lazy"><img src="/img/wo3-race-2.png" alt="The ship heading for a yellow billboard in a wide tunnel" width="400" height="240" loading="lazy"><img src="/img/wo3-race-3.png" alt="The ship on a banked bend, with a red and yellow sign ahead" width="400" height="240" loading="lazy"></div><figcaption>A race in the emulator, with the 3D slider down.</figcaption></figure>
+<h2>30 pictures from a 25 Hz game</h2>
+<p>This is the European version, which updates 25 times a second. Speeding it up to 30 would make the game itself 20% faster. Instead, the game keeps its own pace and the 3DS draws pictures in between its steps.</p>
+<p>On my New 3DS XL, my longest measured race in 3D averaged about 29 pictures a second. It isn't a locked 30 yet: busy spots can dip to about 25, with the slider up or down. The game itself keeps its speed.</p>
+<h2>The movies</h2>
+<p>The console couldn't decode the disc's movies fast enough, even with the work split over two cores. A script now converts them once, from your own disc, into a texture format the 3DS's GPU reads directly. They play at full speed.</p>
+<h2>Music on the bottom screen</h2>
+<figure><img src="/img/wo3-music.png" alt="The bottom screen, showing the track number, time, title and artist, with PREV, RANDOM and NEXT below" loading="lazy"><figcaption>The music screen in the emulator.</figcaption></figure>
+<p>As in <a href="/wipeout-3ds/">the first WipEout</a>, the bottom screen shows the track and lets you change it, using the game's own menu font. A pick lasts until the race ends.</p>
+<p>The two screens on my console show the same grey differently: bluish on top, pinkish below. The music screen's colors are adjusted so the two look close there. On another 3DS they may not match as well.</p>
+<h2>What broke on real hardware</h2>
+<p>The emulator was happy well before the console was.</p>
+<ul>
+<li>
+<p><strong>Missing track and HUD.</strong> Textures were cached in blocks that were too large. The cache ran out and thousands of polygons a second were dropped. Smaller blocks fixed it.</p>
+</li>
+<li>
+<p><strong>Flickering depth.</strong> A quarter of the depth lookups were missing because newer entries overwrote older ones.</p>
+</li>
+<li>
+<p><strong>A five-second freeze.</strong> The likely cause was writing a log line to the SD card. Logging and CD audio now have threads of their own.</p>
+</li>
+<li>
+<p><strong>4× anti-aliasing hung my console's GPU</strong> on the first frame, so 2× is the default.</p>
+</li>
+<li>
+<p><strong>Garbled walls.</strong> I once saw letters on the track walls. I never managed to reproduce it, so I added checks that should repair a bad texture, but I can't say the cause is fixed.</p>
+</li>
+</ul>
+<p>I haven't gone through every track, or tested it on an original 3DS.</p>
+<p>There's a ready-made .3dsx on the <a href="https://github.com/KClough/ship3out/releases">Releases page</a>, built by GitHub. You need the European disc of WipEout 3: Special Edition, as a CUE and BIN. CHD images don't open on the 3DS yet. The release notes say where the files go, and how to convert the movies so they play at full speed.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/wipeout-3-rg-ds-plus/"><span>Newer</span>WipEout 3 at native resolution on the RG DS Plus</a>
+  <a href="/capcom-vs-snk-2-flip-2/"><span>Older</span>A 32-bit Capcom vs. SNK 2 on a 64-bit handheld</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picaGL: two eyes and a sideways bug | Kevin Clough</title>
+<meta name="description" content="Stereo support for the library that lets OpenGL games run on the 3DS.">
+<meta property="og:title" content="picaGL: two eyes and a sideways bug">
+<meta property="og:description" content="Stereo support for the library that lets OpenGL games run on the 3DS.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-11-14">November 14, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>picaGL: two eyes and a sideways bug</h1>
+    <p class="lede">Stereo support for the library that lets OpenGL games run on the 3DS.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>In review</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator, through Quake II</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/masterfeizz/picaGL">picaGL by masterfeizz</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/masterfeizz/picaGL/pull/6">Pull request 6</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>picaGL turns OpenGL calls into commands for the 3DS's graphics chip. The 3DS versions of <a href="/quake-3ds/">Quake</a> and <a href="/quake-2-3ds/">Quake II</a> both draw through it, and it had no way to draw a separate picture for each eye.</p>
+<p>Now a game can turn stereo on and choose which eye it's drawing. The library swaps the screen only when both pictures are ready. Games that never ask for stereo should behave exactly as before.</p>
+<h2>Up is sideways</h2>
+<p>The 3DS's top screen is mounted on its side, so picaGL rotates everything it draws. One calculation missed out on that. If a view was off-center, the picture moved up or down instead of left or right.</p>
+<p>It's an easy one to miss, because a centered view isn't affected. Stereo needs an off-center view for each eye, so it showed up straight away.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/duke-nukem-3ds/"><span>Newer</span>Duke Nukem 3D in stereo</a>
+  <a href="/half-life-3ds/"><span>Older</span>Half-Life on a current engine</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

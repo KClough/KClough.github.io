@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking for help without leaving the game | Kevin Clough</title>
+<meta name="description" content="A button on the RG DS Plus&#39;s second screen that answers questions about the game you&#39;re playing.">
+<meta property="og:title" content="Asking for help without leaving the game">
+<meta property="og:description" content="A button on the RG DS Plus&#39;s second screen that answers questions about the game you&#39;re playing.">
+<meta property="og:image" content="https://kclough.github.io/img/ask-moves.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-15">December 15, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>Asking for help without leaving the game</h1>
+    <p class="lede">A button on the RG DS Plus&#39;s second screen that answers questions about the game you&#39;re playing.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>In review, available in my fork</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/Bananalinux/BananaLinux/pull/540">Pull request 540</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>When I'm stuck in a game, I reach for my phone and dig through guide sites full of ads. The RG DS Plus has a second screen with nothing much to do while a game runs on the first, so we put the help there.</p>
+<p><strong>Ask</strong> is a new tile on BananaOS's game panel. You pick a common question or type your own, and a language model answers on the second screen while the game stays on the other.</p>
+<h2>What it knows</h2>
+<p>Every question includes the game's name and system. By default it also includes a screenshot, so &quot;where do I go now?&quot; works without describing the room you're in. That matters most for obscure games, translations and ROM hacks, which often have no guide at all.</p>
+<h2>Move lists</h2>
+<p>Ask for a character's moves and you get rows of arrows and buttons instead of &quot;quarter circle forward&quot;. Any answer can be pinned. Pins are saved as text files for each game, so a move list you've looked up once should still be there without Wi-Fi.</p>
+<figure><img src="/img/ask-moves.png" alt="A list of Sub-Zero's special moves, each with arrows and button boxes on the right" loading="lazy"><figcaption>A move list on the second screen, from the automated tests with made-up moves.</figcaption></figure>
+<p>DS games use both screens, so they get Ask in their own menu instead. That part is in <a href="/superdrastic/">SuperDrastic</a>.</p>
+<h2>Your own key</h2>
+<p>Nothing is bundled and nothing is sent until you add a key of your own. It works with Anthropic's models or any server that uses OpenAI's format, including one running at home. I've used it on the handheld with an Anthropic key. The other kind has only been tested against a stand-in server.</p>
+<p>The feature is waiting for review. Until then it's in <a href="https://github.com/KClough/BananaLinux">my BananaOS fork</a>.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/capcom-vs-snk-2-flip-2/"><span>Newer</span>A 32-bit Capcom vs. SNK 2 on a 64-bit handheld</a>
+  <a href="/superdrastic/"><span>Older</span>SuperDrastic: help and color for the DS menu</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortal Kombat&#39;s button that does nothing useful | Kevin Clough</title>
+<meta name="description" content="FBNeo offered a second Block button that couldn&#39;t do special moves. Checking it on 19 versions led to its removal.">
+<meta property="og:title" content="Mortal Kombat&#39;s button that does nothing useful">
+<meta property="og:description" content="FBNeo offered a second Block button that couldn&#39;t do special moves. Checking it on 19 versions led to its removal.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-13">December 13, 2026</time> <a href="/platform/emulation/">Emulation</a></p>
+    <h1>Mortal Kombat&#39;s button that does nothing useful</h1>
+    <p class="lede">FBNeo offered a second Block button that couldn&#39;t do special moves. Checking it on 19 versions led to its removal.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Fixed in FBNeo by the maintainer</dd></div>
+    <div><dt>Tested on</dt><dd>19 versions of the arcade game</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/finalburnneo/FBNeo">FBNeo</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/libretro/FBNeo/pull/1134">Pull request 1134</a><a href="https://github.com/finalburnneo/FBNeo/commit/bd9b8c0b447dc052f44e176e70e9d5524a943b15">The fix</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>In FBNeo, the first Mortal Kombat listed two Block buttons. They look interchangeable, but Sub-Zero's slide only works with the first. Map the second one and special moves that use Block quietly stop working.</p>
+<p>I suggested relabelling it. The maintainer asked a fair question: had I tested every version of the game?</p>
+<p>So we wrote a small program that runs the emulator without a window. For each version it inserts a coin, picks Sub-Zero and saves the moment the fight starts. From that same moment it tries the slide with each Block button.</p>
+<p>In all 19 versions we could load, Block did the slide and Block 2 never did.</p>
+<p>The maintainer then found a better answer than mine. The original cabinet never had that button, so FBNeo no longer lists it. My pull request was closed in favor of that fix.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/wipeout-3ds/"><span>Newer</span>The first WipEout on the 3DS</a>
+  <a href="/lightsynth-mac/"><span>Older</span>Jeff Minter&#39;s light synths on the Mac</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

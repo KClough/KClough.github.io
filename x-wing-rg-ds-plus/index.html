@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Wing on both screens of the RG DS Plus | Kevin Clough</title>
+<meta name="description" content="elyosh&#39;s OpenXW built for a small handheld at 60 fps, with the cockpit on the top screen and the menus on the bottom one, by touch.">
+<meta property="og:title" content="X-Wing on both screens of the RG DS Plus">
+<meta property="og:description" content="elyosh&#39;s OpenXW built for a small handheld at 60 fps, with the cockpit on the top screen and the menus on the bottom one, by touch.">
+<meta property="og:image" content="https://kclough.github.io/img/x-wing-rgds.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-26">December 26, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>X-Wing on both screens of the RG DS Plus</h1>
+    <p class="lede">elyosh&#39;s OpenXW built for a small handheld at 60 fps, with the cockpit on the top screen and the menus on the bottom one, by touch.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/elyosh/OpenXW">OpenXW by elyosh</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/xwing-rgds-plus">KClough/xwing-rgds-plus</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>OpenXW runs LucasArts' X-Wing natively on modern systems. The port is elyosh's work. I built it for the RG DS Plus, put it on both screens and gave it gamepad controls. It needs your own copy of the game; I use the 1994 Collector's CD.</p>
+<figure><img src="/img/x-wing-rgds.png" alt="The X-Wing cockpit in flight, with a TIE fighter ahead and to the right of the sights" loading="lazy"><figcaption>The top screen, captured from the handheld at 1024×768.</figcaption></figure>
+<h2>Two screens</h2>
+<p>Only flying happens on the top screen. The menus, the films and the in-flight pages, such as the map and the damage report, are on the bottom one, where you can tap them. While you fly, the bottom screen can list the controls in the game's own font and colors. That picture is drawn from your game files, so you make it yourself with a script in the repository.</p>
+<p>X-Wing uses most of a keyboard, so half the commands need Select held down. They take some getting used to.</p>
+<h2>Getting to 60</h2>
+<p>OpenXW needs Vulkan, so the game ships with its own build of Mesa's driver for the handheld's Mali GPU. In the first version, flight ran at 37 fps in the mission I measured.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Flight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting point</td>
+<td>37 fps</td>
+</tr>
+<tr>
+<td>Let the processor and the GPU work on two frames at once</td>
+<td>45 fps</td>
+</tr>
+<tr>
+<td>Store the 1994 flight picture in 4 bytes per pixel, not 8</td>
+<td>49 fps</td>
+</tr>
+<tr>
+<td>Stop drawing the layers hidden behind the flight picture</td>
+<td>60 fps</td>
+</tr>
+</tbody>
+</table>
+<h2>What isn't tested</h2>
+<p>I've only flown it briefly, and haven't finished a campaign. There is no ready-made download, but the repository has the build steps. I've only built it on a Mac.</p>
+<p>The same repository also has my builds of elyosh's TIE Fighter, X-Wing vs. TIE Fighter and X-Wing Alliance ports.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/wipeout-xl-rg-ds-plus/"><span>Newer</span>WipEout XL on the RG DS Plus, with the race display on the bottom screen</a>
+  <a href="/wipeout-rg-ds-plus/"><span>Older</span>The first WipEout on the RG DS Plus, with the music on the bottom screen</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WipEout 3 at native resolution on the RG DS Plus | Kevin Clough</title>
+<meta name="description" content="The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.">
+<meta property="og:title" content="WipEout 3 at native resolution on the RG DS Plus">
+<meta property="og:description" content="The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.">
+<meta property="og:image" content="https://kclough.github.io/img/wipeout-3-rgds-music.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-19">December 19, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>WipEout 3 at native resolution on the RG DS Plus</h1>
+    <p class="lede">The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Available in my fork, rumble setting merged</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://codeberg.org/hueponik/ship3out">ship3out by hueponik</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ship3out/tree/rgds">Source, rgds branch</a><a href="https://codeberg.org/hueponik/ship3out/pulls/4">Rumble, pull request 4</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Ship3out rebuilds WipEout 3: Special Edition for modern systems, with a Classic renderer and a sharper Remastered one. I wanted Remastered on the RG DS Plus at the screen's full 1024×768. We tried rendering at 768×576, and I ruled it out. The GPU work had to get cheaper instead.</p>
+<p>Remastered needs Vulkan, so the game ships with its own build of Mesa's driver for the handheld's Mali GPU.</p>
+<h2>Finding the time</h2>
+<p>We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below leaves the picture identical, pixel for pixel.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Slowest frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting point</td>
+<td>52.5 ms</td>
+</tr>
+<tr>
+<td>Work out lens flare visibility once per corner, not once per pixel</td>
+<td>42.9 ms</td>
+</tr>
+<tr>
+<td>Skip see-through faces in the pass that only draws solid ones</td>
+<td>35.3 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Measured over whole demo laps with the game's frame log, races average 27.5 fps against the 30 fps limit. Most of the time the picture keeps up; about one frame in four is late, and the close-up trackside camera drops furthest, to between 23 and 28.</p>
+<p>Later we looked for more. On this GPU the track takes 8 to 13 ms of a frame, the 3D models 5 to 7, the see-through effects 4 to 6, and the sky and the HUD about 3 each. Two more ideas, letting the models skip their own depth writes and drawing see-through faces only once, saved nothing measurable, so they were dropped.</p>
+<h2>The music on the bottom screen</h2>
+<p>The bottom screen now shows the music, laid out like the 3DS version: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.</p>
+<figure><img src="/img/wipeout-3-rgds-music.jpg" alt="The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons" loading="lazy"><figcaption>The bottom screen during a race.</figcaption></figure>
+<p>The page is drawn only when something on it changes, and frame rates were the same with it on and off. I checked the taps with a script; it hasn't been tried by hand yet.</p>
+<h2>Rumble</h2>
+<p>The original game's vibration setting can't be reached from ship3out's new menus, so rumble couldn't be turned off. We added an on/off setting for each player and sent it upstream, and hueponik has merged it into ship3out.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/ridge-racer-type-4-3ds/"><span>Newer</span>Ridge Racer Type 4, running natively on a 3DS</a>
+  <a href="/wipeout-3-3ds/"><span>Older</span>WipEout 3 on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

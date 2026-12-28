@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road Rash: Jailbreak on the 3DS | Kevin Clough</title>
+<meta name="description" content="An early port of the decompiled PlayStation game, racing at about 40 fps on a New 3DS, with shadows that needed fixing for 3D.">
+<meta property="og:title" content="Road Rash: Jailbreak on the 3DS">
+<meta property="og:description" content="An early port of the decompiled PlayStation game, racing at about 40 fps on a New 3DS, with shadows that needed fixing for 3D.">
+<meta property="og:image" content="https://kclough.github.io/img/rrj-l.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-20">December 20, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Road Rash: Jailbreak on the 3DS</h1>
+    <p class="lede">An early port of the decompiled PlayStation game, racing at about 40 fps on a New 3DS, with shadows that needed fixing for 3D.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/toxicUnicorn/roadrash-jailbreak-decomp">roadrash-jailbreak-decomp by toxicUnicorn</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/roadrash-jailbreak-decomp/tree/n3ds">KClough/roadrash-jailbreak-decomp, branch n3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Road Rash: Jailbreak came out on the PlayStation in 2000. A fan project has now turned the whole game back into C code, with ports to Windows and the Switch. This one adds the New 3DS, with the 3D slider controlling real depth.</p>
+<figure class="stereo"><div class="eyes"><img src="/img/rrj-l.png" alt="A rider in a yellow jacket on a wide city road, with a long shadow on the asphalt" width="400" height="240"><img class="right" src="/img/rrj-r.png" alt="" width="400" height="240"></div><figcaption><button type="button" hidden>Show depth</button><span>Both eyes of a race, captured in the emulator.</span></figcaption></figure>
+<h2>The crash the emulator didn't show</h2>
+<p>Races ran for minutes in the emulator. On the console, the first one crashed while loading.</p>
+<p>The game reads some tables of 16-bit numbers two at a time. The PlayStation's compiler always placed them where that was safe; ours didn't. The 3DS stops a program that does this, and the emulator lets it through. The build now places them the way the PlayStation did, and a special test build reports any that are left.</p>
+<figure class="shots"><div><img src="/img/rrj-race-1.png" alt="Chasing another bike on a city road, with a right-turn sign ahead" width="400" height="240" loading="lazy"><img src="/img/rrj-race-2.png" alt="A rider passing an oncoming car on a wide road lined with shops" width="400" height="240" loading="lazy"></div><figcaption>Two more moments from races in the emulator.</figcaption></figure>
+<h2>Floating shadows</h2>
+<p>With the slider up, the shadows looked wrong. They are flat shapes drawn over the road, which is fine on a TV. In 3D each one needs a depth, and the port was guessing it from the position on screen.</p>
+<p>The fix was to use the exact depth the game calculates for every corner. That took some care, because the game measures bikes, nearby road and scenery in different units. In the emulator, shadows now sit within about 3% of the road's depth. Two overlapping parts of a shadow also no longer darken the road twice.</p>
+<p>The same exact positions stop the textures from bending and wobbling as they did on the PlayStation.</p>
+<h2>Speed</h2>
+<p>Races average about 40 fps on the console, and range from 28 to 56. The log shows why: the processor core that prepares the drawing and the graphics chip mostly take turns. Getting them to work at the same time is the next job.</p>
+<p>It isn't finished. Saving, sleep mode and going through every race type still need testing on the console, and multiplayer hasn't been tried. It's made for the New 3DS, and I haven't tested it on an original 3DS. You need your own disc image of the US version, and for now you have to build it yourself.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/sega-rally-3ds/"><span>Newer</span>Sega Rally on the 3DS</a>
+  <a href="/ridge-racer-type-4-3ds/"><span>Older</span>Ridge Racer Type 4, running natively on a 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

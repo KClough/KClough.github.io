@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Capcom crossover fighters on the RG DS Plus | Kevin Clough</title>
+<meta name="description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
+<meta property="og:title" content="Three Capcom crossover fighters on the RG DS Plus">
+<meta property="og:description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
+<meta property="og:image" content="https://kclough.github.io/img/mvc2-rgds.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>Three Capcom crossover fighters on the RG DS Plus</h1>
+    <p class="lede">Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Test releases, offered to the BananaOS Store</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus with BananaOS</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/gibletto">the ports by gibletto</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/cvs2-naomi-dc/releases/tag/rgds-v0.1.0">Capcom vs. SNK 2, download</a><a href="https://github.com/KClough/cvs-naomi-dc/releases/tag/rgds-v0.1.0">Capcom vs. SNK Pro, download</a><a href="https://github.com/KClough/mvc2-naomi-dc/releases/tag/rgds-v0.1.0">Marvel vs. Capcom 2, download</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>gibletto has decompiled three of Capcom's crossover fighters and ported them to modern systems: <a href="https://github.com/gibletto/cvs2-naomi-dc">Capcom vs. SNK 2</a>, <a href="https://github.com/gibletto/cvs-naomi-dc">Capcom vs. SNK Pro</a> and <a href="https://github.com/gibletto/mvc2-naomi-dc">Marvel vs. Capcom 2</a>. All three now run on Anbernic's RG DS Plus, on the top screen, with fights at about 60 fps.</p>
+<figure><img src="/img/mvc2-rgds.jpg" alt="Marvel vs. Capcom 2: Guile faces Ruby Heart in front of a giant clown face" loading="lazy"><figcaption>Marvel vs. Capcom 2, captured on the handheld.</figcaption></figure>
+<p>The games only build as 32-bit programs, as I found with <a href="/capcom-vs-snk-2-flip-2/">Capcom vs. SNK 2 on the Flip 2</a>. BananaOS, the system on this handheld, has no 32-bit libraries at all, so each game brings its own set, graphics driver included. That driver turned out to matter.</p>
+<h2>Sound that ran 9% fast</h2>
+<p>Capcom vs. SNK 2 came first. Its fights ran at full speed right away, but the sound kept breaking up.</p>
+<p>The handheld's speaker accepts sound at 44,100 samples a second, then plays it at 48,000. Everything came out 9% too fast, and the game ran out of sound about every 0.4 seconds. Asking for 48,000 from the start took it from about 195 gaps in 77 seconds to one, at start-up.</p>
+<figure><img src="/img/cvs2-rgds.jpg" alt="Capcom vs. SNK 2: Ryu and Cammy fight in a green hall hung with red lanterns" loading="lazy"><figcaption>Capcom vs. SNK 2, captured on the handheld.</figcaption></figure>
+<h2>The slow character select</h2>
+<p>Marvel vs. Capcom 2 had the opposite problem. Fights were fine, but the character select ran at about 40 fps with broken sound.</p>
+<p>I was sure one processor core was the limit. We tried six variations overnight, with work moved to other cores, a build tuned for this processor, and driver settings that skip checks. None of them helped.</p>
+<p>The diagnosis was wrong. The graphics chip needed about 16 ms for each picture, nearly the whole 16.7 ms available. This kind of chip draws the screen in small tiles, and first sorts the triangles into boxes so that each tile only looks at the ones near it. Our driver, from Mesa 25.0.7, picked the two largest box sizes for this chip. Nearly every tile was checking nearly all of the roughly 4,800 triangles on the screen.</p>
+<p>Newer versions of Mesa already fix this, and so does the 64-bit driver that comes with BananaOS. Only the 32-bit copy we had packed with the games was missing it, so we patched that copy.</p>
+<p>It took one more change to reach 60. The game now prepares the next picture on one core while a second core draws the current one. That can put a picture on screen up to a sixtieth of a second later.</p>
+<table>
+<thead>
+<tr>
+<th>Marvel vs. Capcom 2, character select</th>
+<th>Pictures a second</th>
+<th>Sound gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before</td>
+<td>39.4</td>
+<td>150</td>
+</tr>
+<tr>
+<td>Second core only</td>
+<td>39.7</td>
+<td>147</td>
+</tr>
+<tr>
+<td>Second core and driver fix</td>
+<td>60.0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Neither was enough alone: with only the driver fix, a shorter run still moved between 51 and 58.</p>
+<p>Capcom vs. SNK Pro had a slow title screen with the same cause. It went from 41 fps to 48 with the driver fix, and to 60 with both. Capcom vs. SNK 2 only needed the driver fix.</p>
+<figure><img src="/img/cvspro-rgds.jpg" alt="Capcom vs. SNK Pro: Cammy stands over Ryu on a flatcar beside an Orion Pacific train" loading="lazy"><figcaption>Capcom vs. SNK Pro, captured on the handheld.</figcaption></figure>
+<h2>Buttons</h2>
+<p>The Back button opens each port's menu, and Select + Start quits. The ports normally use button combinations for the menu, and one of them needs a right stick click, which this handheld doesn't have.</p>
+<h2>What went back</h2>
+<p>gibletto has merged our <a href="https://github.com/gibletto/cvs2-naomi-dc/pull/49">instructions for building Capcom vs. SNK 2 on 32-bit ARM Linux</a>. Drawing on a second core is offered as an option, off by default, for <a href="https://github.com/gibletto/mvc2-naomi-dc/pull/62">Marvel vs. Capcom 2</a> and <a href="https://github.com/gibletto/cvs-naomi-dc/pull/1">Capcom vs. SNK Pro</a>.</p>
+<p>gibletto is happy for the games to go in the BananaOS Store, but can't support this handheld's builds. Please report problems with them on my forks. The Store entries for <a href="https://github.com/Bananalinux/BananaLinux/pull/665">Capcom vs. SNK 2</a>, <a href="https://github.com/Bananalinux/BananaLinux/pull/666">Pro</a> and <a href="https://github.com/Bananalinux/BananaLinux/pull/667">Marvel vs. Capcom 2</a> are waiting for review. Until then, the downloads can be installed by hand.</p>
+<h2>What's been tested</h2>
+<p>The numbers come from scripted runs on the handheld, each going from the start of the game into a fight. They used the US arcade versions of Capcom vs. SNK 2 and Marvel vs. Capcom 2, and the Dreamcast version of Pro with its English patch. In the released build of Marvel vs. Capcom 2, the end of the versus screen still dipped, to 59 fps in one run and 54 in another.</p>
+<p>I haven't tested online play, long sessions, most characters and stages, or the other versions of each game.</p>
+<p>You need your own copy of each game: the downloads include no disc, ROM or save. The programs themselves are compiled from the decompiled game code, as gibletto's own releases are.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/devloop-3ds/"><span>Newer</span>Testing on a real 3DS without touching it</a>
+  <a href="/doom-gpu-3ds/"><span>Older</span>Doom on the 3DS&#39;s GPU</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

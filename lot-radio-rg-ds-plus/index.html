@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lot Radio on a dual-screen handheld | Kevin Clough</title>
+<meta name="description" content="An unofficial app that puts The Lot Radio&#39;s live video and its archive of DJ sets on the RG DS Plus.">
+<meta property="og:title" content="The Lot Radio on a dual-screen handheld">
+<meta property="og:description" content="An unofficial app that puts The Lot Radio&#39;s live video and its archive of DJ sets on the RG DS Plus.">
+<meta property="og:image" content="https://kclough.github.io/img/lot-radio-live.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-26">December 26, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
+    <h1>The Lot Radio on a dual-screen handheld</h1>
+    <p class="lede">An unofficial app that puts The Lot Radio&#39;s live video and its archive of DJ sets on the RG DS Plus.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Ready-made download available</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/ievy3/Banana-Air">Banana Air by Noctil Patchworks</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/lot-radio-rgds/releases/latest">Download</a><a href="https://github.com/KClough/lot-radio-rgds">KClough/lot-radio-rgds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p><a href="https://www.thelotradio.com/">The Lot Radio</a> is an independent online radio station in Brooklyn that films its DJs while they play. I wanted it on the RG DS Plus without a browser: the video on the top screen, and everything else on the bottom one.</p>
+<p>This is a fan project. The Lot Radio didn't make it and hasn't endorsed it, and the name and logo belong to them.</p>
+<figure><img src="/img/lot-radio-live.jpg" alt="Two screens, one above the other: green and pink visuals on top, and below them the show on air, a sound output button, Visuals and Stop" loading="lazy"><figcaption>The top and bottom screens, from a test run on my Mac at the handheld's resolution.</figcaption></figure>
+<h2>What it does</h2>
+<ul>
+<li>Plays the live stream, and shows what's on and what's next.</li>
+<li>Browses the archive of about 3,800 sets by date, show or artist, and shows the calendar.</li>
+<li>Pauses and seeks in a set, and jumps between tracks when the set has a track list.</li>
+<li>Remembers where you left each set, and keeps your favorite sets, shows and artists.</li>
+<li>Searches sets, shows and artists with an on-screen keyboard.</li>
+<li>Swaps the video for MilkDrop visuals that follow the music, drawn by <a href="https://github.com/projectM-visualizer/projectm">projectM</a>.</li>
+<li>Sends the sound to an AirPlay speaker or Bluetooth headphones, and holds the picture back to match.</li>
+</ul>
+<figure><img src="/img/lot-radio-set.jpg" alt="A set's page with a progress bar marked with its tracks, play controls and the track list" loading="lazy"><figcaption>A set, with its tracks marked on the bar.</figcaption></figure>
+<figure><img src="/img/lot-radio-search.jpg" alt="The letters SHA typed on an on-screen keyboard, with counts of the matching sets, shows and artists" loading="lazy"><figcaption>Search counts the matches as you type.</figcaption></figure>
+<figure><img src="/img/lot-radio-recent.jpg" alt="The star tab with a list of recent sets, each with the time left and a progress line, and tabs for favorite sets, shows and artists" loading="lazy"><figcaption>The star tab, with example listening data.</figcaption></figure>
+<p>The star tab is new in version 0.4.0. Recent lists the last 100 sets you played for at least 30 seconds, and each one picks up where you stopped, even if you switched to the live stream or closed the app in between. To save a favorite, hold A or a finger on a set, show or artist. All of it stays on the handheld's card, with no account.</p>
+<h2>Where it came from</h2>
+<p>The foundation is Banana Air, an open-source TV and radio app for the same handheld. By my line count, a bit over a third of the code is still identical to it, mostly the drawing, the buttons and part of the video player. AirPlay, Bluetooth and the visuals started as additions to my own copy of Banana Air. The screens and the connection to The Lot Radio are new.</p>
+<p>The site has no public API, so the app sends the same requests as the site's own pages. If the site is redesigned, the archive could stop loading until the app is updated.</p>
+<h2>The handheld</h2>
+<p>The RG DS Plus is a folding handheld from Anbernic, shaped like a Nintendo DS and sold mainly for playing DS games. It came out in September 2026 at about $95. It has two 4.3-inch screens at 1024×768, and the bottom one is a touchscreen. Inside are a Rockchip RK3568, a modest chip with four Cortex-A55 cores, and 1 GB of memory.</p>
+<p>It runs Linux, not Android, so there's no app store to get a radio app from. Mine runs <a href="https://github.com/Bananalinux/BananaLinux">BananaOS</a>, a community system built for this handheld and the original RG DS.</p>
+<h2>What I've tested</h2>
+<p>Everything here ran on one RG DS Plus with BananaOS 0.8.1.1. Live video ran at 30 fps in an early version. A later one has played live video and sets there, with the sound going to a WiiM Mini over AirPlay. During one set, that version used a little over half of one of the four cores, not counting the separate program that sends the AirPlay sound. I've used the star tab on the handheld too.</p>
+<p>Bluetooth has only been tested against a stand-in, not with real headphones. I also haven't measured how smoothly the visuals run on the handheld.</p>
+<h2>Will it run on anything else?</h2>
+<p>I've only tried the RG DS Plus, so the rest is my opinion.</p>
+<ul>
+<li><strong>Anbernic RG DS: probably.</strong> It has the same chip and also runs BananaOS, and Banana Air's author lists it as tested. The app's layout is designed on a 640×480 grid, which is exactly that handheld's screen size. If you try one other device, make it this one.</li>
+<li><strong>RG DS Plus with other systems: not as it is.</strong> The app takes over both screens and reads the touchscreen, lid and Home button directly, in the way BananaOS allows. On ROCKNIX or Anbernic's own system, I'd expect to have to change at least how it starts and how it handles the screens and touch.</li>
+<li><strong>AYN Thor and AYANEO Pocket DS: only with a port.</strong> They have far more power than this needs, but they come with Android, and this is a Linux program. ROCKNIX, which is Linux, is reported to support both. That's where I'd start, and the layout would need work for their different screens.</li>
+<li><strong>Single-screen handhelds: no.</strong> The whole design assumes a second screen. The player could be reused, but the interface would have to be redone.</li>
+</ul>
+<p>The <a href="https://github.com/KClough/lot-radio-rgds/releases/latest">ready-made ZIP</a> is on GitHub, which builds it from the public source. The release notes cover installing it and the known limitations, including one about the visuals. If you get it running on an original RG DS, I'd like to hear how it goes.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/ridge-racer-type-4-rg-ds-plus/"><span>Newer</span>Ridge Racer Type 4 at 1024×768 on the RG DS Plus</a>
+  <a href="/wipeout-xl-rg-ds-plus/"><span>Older</span>WipEout XL on the RG DS Plus, with the race display on the bottom screen</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuebloCTR: a brightness slider that works | Kevin Clough</title>
+<meta name="description" content="The Brightness option did nothing in this New 3DS port of a 2005 GameCube game. Now it does.">
+<meta property="og:title" content="PuebloCTR: a brightness slider that works">
+<meta property="og:description" content="The Brightness option did nothing in this New 3DS port of a 2005 GameCube game. Now it does.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-10">December 10, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>PuebloCTR: a brightness slider that works</h1>
+    <p class="lede">The Brightness option did nothing in this New 3DS port of a 2005 GameCube game. Now it does.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Released in version 0.2</dd></div>
+    <div><dt>Tested on</dt><dd>Azahar emulator by us, New 3DS by the author</dd></div>
+    <div><dt>Original project</dt><dd><a href="https://github.com/lonelyversemaker/PuebloCTR">PuebloCTR by lonelyversemaker</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/lonelyversemaker/PuebloCTR/pull/9">Pull request 9</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>PuebloCTR ports a 2005 GameCube game to the New 3DS. Its options menu has a Brightness setting, but moving it changed nothing.</p>
+<p>The GameCube applied brightness in an unusual place: while copying the finished picture to the screen. The port draws to the screen its own way, so that step was missing. We added it back as one last pass over the picture, using the values the game already calculates.</p>
+<p>To check it, we compared pictures taken at both ends of the setting with an unchanged run. The darkest came out at 0.53 times normal brightness and the brightest at 1.72 times.</p>
+<p>The author took the change into the port with two small adjustments and tested it on a New 3DS. At the default brightness it shouldn't cost anything. It shipped in <a href="https://github.com/lonelyversemaker/PuebloCTR/releases/tag/v0.2.0">version 0.2</a>, so the pull request was closed, not merged.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/bananafront/"><span>Newer</span>BananaFront: a volume display in your color</a>
+  <a href="/crusader-no-regret/"><span>Older</span>Crusader: No Regret gets the sidestep too</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>

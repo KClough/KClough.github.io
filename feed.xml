@@ -1,0 +1,1342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Kevin Clough</title>
+  <subtitle>Ports, patches and stereo 3D for old games</subtitle>
+  <link href="https://kclough.github.io/feed.xml" rel="self" />
+  <link href="https://kclough.github.io/" />
+  <updated>2026-12-28T00:00:00Z</updated>
+  <id>https://kclough.github.io/</id>
+  <author>
+    <name>Kevin Clough</name>
+  </author>
+  <entry>
+    <title>ICO on ARM handhelds</title>
+    <link href="https://kclough.github.io/ico-arm64/" />
+    <updated>2026-10-09T00:00:00Z</updated>
+    <id>https://kclough.github.io/ico-arm64/</id>
+    <content type="html">&lt;p&gt;ico-pc turns the decompiled PlayStation 2 game into a native program. It had Windows, PC Linux and Android versions, but nothing for Linux handhelds with ARM processors. Running the PC version there means translating every instruction.&lt;/p&gt;
+&lt;p&gt;Most of the work was in the tools, not the game. Microsoft&#39;s shader compiler has no ARM Linux download, so the build compiles it from source. All 54 shaders it produces are byte-for-byte the same as the PC build&#39;s.&lt;/p&gt;
+&lt;p&gt;On the Flip 2 it plays at double resolution, with sound and the gamepad working. The project now builds the ARM version automatically, so a change that breaks it should show up.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Splinter Cell: Double Agent without the crackle</title>
+    <link href="https://kclough.github.io/splinter-cell-double-agent/" />
+    <updated>2026-10-16T00:00:00Z</updated>
+    <id>https://kclough.github.io/splinter-cell-double-agent/</id>
+    <content type="html">&lt;p&gt;SCDA-XBERecomp turns the original Xbox version of Splinter Cell: Double Agent into a Windows program. On the Flip 2, which translates Windows games as they run, the game was fast enough but the sound crackled.&lt;/p&gt;
+&lt;p&gt;The program kept only 30 milliseconds of sound ready to play. Any pause longer than that and the sound ran out. The pull request raised the limit to 100 milliseconds.&lt;/p&gt;
+&lt;p&gt;I couldn&#39;t build the game from source, because that needs Windows and Microsoft&#39;s Xbox tools. Instead we changed the same five numbers directly in the released program. The crackling was much less noticeable.&lt;/p&gt;
+&lt;p&gt;The author fixed it a different way. The queue now grows only when the sound runs out, so nobody gets extra delay they don&#39;t need. The same fix went into &lt;a href=&quot;https://kclough.github.io/black-xbox/&quot;&gt;Black&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Black: sound that adapts</title>
+    <link href="https://kclough.github.io/black-xbox/" />
+    <updated>2026-10-16T00:00:00Z</updated>
+    <id>https://kclough.github.io/black-xbox/</id>
+    <content type="html">&lt;p&gt;Black, the 2006 shooter, has been recompiled from its Xbox version by the same author as &lt;a href=&quot;https://kclough.github.io/splinter-cell-double-agent/&quot;&gt;Splinter Cell: Double Agent&lt;/a&gt;. It shares the sound code, and it shared the problem: with only 30 milliseconds of sound queued, it crackled on the Flip 2.&lt;/p&gt;
+&lt;p&gt;I sent the same change, a fixed queue of 100 milliseconds. The catch is that everyone gets the extra delay, even on a PC that never needed it.&lt;/p&gt;
+&lt;p&gt;The author wrote something smarter. The queue starts at 30 milliseconds and grows, up to 100, only when the sound actually runs out. My pull request was closed in favor of that.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>ZPC, a forgotten Marathon game, on the 3DS</title>
+    <link href="https://kclough.github.io/marathon-zpc-3ds/" />
+    <updated>2026-11-12T00:00:00Z</updated>
+    <id>https://kclough.github.io/marathon-zpc-3ds/</id>
+    <content type="html">&lt;p&gt;ZPC came out in 1996 and runs on a modified version of the Marathon 2 engine. There&#39;s already a 3DS port of the Marathon trilogy, so most of the work for ZPC was done.&lt;/p&gt;
+&lt;p&gt;One build option now turns that port into a ZPC player. It skips the menu that picks between the three Marathon games, loads ZPC&#39;s files from their own folder, and has its own name and icon. Without the option, the trilogy should build exactly as before.&lt;/p&gt;
+&lt;p&gt;Some gaps are known. ZPC stores its skies in a format the engine doesn&#39;t read, so they may be missing or wrong, and the bottom screen still shows Marathon 2&#39;s artwork.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Half-Life on a current engine</title>
+    <link href="https://kclough.github.io/half-life-3ds/" />
+    <updated>2026-11-13T00:00:00Z</updated>
+    <id>https://kclough.github.io/half-life-3ds/</id>
+    <content type="html">&lt;p&gt;masterfeizz&#39;s Xash3DS runs Half-Life on the 3DS, using a version of the Xash3D engine from 2019. I had a list of things to fix: hangs when loading and quitting, crashes after dying, awkward controls, and no support for the files from Half-Life&#39;s 25th anniversary update.&lt;/p&gt;
+&lt;p&gt;Patching the old engine was one way. We ported the current one instead, Xash3D FWGS, so that years of other people&#39;s fixes came with it.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/halflife.png&quot; alt=&quot;A white laboratory corridor in Half-Life with pipes overhead&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The FWGS port in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;It runs on the console, loads the anniversary files, and uses the 3D slider.&lt;/p&gt;
+&lt;h2&gt;Stutters&lt;/h2&gt;
+&lt;p&gt;Most of the hitches on the first hardware run came from storage. The engine keeps asking whether files exist, and on the 3DS each question is slow. That was about 60% of loading time. The port now remembers what&#39;s in each folder. Animations also load up front, so monsters don&#39;t cause a pause the first time they move.&lt;/p&gt;
+&lt;p&gt;We also enlarged the menus and added labelled touch buttons. The code isn&#39;t published yet.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>picaGL: two eyes and a sideways bug</title>
+    <link href="https://kclough.github.io/picagl-3ds/" />
+    <updated>2026-11-14T00:00:00Z</updated>
+    <id>https://kclough.github.io/picagl-3ds/</id>
+    <content type="html">&lt;p&gt;picaGL turns OpenGL calls into commands for the 3DS&#39;s graphics chip. The 3DS versions of &lt;a href=&quot;https://kclough.github.io/quake-3ds/&quot;&gt;Quake&lt;/a&gt; and &lt;a href=&quot;https://kclough.github.io/quake-2-3ds/&quot;&gt;Quake II&lt;/a&gt; both draw through it, and it had no way to draw a separate picture for each eye.&lt;/p&gt;
+&lt;p&gt;Now a game can turn stereo on and choose which eye it&#39;s drawing. The library swaps the screen only when both pictures are ready. Games that never ask for stereo should behave exactly as before.&lt;/p&gt;
+&lt;h2&gt;Up is sideways&lt;/h2&gt;
+&lt;p&gt;The 3DS&#39;s top screen is mounted on its side, so picaGL rotates everything it draws. One calculation missed out on that. If a view was off-center, the picture moved up or down instead of left or right.&lt;/p&gt;
+&lt;p&gt;It&#39;s an easy one to miss, because a centered view isn&#39;t affected. Stereo needs an off-center view for each eye, so it showed up straight away.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Duke Nukem 3D in stereo</title>
+    <link href="https://kclough.github.io/duke-nukem-3ds/" />
+    <updated>2026-11-14T00:00:00Z</updated>
+    <id>https://kclough.github.io/duke-nukem-3ds/</id>
+    <content type="html">&lt;p&gt;This is the same idea as &lt;a href=&quot;https://kclough.github.io/descent-3ds/&quot;&gt;Descent&lt;/a&gt; and &lt;a href=&quot;https://kclough.github.io/quake-3ds/&quot;&gt;Quake&lt;/a&gt;, applied to the 3DS version of Duke Nukem 3D. With the slider up, the rooms are drawn once for each eye and the HUD stays flat on the screen.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/duke-l.png&quot; alt=&quot;Duke on the rooftop at the start of Hollywood Holocaust, pistol in hand, with lit buildings behind&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/duke-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of the opening rooftop.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;I played the first version on the console. The depth felt right apart from two things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Walls came out further than the gun.&lt;/strong&gt; Standing close to one pushed it up to 35 pixels out of the screen. Anything nearer than a set distance now stops coming forward.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Garbage at the left edge.&lt;/strong&gt; Moving each eye&#39;s picture sideways left a thin strip nobody had drawn. Each eye is now zoomed in just enough to cover it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/duke-red-light.png&quot; alt=&quot;The start of Red Light District, under a glowing red and yellow ceiling, pistol in hand&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The start of the second level, Red Light District, in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The version with both fixes works well on my New 3DS. I haven&#39;t measured the frame rate with 3D on, or played the game from start to finish.&lt;/p&gt;
+&lt;p&gt;The source is on GitHub. There&#39;s no ready-made download, and you need your own copy of the game.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>The profiler that slowed down Windows games on ARM</title>
+    <link href="https://kclough.github.io/fex-profiler/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/fex-profiler/</id>
+    <content type="html">&lt;p&gt;FEX lets Windows and Linux PC games run on ARM devices by translating their code as they go. Valve&#39;s Proton uses it to run Windows games on ARM Linux.&lt;/p&gt;
+&lt;p&gt;I was playing a Windows version of Virtua Fighter on the Flip 2 that should run at 57.5 fps. It kept dropping into the 40s. A profile showed 13% of the game&#39;s main thread doing nothing but reading the clock.&lt;/p&gt;
+&lt;p&gt;Every time FEX looked up a piece of translated code, it noted the time before and after, for a profiler. It only checked whether the profiler was switched on later, when it had something to write down. On Linux reading the clock is nearly free. Under Wine on ARM, each read is a full system call, and Proton&#39;s builds had the profiler included.&lt;/p&gt;
+&lt;p&gt;To test the idea, we patched those two functions to do nothing:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Build&lt;/th&gt;
+&lt;th&gt;Frame rate in eight samples&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Standard&lt;/td&gt;
+&lt;td&gt;43 to 57.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Clock reads removed&lt;/td&gt;
+&lt;td&gt;57.1 to 57.9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I reported it with those numbers and some possible fixes. One of FEX&#39;s developers had a fix in place within a day: it now reads the processor&#39;s own counter, which is cheap everywhere.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Quake in stereo</title>
+    <link href="https://kclough.github.io/quake-3ds/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/quake-3ds/</id>
+    <content type="html">&lt;p&gt;The 3DS version of Quake already had a stereo mode, but the gun was so close to the camera that each eye saw it in a different place. You got two shotguns.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/quake-before.png&quot; alt=&quot;A Quake corridor as a red and cyan overlay, with two separate gun barrels&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Before: both eyes overlaid in red and cyan. The gun splits in two.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/quake-after.png&quot; alt=&quot;The same corridor, with the two gun barrels almost overlapping&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;After: one gun, just in front of the screen, with the corridor behind it.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Now both eyes agree on one solid gun. The HUD and crosshair float slightly in front of it, so they never cut into the weapon.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/quake-play-1.png&quot; alt=&quot;Three enemies waiting at the end of a brown stone corridor, seen over a grenade launcher&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/quake-play-2.png&quot; alt=&quot;A metal hall with a raised walkway, seen over the shotgun&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Flat views of the GPU version, from the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The pull request also adds circle pad and C-stick controls to the GPU version, which only had buttons, and plays the soundtrack from Ogg files.&lt;/p&gt;
+&lt;p&gt;It needs the stereo support we added to &lt;a href=&quot;https://kclough.github.io/picagl-3ds/&quot;&gt;picaGL&lt;/a&gt;, the graphics library it draws with. &lt;a href=&quot;https://kclough.github.io/quake-2-3ds/&quot;&gt;Quake II&lt;/a&gt; got the same treatment.&lt;/p&gt;
+&lt;h2&gt;Try it&lt;/h2&gt;
+&lt;p&gt;The pull request hasn&#39;t been merged, and the original project hasn&#39;t changed since 2020, so there&#39;s now a ready-made .3dsx on the &lt;a href=&quot;https://github.com/KClough/ctrQuake/releases&quot;&gt;Releases page&lt;/a&gt; of my fork. It needs a New 3DS and your own Quake data files; the release notes say where they go. I played an earlier build of the 3D and the new controls on the console. The music and the HUD depth have only been checked in the emulator, and I haven&#39;t played the game from start to finish.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Quake II in stereo</title>
+    <link href="https://kclough.github.io/quake-2-3ds/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/quake-2-3ds/</id>
+    <content type="html">&lt;p&gt;Quake II already had code for drawing one picture per eye, left over from stereo glasses on the PC. The 3DS port didn&#39;t use it. Now the 3D slider does, and a new setting controls how strong the effect is.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/quake2-1.png&quot; alt=&quot;A soldier on a ledge under a red sky, seen over the player&#39;s gun&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/quake2-2.png&quot; alt=&quot;Firing the chaingun at an enemy in a dark orange hallway&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Quake II&#39;s own demos, played back in the emulator with the slider down.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;As in &lt;a href=&quot;https://kclough.github.io/quake-3ds/&quot;&gt;Quake&lt;/a&gt;, the gun needed its own treatment. It&#39;s so close to the camera that each eye would see it in a different place, so it&#39;s drawn as one solid object just in front of the screen.&lt;/p&gt;
+&lt;h2&gt;The wandering eye&lt;/h2&gt;
+&lt;p&gt;The original stereo code rebuilt the scene for each eye. Rebuilding it also moved the player&#39;s predicted position, so while you walked, the second eye was about 30 units away from where it should have been.&lt;/p&gt;
+&lt;p&gt;The scene is now built once and used for both eyes. The bug is in the original stereo code, so it probably affected other systems too.&lt;/p&gt;
+&lt;p&gt;With the slider down, the game still draws once in the sharper 800-pixel mode, so having the option shouldn&#39;t slow it down. The change needs the stereo support we added to &lt;a href=&quot;https://kclough.github.io/picagl-3ds/&quot;&gt;picaGL&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Try it&lt;/h2&gt;
+&lt;p&gt;The pull request hasn&#39;t been merged, and the original project hasn&#39;t changed since 2022, so there&#39;s now a ready-made .3dsx on the &lt;a href=&quot;https://github.com/KClough/Quake2CTR/releases&quot;&gt;Releases page&lt;/a&gt; of my fork. It needs a New 3DS and your own Quake II data; the release notes say where it goes. An earlier build of the 3D looked good on the console. Later fixes, like the HUD floating in front of the gun, have only been run in the emulator, and I haven&#39;t played the game from start to finish.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Picking up the Mario Galaxy 3DS port</title>
+    <link href="https://kclough.github.io/mario-galaxy-3ds/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/mario-galaxy-3ds/</id>
+    <content type="html">&lt;p&gt;SMG-3DS runs the decompiled code of Super Mario Galaxy on a New 3DS, translating the Wii&#39;s graphics commands every frame. Its author archived it in October and left careful handoff notes, including one speed idea they hadn&#39;t tried on a console.&lt;/p&gt;
+&lt;p&gt;The idea is to let the GPU start on each part of a frame as soon as that part is ready, instead of waiting for the whole frame. We built it both ways and compared them on the console. The new way was faster, though graphical errors remain.&lt;/p&gt;
+&lt;p&gt;We also traced the hang when you close the game from the HOME menu. The port skips one step that normally tells the system the program is finished. That fix is written down but not made.&lt;/p&gt;
+&lt;p&gt;I&#39;ve stopped here for now.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Mario Kart WiiDS: slide for 3D, or for sharpness</title>
+    <link href="https://kclough.github.io/mario-kart-wii-3ds/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/mario-kart-wii-3ds/</id>
+    <content type="html">&lt;p&gt;Mario Kart WiiDS is a native 3DS port of Mario Kart Wii. It can draw the top screen 800 pixels wide for a sharper picture, or draw two 400-pixel pictures for 3D. The console can&#39;t do both at once.&lt;/p&gt;
+&lt;p&gt;The port settled that in the options menu: with 800-pixel mode on, the 3D slider did nothing. To see a race in 3D you had to go and change a setting.&lt;/p&gt;
+&lt;p&gt;With this change the slider decides. Slide it up for 3D and all the way down for the sharp picture.&lt;/p&gt;
+&lt;p&gt;The port had avoided this because, according to a note in its code, switching between the two looked bad. On my New 3DS the switch is smooth.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Doom and Strife in stereo</title>
+    <link href="https://kclough.github.io/doom-strife-3ds/" />
+    <updated>2026-11-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/doom-strife-3ds/</id>
+    <content type="html">&lt;p&gt;Doom draws its world in vertical strips and isn&#39;t true 3D, but it can still be drawn from two positions. With the slider up, the port renders the view once for each eye.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-l.png&quot; alt=&quot;The first room of Doom&#39;s E1M1 with the pistol raised&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/doom-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of E1M1. The far wall sits behind the screen and the pistol in front.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-demo-1.png&quot; alt=&quot;Reloading the shotgun on stone steps, with monsters waiting in the hall ahead&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-demo-2.png&quot; alt=&quot;Reloading the shotgun in a storeroom of UAC crates while an enemy approaches&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Doom&#39;s own demos, played back in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Menus for free&lt;/h2&gt;
+&lt;p&gt;Menus, messages and the status bar should stay flat. Rather than change each one, the port compares the finished picture with the plain 3D view. Any pixel that still matches gets swapped for the right eye&#39;s version. Anything else must be a menu or the HUD, so it stays where it is.&lt;/p&gt;
+&lt;h2&gt;A shaky gun&lt;/h2&gt;
+&lt;p&gt;Crispy Doom smooths the weapon&#39;s sway between frames and remembers where it was. Drawing it twice confused that memory, and the gun shook in one eye by up to 5 pixels. Moving it apart after the smoothing step, not before, keeps it steady.&lt;/p&gt;
+&lt;p&gt;Strife runs on the same engine and gets the same treatment.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/strife-l.png&quot; alt=&quot;A Strife guard walking past metal tanks, seen over the player&#39;s gloved hand&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/strife-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Strife in both eyes.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/strife-demo-1.png&quot; alt=&quot;Fighting an armored guard with the dagger, next to metal tanks&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/strife-demo-2.png&quot; alt=&quot;A man standing behind a counter of glowing green circuitry&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Strife&#39;s demo, played back in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;There&#39;s a 3D Depth setting in the menu, from off to 5.&lt;/p&gt;
+&lt;p&gt;Doom&#39;s 3D view has since moved to the 3DS&#39;s GPU, with smooth textures. That has &lt;a href=&quot;https://kclough.github.io/doom-gpu-3ds/&quot;&gt;its own post&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Descent on the 3DS, using a 1995 VR headset mode</title>
+    <link href="https://kclough.github.io/descent-3ds/" />
+    <updated>2026-11-16T00:00:00Z</updated>
+    <id>https://kclough.github.io/descent-3ds/</id>
+    <content type="html">&lt;p&gt;Descent supported VR headsets in 1995, so its engine already knows how to draw the mine once for each eye. The 3DS port didn&#39;t use that. Now the 3D slider does.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/descent.png&quot; alt=&quot;A mine tunnel in Descent with yellow and black hazard stripes and a green targeting reticle&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Descent drawn by the 3DS&#39;s GPU.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;The ship that spun on its own&lt;/h2&gt;
+&lt;p&gt;First, the port had to be playable. The ship slowly rolled by itself, and the cause was a good one. An unassigned mouse axis was stored as number 255, and the game used it to read past the end of a three-item list. What it found there was the lighting data, so the ship rolled according to how bright the room was.&lt;/p&gt;
+&lt;p&gt;The same pull request adds:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;controls for the C-stick and the extra shoulder buttons&lt;/li&gt;
+&lt;li&gt;a menu for saving and loading, which the 3DS had no button for&lt;/li&gt;
+&lt;li&gt;a touch panel with your shields, weapons and keys&lt;/li&gt;
+&lt;li&gt;fixes for several ways the game could hang when closed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Onto the GPU&lt;/h2&gt;
+&lt;p&gt;The original port drew every polygon on the processor. I expected doing that twice for stereo to be too slow, so Descent now uses the GPU. On the console it&#39;s smoother than before, with 3D on or off, though I haven&#39;t measured by how much.&lt;/p&gt;
+&lt;p&gt;The real hardware showed problems the emulator hid. Parts of the screen were bright green, because the emulator clears memory that the console doesn&#39;t.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/descent-1.png&quot; alt=&quot;Green plasma shots flying down a rocky mine tunnel between yellow lights&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/descent-2.png&quot; alt=&quot;A burst of green smart missile fragments in a dark cavern&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/descent-3.png&quot; alt=&quot;A robot and other lights at the far end of a mine tunnel, next to an open door&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Fights from recorded demos, played back in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Descent II has the same renderer, stereo and a touch panel with weapon icons and Guide-Bot commands.&lt;/p&gt;
+&lt;h2&gt;Try it&lt;/h2&gt;
+&lt;p&gt;The pull requests haven&#39;t been merged, and the original project hasn&#39;t changed since 2018, so there are now ready-made .3dsx files for both games on the &lt;a href=&quot;https://github.com/KClough/DXX-3DS/releases&quot;&gt;Releases page&lt;/a&gt; of my fork. They need a New 3DS and the data files from your own copy of each game; the release notes say where they go. Both games have run in 3D on the console. Descent II&#39;s touch panel has only been checked in the emulator, and I haven&#39;t played either game from start to finish.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Blake Stone: turning with the second stick</title>
+    <link href="https://kclough.github.io/blake-stone-3ds/" />
+    <updated>2026-11-18T00:00:00Z</updated>
+    <id>https://kclough.github.io/blake-stone-3ds/</id>
+    <content type="html">&lt;p&gt;The 3DS port of Blake Stone has three control schemes. The New 3DS&#39;s C-stick and its ZL and ZR buttons, also found on the Circle Pad Pro, did something different in each, and nothing at all in some.&lt;/p&gt;
+&lt;p&gt;Now they do the same job everywhere. The C-stick turns left and right, and ZL and ZR change weapon.&lt;/p&gt;
+&lt;p&gt;Holding a turn button and the stick together doesn&#39;t make you turn faster, and menus still ignore the stick. The in-game button guide is updated to match, along with the project&#39;s control tests.&lt;/p&gt;
+&lt;p&gt;This leaves two of the schemes identical. We kept both, so that settings people have already saved still work.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>32-bit games on a system with no 32-bit libraries</title>
+    <link href="https://kclough.github.io/streets-of-rage-remake-rg-ds-plus/" />
+    <updated>2026-12-03T00:00:00Z</updated>
+    <id>https://kclough.github.io/streets-of-rage-remake-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;The Linux handheld version of Streets of Rage Remake is a 32-bit program. BananaOS on the RG DS Plus is 64-bit only, and lists 32-bit games as unsupported.&lt;/p&gt;
+&lt;p&gt;The kernel can still run 32-bit code. What&#39;s missing is everything around it. So the game now travels with its own small runtime: the loader and libraries from Debian, a graphics driver, and a copy of SDL built with BananaOS&#39;s patches so it finds the right screen and buttons.&lt;/p&gt;
+&lt;p&gt;The launcher starts the game through that loader, and nothing in the system changes. Need for Speed II SE uses the same runtime, and other 32-bit ports could too.&lt;/p&gt;
+&lt;p&gt;It works on the handheld. Saves came across from my other one.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>120 clicks every ten seconds</title>
+    <link href="https://kclough.github.io/openminotaur-clicks/" />
+    <updated>2026-12-07T00:00:00Z</updated>
+    <id>https://kclough.github.io/openminotaur-clicks/</id>
+    <content type="html">&lt;p&gt;OpenMinotaur brings Llamasoft&#39;s Minotaur Project games to modern systems. On my Flip 2 the sound crackled.&lt;/p&gt;
+&lt;p&gt;My first report blamed a missing audio library in the build. We recorded the game&#39;s output, counted the clicks, and found that theory was wrong.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Build&lt;/th&gt;
+&lt;th&gt;Clicks in 10 seconds&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Released version, SDL 3.2.0&lt;/td&gt;
+&lt;td&gt;about 120&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SDL 3.2.0 with the missing library&lt;/td&gt;
+&lt;td&gt;about 122&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SDL 3.2.24&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;SDL 3.2.0 was converting the game&#39;s 44.1 kHz sound to 48 kHz itself, and left a click at every join between chunks. The newer version leaves that job to the system.&lt;/p&gt;
+&lt;p&gt;The Android build already used 3.2.24. The pull request moves the desktop builds to the same version and corrects my first report.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Crusader: No Remorse gets a sidestep button</title>
+    <link href="https://kclough.github.io/crusader-no-remorse/" />
+    <updated>2026-12-09T00:00:00Z</updated>
+    <id>https://kclough.github.io/crusader-no-remorse/</id>
+    <content type="html">&lt;p&gt;Crusader: No Remorse has been decompiled and runs natively on Linux handhelds. It offers modern controls, but I wanted the originals, where left and right turn you like a tank.&lt;/p&gt;
+&lt;p&gt;On a keyboard, holding Alt with those keys steps you sideways. That&#39;s how you line up with the edge of cover, because the roll carries you too far. The gamepad settings had no way to hold Alt alone.&lt;/p&gt;
+&lt;p&gt;We added it as an action you can assign to any button. I have it on the left trigger. It comes with a test and a line in each translation, and the controls screen had to be tightened by a pixel per row to fit one more entry.&lt;/p&gt;
+&lt;p&gt;The change is on my own handheld for now and hasn&#39;t been sent upstream. &lt;a href=&quot;https://kclough.github.io/crusader-no-regret/&quot;&gt;No Regret&lt;/a&gt; has it too.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Crusader: No Regret gets the sidestep too</title>
+    <link href="https://kclough.github.io/crusader-no-regret/" />
+    <updated>2026-12-09T00:00:00Z</updated>
+    <id>https://kclough.github.io/crusader-no-regret/</id>
+    <content type="html">&lt;p&gt;No Regret has its own decompilation, separate from &lt;a href=&quot;https://kclough.github.io/crusader-no-remorse/&quot;&gt;No Remorse&lt;/a&gt;, and the same gap. On a keyboard you hold Alt to step sideways. On a gamepad there was no way to hold Alt alone.&lt;/p&gt;
+&lt;p&gt;We made the same change here: Alt is now an action you can give to any button. I use the left trigger in both games, so they handle the same.&lt;/p&gt;
+&lt;p&gt;All 11 of the project&#39;s tests pass, including a new one for this button. It hasn&#39;t been sent upstream yet.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>PuebloCTR: a brightness slider that works</title>
+    <link href="https://kclough.github.io/puebloctr-brightness/" />
+    <updated>2026-12-10T00:00:00Z</updated>
+    <id>https://kclough.github.io/puebloctr-brightness/</id>
+    <content type="html">&lt;p&gt;PuebloCTR ports a 2005 GameCube game to the New 3DS. Its options menu has a Brightness setting, but moving it changed nothing.&lt;/p&gt;
+&lt;p&gt;The GameCube applied brightness in an unusual place: while copying the finished picture to the screen. The port draws to the screen its own way, so that step was missing. We added it back as one last pass over the picture, using the values the game already calculates.&lt;/p&gt;
+&lt;p&gt;To check it, we compared pictures taken at both ends of the setting with an unchanged run. The darkest came out at 0.53 times normal brightness and the brightest at 1.72 times.&lt;/p&gt;
+&lt;p&gt;The author took the change into the port with two small adjustments and tested it on a New 3DS. At the default brightness it shouldn&#39;t cost anything. It shipped in &lt;a href=&quot;https://github.com/lonelyversemaker/PuebloCTR/releases/tag/v0.2.0&quot;&gt;version 0.2&lt;/a&gt;, so the pull request was closed, not merged.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>BananaFront: a volume display in your color</title>
+    <link href="https://kclough.github.io/bananafront/" />
+    <updated>2026-12-11T00:00:00Z</updated>
+    <id>https://kclough.github.io/bananafront/</id>
+    <content type="html">&lt;p&gt;BananaFront runs Game Boy, NES, Super Nintendo and Mega Drive games on BananaOS. I had my handheld set to a blue theme, but changing the volume in a Game Boy Advance game brought up a bright yellow pill.&lt;/p&gt;
+&lt;p&gt;The colors were fixed when the program was built. BananaFront now reads your settings when it starts and works out the color the way BananaOS&#39;s main menu does. That covers the named colors, a theme&#39;s own accent, and whether the text on top should be dark or light.&lt;/p&gt;
+&lt;p&gt;If you&#39;ve left it on yellow, nothing changes.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Why my handheld kept going flat</title>
+    <link href="https://kclough.github.io/flip-2-battery/" />
+    <updated>2026-12-12T00:00:00Z</updated>
+    <id>https://kclough.github.io/flip-2-battery/</id>
+    <content type="html">&lt;p&gt;I shut my Flip 2 down, or thought I had, and found it flat. We set up a small logger that wrote down the charge once a minute, and then it happened again.&lt;/p&gt;
+&lt;p&gt;ROCKNIX can turn the screen off when you close the lid, then shut down after 15 minutes. The log showed what went wrong:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The lid was closed while the handheld was charging.&lt;/li&gt;
+&lt;li&gt;After 15 minutes the shutdown script saw the charger, decided not to shut down, and stopped checking.&lt;/li&gt;
+&lt;li&gt;I unplugged it at 80%.&lt;/li&gt;
+&lt;li&gt;It sat with the screen off, drawing about 190 mA, for 20 hours until it died.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The fix keeps checking every minute until the charger is gone. In the real test, the 15 minutes ran out at 12:16 with the charger still connected. I unplugged it at 12:17 and it was off by 12:18.&lt;/p&gt;
+&lt;h2&gt;Shaders that vanished&lt;/h2&gt;
+&lt;p&gt;A second fix came from the same system. If you hadn&#39;t chosen a screen shader in the menu, ROCKNIX passed RetroArch an empty choice, which overrode the presets you had saved. Clearing one setting also deleted others whose names started the same way. Both are fixed in a separate pull request.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Small fixes to BananaOS</title>
+    <link href="https://kclough.github.io/bananaos-fixes/" />
+    <updated>2026-12-12T00:00:00Z</updated>
+    <id>https://kclough.github.io/bananaos-fixes/</id>
+    <content type="html">&lt;p&gt;BananaOS is a light Linux system for Anbernic&#39;s two-screen handhelds. These are changes I wanted on my own RG DS Plus and sent back.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The right screen filter for each system.&lt;/strong&gt; The filter was one setting for everything, so a Game Boy and a Super Nintendo had to look the same. The new &amp;quot;Display appropriate&amp;quot; choice gives handheld games an LCD look and console games a CRT look.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Games that didn&#39;t pause.&lt;/strong&gt; With the lid shut on the charger, AM2R&#39;s music kept playing. Sleep was pausing the script that started the game, and not the game itself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A dark bottom screen.&lt;/strong&gt; The system turned off the bottom screen&#39;s light for every ported game, even ones that draw on it. It now checks once a second whether the game is using that screen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Updates from a fork.&lt;/strong&gt; One line in the settings file points the updater at another GitHub repository. My handheld can now install my own builds from the normal Updates page.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Jeff Minter&#39;s light synths on the Mac</title>
+    <link href="https://kclough.github.io/lightsynth-mac/" />
+    <updated>2026-12-12T00:00:00Z</updated>
+    <id>https://kclough.github.io/lightsynth-mac/</id>
+    <content type="html">&lt;p&gt;The Lightsynth Collection gathers Jeff Minter&#39;s light synthesizers from 1984 to 2005, from Psychedelia on the Commodore 64 to Neon on the Xbox 360. They play along with your music. The collection was made for Windows, and it now runs natively on Apple silicon.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lightsynth.jpg&quot; alt=&quot;The Lightsynth Collection launcher with Psychedelia selected between other light synths&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The launcher on the Mac.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Hearing the music&lt;/h2&gt;
+&lt;p&gt;The synths listen to whatever the Mac is playing through a feature Apple added in macOS 14.2, so there&#39;s no audio driver to install.&lt;/p&gt;
+&lt;p&gt;Neon is the Xbox 360 program, recompiled. On the Mac it draws through Metal at 60 fps. When the maintainer released version 2.0 partway through, we rebuilt the port on top of it, which cut the app from about 100 MB to 56 MB.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/vlm.jpg&quot; alt=&quot;A burst of purple and blue squares radiating from the centre of a black screen&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The Virtual Light Machine.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Lightsynth Camera&lt;/h2&gt;
+&lt;p&gt;The second part is a virtual camera. Pick it in Zoom or FaceTime, and it cuts you out of your webcam picture and puts you in front of the running lightshow. The webcam only turns on while something is watching.&lt;/p&gt;
+&lt;p&gt;On macOS 26 it leaves call apps out of the audio it listens to, so the lights follow the music and not the voices. It has been through a real Zoom call.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Mortal Kombat&#39;s button that does nothing useful</title>
+    <link href="https://kclough.github.io/mortal-kombat-block-2/" />
+    <updated>2026-12-13T00:00:00Z</updated>
+    <id>https://kclough.github.io/mortal-kombat-block-2/</id>
+    <content type="html">&lt;p&gt;In FBNeo, the first Mortal Kombat listed two Block buttons. They look interchangeable, but Sub-Zero&#39;s slide only works with the first. Map the second one and special moves that use Block quietly stop working.&lt;/p&gt;
+&lt;p&gt;I suggested relabelling it. The maintainer asked a fair question: had I tested every version of the game?&lt;/p&gt;
+&lt;p&gt;So we wrote a small program that runs the emulator without a window. For each version it inserts a coin, picks Sub-Zero and saves the moment the fight starts. From that same moment it tries the slide with each Block button.&lt;/p&gt;
+&lt;p&gt;In all 19 versions we could load, Block did the slide and Block 2 never did.&lt;/p&gt;
+&lt;p&gt;The maintainer then found a better answer than mine. The original cabinet never had that button, so FBNeo no longer lists it. My pull request was closed in favor of that fix.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>The first WipEout on the 3DS</title>
+    <link href="https://kclough.github.io/wipeout-3ds/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-3ds/</id>
+    <content type="html">&lt;p&gt;Before XL and WipEout 3, we started with the 1995 original. Dominic Szablewski&#39;s wipeout-rewrite is compact C with a clean split between the game and its renderer, so the port is mostly two new files: one that draws with the 3DS&#39;s GPU, and one for sound, files and controls.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-l.png&quot; alt=&quot;The WipEout options menu with a ship turning behind the text&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/wipeout-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;The menu in both eyes. The text floats in front of the ship.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-terramax.jpg&quot; alt=&quot;A green and yellow ship heading for an uphill bend between green hills, under a blue sky&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-karbonis.jpg&quot; alt=&quot;The ship approaching a tunnel, with fir trees and pagodas beside the track&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-arridos.jpg&quot; alt=&quot;The ship racing through a canyon of striped orange rock&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Terramax, Karbonis V and Arridos IV in the emulator, at the 800x480 the port draws with the 3D slider down.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Depth in the menus&lt;/h2&gt;
+&lt;p&gt;The stereo effect records one frame&#39;s drawing and plays it back once per eye. In the menus, the spinning ships poked through the text in front of them. Text drawn after a 3D model now sits nearer than the model does.&lt;/p&gt;
+&lt;h2&gt;The hole in the shield&lt;/h2&gt;
+&lt;p&gt;With the cockpit view on, the shield had a gap straight ahead. This one wasn&#39;t a 3DS problem. The code meant to flip the shield&#39;s triangles to face inwards, but it swapped a corner with itself, so nothing changed and the GPU skipped them.&lt;/p&gt;
+&lt;h2&gt;A sharper picture&lt;/h2&gt;
+&lt;p&gt;The first version drew 400x240 with unfiltered textures. With the 3D slider down, it now draws 800x480 and uses the screen&#39;s full 800 columns. With the slider up, each eye gets 400x480. The spare rows smooth the edges, and textures are filtered.&lt;/p&gt;
+&lt;p&gt;That looked better, but in 3D it ran at around 50 fps on my New 3DS. The new picture options weren&#39;t the cause: it was just as slow with them off. The game was waiting for the GPU to finish one frame before preparing the next. Now it prepares a frame while the GPU draws the last one.&lt;/p&gt;
+&lt;p&gt;Races run at 60 fps on my New 3DS, with the slider down or up. In 80 measured seconds with it up, two frames came late, apart from the pauses for loading.&lt;/p&gt;
+&lt;h2&gt;Music on the bottom screen&lt;/h2&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-music.png&quot; alt=&quot;The bottom screen, showing track 5 of 8, Messij by Cold Storage, with PREV, RANDOM and NEXT below&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen in the emulator, with NEXT being tapped.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The bottom screen now shows the track and lets you change it. It uses the game&#39;s own font and menu background and little else. An early version had a progress gauge and pointing hands, and I took both out because WipEout&#39;s look is minimal.&lt;/p&gt;
+&lt;p&gt;Each race starts a random track. If you pick one, it lasts until that race ends.&lt;/p&gt;
+&lt;h2&gt;Try it&lt;/h2&gt;
+&lt;p&gt;I haven&#39;t played it from start to finish. There&#39;s a ready-made .3dsx on the &lt;a href=&quot;https://github.com/KClough/wipeout-rewrite/releases&quot;&gt;Releases page&lt;/a&gt;, so you don&#39;t have to build anything. You do need your own copy of the game, and the &lt;a href=&quot;https://github.com/KClough/wipeout-rewrite/blob/n3ds/src/n3ds/README.md#running-it&quot;&gt;instructions&lt;/a&gt; list the files and where they go. The original project has no license, and its author asks that the code isn&#39;t used commercially.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Recording a cartridge&#39;s sound without the emulator it asked for</title>
+    <link href="https://kclough.github.io/virtua-racing-sound/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <id>https://kclough.github.io/virtua-racing-sound/</id>
+    <content type="html">&lt;p&gt;Virtuous Speedway 3DS is a port of Virtua Racing Deluxe from the 32X. It ships no game data. Instead, its build script plays your cartridge image in BizHawk and records each sound effect. BizHawk is a Windows program, and its Linux version wouldn&#39;t start in Docker on an Apple silicon Mac.&lt;/p&gt;
+&lt;p&gt;BizHawk&#39;s 32X support is itself built on another emulator, PicoDrive, which does run natively on a Mac. So we wrote a small front end that loads PicoDrive directly and follows the same recording schedule. The project&#39;s own script runs unchanged and doesn&#39;t know the difference.&lt;/p&gt;
+&lt;p&gt;The whole set takes about 75 seconds to record. PicoDrive produces exactly 735 samples per frame, so nothing drifts, and the loop points and lengths matched what the script expects.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>WipEout XL on the 3DS</title>
+    <link href="https://kclough.github.io/wipeout-xl-3ds/" />
+    <updated>2026-12-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-xl-3ds/</id>
+    <content type="html">&lt;p&gt;WipEout XL (2097 in Europe) now runs on the New 3DS, built from a rewrite based on the decompiled PlayStation game.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-wide.png&quot; alt=&quot;A ship on a banked track in WipEout XL, filling the wide 3DS screen&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The top screen in widescreen, with the speedometer moved to the corner.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;From software to the GPU&lt;/h2&gt;
+&lt;p&gt;The first version drew everything on the processor and reached about 60 to 65% of full speed on the console. Moving the drawing to the 3DS&#39;s GPU brought the test track to about 95%. Moving it again, to a second core, made the flat picture full speed.&lt;/p&gt;
+&lt;p&gt;That left room for extras:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Widescreen.&lt;/strong&gt; The game only lists scenery for a 4:3 view, so the extra columns had gaps. The port gathers objects from nearby track sections to fill them.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Straight textures.&lt;/strong&gt; The PlayStation bends textures on large polygons. With real depth available, the port corrects that, with no measurable cost on the console.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smoother edges and filtered textures&lt;/strong&gt;, which you can switch by tapping the bottom screen.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;With all of it turned on, and the 3D slider up, races first ran at about 85% of full speed on the console.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-start.png&quot; alt=&quot;A ship crossing the checkered start line, with a Red Bull billboard and striped pillars ahead&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The start line in widescreen, captured in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Getting to a steady 30&lt;/h2&gt;
+&lt;p&gt;The game draws 30 pictures a second, and I had thought the port was close enough. Measured on the console with the 3D slider up, it managed about 25, and the heavy parts, like tunnels, felt it. So each change below was checked with a race on the console and a profile of where each second went.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fewer, bigger draws.&lt;/strong&gt; Each small piece of texture was its own GPU texture, so almost every polygon became a separate draw, about 40,000 a second. In tunnels, the thread sending them to the GPU couldn&#39;t keep up. Packing the pieces into a few large shared textures lets neighbouring polygons go out together. Draws fell by about 40%, and that thread went from overloaded to about a quarter busy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sharing a lock fairly.&lt;/strong&gt; The game and the sound mixer take turns at the sound chip&#39;s state. The mixer let go between short pieces of work but grabbed it straight back before the waiting game could wake up, so the game lost about 15% of its time waiting. The mixer now steps aside when the game is waiting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Quicker 3D lookups.&lt;/strong&gt; For the 3D slider, every corner of every polygon looks up its real depth. A direct lookup by memory address replaced most of the hashing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A quiet profiler.&lt;/strong&gt; The profile log itself caused a hitch every second, and a two-second freeze every half minute while the memory card found space for it. It now writes from a background thread.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Over three and a half minutes of racing on Valparaiso, the median is now 29.8 pictures a second, and the heaviest moments dip to about 24. On the console it feels locked at 30, smoother than I remember the PlayStation.&lt;/p&gt;
+&lt;h2&gt;Using both screens&lt;/h2&gt;
+&lt;p&gt;Position, laps, checkpoint times and your weapon move to the bottom screen, along with touch buttons to change the music. The speedometer, race alerts, the pause menu and results stay on top.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-bottom.png&quot; alt=&quot;The bottom screen: position 12 of 12, lap 1 of 2, a checkpoint timer, and previous and next buttons around a Chemical Brothers track&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen during a race.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Stereo&lt;/h2&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-l.png&quot; alt=&quot;A ship heading towards an overhead gantry in WipEout XL&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/xl-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of the same frame.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;An early version let the ship pop out of the screen, which was uncomfortable. Nothing comes forward of the screen now.&lt;/p&gt;
+&lt;h2&gt;On the RG DS Plus&lt;/h2&gt;
+&lt;p&gt;There&#39;s also a build for the Anbernic RG DS Plus, with the same two-screen layout. It has &lt;a href=&quot;https://kclough.github.io/wipeout-xl-rg-ds-plus/&quot;&gt;its own post&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>SuperDrastic: help and color for the DS menu</title>
+    <link href="https://kclough.github.io/superdrastic/" />
+    <updated>2026-12-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/superdrastic/</id>
+    <content type="html">&lt;p&gt;SuperDrastic is home to BananaDS, the DS player in BananaOS. A DS game needs both of the handheld&#39;s screens, so there&#39;s no spare one for &lt;a href=&quot;https://kclough.github.io/bananaos-ask/&quot;&gt;Ask&lt;/a&gt;, the helper we built for BananaOS. It had to go in the game&#39;s own menu.&lt;/p&gt;
+&lt;p&gt;Press Y in the menu to open it. You can pick a common question or type one with the buttons or the touchscreen. The question goes with a picture of both DS screens, and the game stays paused while you read.&lt;/p&gt;
+&lt;p&gt;Answers you pin are shared with the rest of BananaOS. On the handheld I&#39;ve asked it questions in Metal Max 3. Dragging to scroll and pinning have only been checked in tests.&lt;/p&gt;
+&lt;h2&gt;The right yellow&lt;/h2&gt;
+&lt;p&gt;The menu and the volume display were always banana yellow, whatever color you&#39;d picked in settings. They now follow your accent color or theme.&lt;/p&gt;
+&lt;p&gt;That&#39;s a separate pull request. &lt;a href=&quot;https://kclough.github.io/bananafront/&quot;&gt;BananaFront&lt;/a&gt; has the same fix.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Asking for help without leaving the game</title>
+    <link href="https://kclough.github.io/bananaos-ask/" />
+    <updated>2026-12-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/bananaos-ask/</id>
+    <content type="html">&lt;p&gt;When I&#39;m stuck in a game, I reach for my phone and dig through guide sites full of ads. The RG DS Plus has a second screen with nothing much to do while a game runs on the first, so we put the help there.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Ask&lt;/strong&gt; is a new tile on BananaOS&#39;s game panel. You pick a common question or type your own, and a language model answers on the second screen while the game stays on the other.&lt;/p&gt;
+&lt;h2&gt;What it knows&lt;/h2&gt;
+&lt;p&gt;Every question includes the game&#39;s name and system. By default it also includes a screenshot, so &amp;quot;where do I go now?&amp;quot; works without describing the room you&#39;re in. That matters most for obscure games, translations and ROM hacks, which often have no guide at all.&lt;/p&gt;
+&lt;h2&gt;Move lists&lt;/h2&gt;
+&lt;p&gt;Ask for a character&#39;s moves and you get rows of arrows and buttons instead of &amp;quot;quarter circle forward&amp;quot;. Any answer can be pinned. Pins are saved as text files for each game, so a move list you&#39;ve looked up once should still be there without Wi-Fi.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/ask-moves.png&quot; alt=&quot;A list of Sub-Zero&#39;s special moves, each with arrows and button boxes on the right&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;A move list on the second screen, from the automated tests with made-up moves.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;DS games use both screens, so they get Ask in their own menu instead. That part is in &lt;a href=&quot;https://kclough.github.io/superdrastic/&quot;&gt;SuperDrastic&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Your own key&lt;/h2&gt;
+&lt;p&gt;Nothing is bundled and nothing is sent until you add a key of your own. It works with Anthropic&#39;s models or any server that uses OpenAI&#39;s format, including one running at home. I&#39;ve used it on the handheld with an Anthropic key. The other kind has only been tested against a stand-in server.&lt;/p&gt;
+&lt;p&gt;The feature is waiting for review. Until then it&#39;s in &lt;a href=&quot;https://github.com/KClough/BananaLinux&quot;&gt;my BananaOS fork&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>A 32-bit Capcom vs. SNK 2 on a 64-bit handheld</title>
+    <link href="https://kclough.github.io/capcom-vs-snk-2-flip-2/" />
+    <updated>2026-12-15T00:00:00Z</updated>
+    <id>https://kclough.github.io/capcom-vs-snk-2-flip-2/</id>
+    <content type="html">&lt;p&gt;The Capcom vs. SNK 2 decompilation only builds as a 32-bit program, because the game stores memory addresses in 32 bits. Its Linux release is for PCs. The Retroid Pocket Flip 2 is a 64-bit ARM device.&lt;/p&gt;
+&lt;p&gt;ROCKNIX, the Linux system I run on it, happens to include a 32-bit ARM library set. So we built the game for 32-bit ARM, added its own copy of SDL 3, and it started.&lt;/p&gt;
+&lt;h2&gt;43 frames a second&lt;/h2&gt;
+&lt;p&gt;It ran at about 43 fps with garbled sound. Turning sound off made no difference. Neither did turning off vsync, or changing the display system. The delay was in handing finished frames to the screen through the 32-bit Vulkan driver.&lt;/p&gt;
+&lt;p&gt;Switching the renderer to OpenGL fixed it. Over a minute and 14 seconds, the Japanese arcade version held 59.94 fps with no late frames. The Dreamcast version held 59.93.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>WipEout 3 on the 3DS</title>
+    <link href="https://kclough.github.io/wipeout-3-3ds/" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-3-3ds/</id>
+    <content type="html">&lt;p&gt;This is a port of ship3out, a reconstruction of WipEout 3: Special Edition, to the New 3DS. It&#39;s the third WipEout we&#39;ve brought to the console, after &lt;a href=&quot;https://kclough.github.io/wipeout-3ds/&quot;&gt;the original&lt;/a&gt; and &lt;a href=&quot;https://kclough.github.io/wipeout-xl-3ds/&quot;&gt;XL&lt;/a&gt;.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wo3-l.png&quot; alt=&quot;A yellow and teal ship racing towards a yellow billboard&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/wo3-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of a race in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;How it works&lt;/h2&gt;
+&lt;p&gt;The game runs on the New 3DS&#39;s extra core. While it works on the next step, the main cores draw the previous one.&lt;/p&gt;
+&lt;p&gt;The first version replayed the PlayStation&#39;s own drawing commands. It worked, but it was the PlayStation picture: 4:3, 25 pictures a second and no real depth buffer. ship3out also describes each scene as 3D data for its Remastered renderer, so races now use that instead. They fill the whole screen and have a real camera for each eye. Menus still use the original drawing.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/wo3-race-1.png&quot; alt=&quot;A ship passing under a large screen showing a green robot&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wo3-race-2.png&quot; alt=&quot;The ship heading for a yellow billboard in a wide tunnel&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/wo3-race-3.png&quot; alt=&quot;The ship on a banked bend, with a red and yellow sign ahead&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;A race in the emulator, with the 3D slider down.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;30 pictures from a 25 Hz game&lt;/h2&gt;
+&lt;p&gt;This is the European version, which updates 25 times a second. Speeding it up to 30 would make the game itself 20% faster. Instead, the game keeps its own pace and the 3DS draws pictures in between its steps.&lt;/p&gt;
+&lt;p&gt;On my New 3DS XL, my longest measured race in 3D averaged about 29 pictures a second. It isn&#39;t a locked 30 yet: busy spots can dip to about 25, with the slider up or down. The game itself keeps its speed.&lt;/p&gt;
+&lt;h2&gt;The movies&lt;/h2&gt;
+&lt;p&gt;The console couldn&#39;t decode the disc&#39;s movies fast enough, even with the work split over two cores. A script now converts them once, from your own disc, into a texture format the 3DS&#39;s GPU reads directly. They play at full speed.&lt;/p&gt;
+&lt;h2&gt;Music on the bottom screen&lt;/h2&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wo3-music.png&quot; alt=&quot;The bottom screen, showing the track number, time, title and artist, with PREV, RANDOM and NEXT below&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The music screen in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;As in &lt;a href=&quot;https://kclough.github.io/wipeout-3ds/&quot;&gt;the first WipEout&lt;/a&gt;, the bottom screen shows the track and lets you change it, using the game&#39;s own menu font. A pick lasts until the race ends.&lt;/p&gt;
+&lt;p&gt;The two screens on my console show the same grey differently: bluish on top, pinkish below. The music screen&#39;s colors are adjusted so the two look close there. On another 3DS they may not match as well.&lt;/p&gt;
+&lt;h2&gt;What broke on real hardware&lt;/h2&gt;
+&lt;p&gt;The emulator was happy well before the console was.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Missing track and HUD.&lt;/strong&gt; Textures were cached in blocks that were too large. The cache ran out and thousands of polygons a second were dropped. Smaller blocks fixed it.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Flickering depth.&lt;/strong&gt; A quarter of the depth lookups were missing because newer entries overwrote older ones.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;A five-second freeze.&lt;/strong&gt; The likely cause was writing a log line to the SD card. Logging and CD audio now have threads of their own.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;4× anti-aliasing hung my console&#39;s GPU&lt;/strong&gt; on the first frame, so 2× is the default.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Garbled walls.&lt;/strong&gt; I once saw letters on the track walls. I never managed to reproduce it, so I added checks that should repair a bad texture, but I can&#39;t say the cause is fixed.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I haven&#39;t gone through every track, or tested it on an original 3DS.&lt;/p&gt;
+&lt;p&gt;There&#39;s a ready-made .3dsx on the &lt;a href=&quot;https://github.com/KClough/ship3out/releases&quot;&gt;Releases page&lt;/a&gt;, built by GitHub. You need the European disc of WipEout 3: Special Edition, as a CUE and BIN. CHD images don&#39;t open on the 3DS yet. The release notes say where the files go, and how to convert the movies so they play at full speed.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>WipEout 3 at native resolution on the RG DS Plus</title>
+    <link href="https://kclough.github.io/wipeout-3-rg-ds-plus/" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-3-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;Ship3out rebuilds WipEout 3: Special Edition for modern systems, with a Classic renderer and a sharper Remastered one. I wanted Remastered on the RG DS Plus at the screen&#39;s full 1024×768. We tried rendering at 768×576, and I ruled it out. The GPU work had to get cheaper instead.&lt;/p&gt;
+&lt;p&gt;Remastered needs Vulkan, so the game ships with its own build of Mesa&#39;s driver for the handheld&#39;s Mali GPU.&lt;/p&gt;
+&lt;h2&gt;Finding the time&lt;/h2&gt;
+&lt;p&gt;We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below leaves the picture identical, pixel for pixel.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Change&lt;/th&gt;
+&lt;th&gt;Slowest frame&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Starting point&lt;/td&gt;
+&lt;td&gt;52.5 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Work out lens flare visibility once per corner, not once per pixel&lt;/td&gt;
+&lt;td&gt;42.9 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Skip see-through faces in the pass that only draws solid ones&lt;/td&gt;
+&lt;td&gt;35.3 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Measured over whole demo laps with the game&#39;s frame log, races average 27.5 fps against the 30 fps limit. Most of the time the picture keeps up; about one frame in four is late, and the close-up trackside camera drops furthest, to between 23 and 28.&lt;/p&gt;
+&lt;p&gt;Later we looked for more. On this GPU the track takes 8 to 13 ms of a frame, the 3D models 5 to 7, the see-through effects 4 to 6, and the sky and the HUD about 3 each. Two more ideas, letting the models skip their own depth writes and drawing see-through faces only once, saved nothing measurable, so they were dropped.&lt;/p&gt;
+&lt;h2&gt;The music on the bottom screen&lt;/h2&gt;
+&lt;p&gt;The bottom screen now shows the music, laid out like the 3DS version: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-3-rgds-music.jpg&quot; alt=&quot;The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen during a race.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The page is drawn only when something on it changes, and frame rates were the same with it on and off. I checked the taps with a script; it hasn&#39;t been tried by hand yet.&lt;/p&gt;
+&lt;h2&gt;Rumble&lt;/h2&gt;
+&lt;p&gt;The original game&#39;s vibration setting can&#39;t be reached from ship3out&#39;s new menus, so rumble couldn&#39;t be turned off. We added an on/off setting for each player and sent it upstream, and hueponik has merged it into ship3out.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Ridge Racer Type 4, running natively on a 3DS</title>
+    <link href="https://kclough.github.io/ridge-racer-type-4-3ds/" />
+    <updated>2026-12-19T00:00:00Z</updated>
+    <id>https://kclough.github.io/ridge-racer-type-4-3ds/</id>
+    <content type="html">&lt;p&gt;R4 runs on a New 3DS without emulating the PlayStation&#39;s processor. A translator we wrote reads the code off the disc and turns it into code the 3DS can run directly.&lt;/p&gt;
+&lt;p&gt;That was the third attempt:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;An existing PC recompilation.&lt;/strong&gt; It ran at about 9% of real time on the 3DS. Profiling on the Mac showed why: the game&#39;s own code took only 3% of the time, and modelling the PlayStation&#39;s timing took 32%.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An emulator.&lt;/strong&gt; &lt;a href=&quot;https://github.com/BreadChaser/BreadBox&quot;&gt;BreadBox&lt;/a&gt; already runs R4 on a New 3DS and has a stereo mode. We tuned its depth for R4, but the frame rate fell as low as 17 with the 3D slider up.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Our own translator.&lt;/strong&gt; It turned the game into C on a computer, and that was compiled for the 3DS. It drops the timing model completely. Calls into Sony&#39;s libraries go to native code where that&#39;s simpler, and the drawing goes through the graphics layer from the &lt;a href=&quot;https://kclough.github.io/wipeout-xl-3ds/&quot;&gt;WipEout XL port&lt;/a&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-bb-l.png&quot; alt=&quot;R4&#39;s Helter Skelter track from the driver&#39;s seat, with the rear-view mirror and speedometer&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/r4-bb-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Attempt two: both eyes of R4 in BreadBox, from an emulator on the Mac.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-race-1.png&quot; alt=&quot;Close-up of a red and blue race car with the number 83 on its door&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-race-2.png&quot; alt=&quot;A yellow and red car leading another through a night-time curve&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-race-3.png&quot; alt=&quot;Two cars sweeping through a tunnel lit in orange&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The native version in widescreen, showing the game&#39;s own demo race in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Getting to full speed&lt;/h2&gt;
+&lt;p&gt;R4 draws 30 pictures a second. The first race on the console ran at 75 to 100% of full speed. Replacing the code that stands in for the PlayStation&#39;s geometry chip brought it to 100% for a whole lap.&lt;/p&gt;
+&lt;p&gt;Sound then cost some of that speed back. It took a cheaper reverb, a write queue and a move to another core to recover it. Music now reads ahead from the SD card on its own thread.&lt;/p&gt;
+&lt;p&gt;A later pass borrowed two lessons from the WipEout XL port. The sound mixer used to let go of its lock and grab it straight back, so the game could wait on it. It now steps aside when the game is waiting. The timing log is now written on a background thread, though writes to a large SD card can still stall for a second or two, so logging stays off for normal play.&lt;/p&gt;
+&lt;h2&gt;Two screens&lt;/h2&gt;
+&lt;p&gt;Races fill the wide top screen, with the speedometer where the game puts it. The bottom screen shows the lap times and the course map at twice its size.&lt;/p&gt;
+&lt;h2&gt;Stereo&lt;/h2&gt;
+&lt;p&gt;Every corner of every polygon keeps the depth the game calculated for it, and each eye is drawn from that depth. Two bugs took longer than the feature itself:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The HUD jittered.&lt;/strong&gt; Its sprites were picking up the depth of whatever 3D point happened to land on the same pixel.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Holes opened at the screen edges in tunnels.&lt;/strong&gt; The game skips polygons just outside its own view, but each eye sees a little past that. The translator now widens those checks while the slider is up.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Both are confirmed fixed on the console.&lt;/p&gt;
+&lt;h2&gt;Translated on the 3DS itself&lt;/h2&gt;
+&lt;p&gt;A program made that way contains the game&#39;s code, so at first I could only share the tools. Anyone who wanted to play had to build it on their own computer.&lt;/p&gt;
+&lt;p&gt;Now the 3DS does the translating. Each time the game starts, it reads the code from your disc image and writes ARM code straight into memory. That takes about 5.5 seconds in the emulator. The download holds a list of addresses and none of the game&#39;s code, and shrank from 6 MB to half a megabyte.&lt;/p&gt;
+&lt;p&gt;To check it, I ran the same races with both versions on a computer and compared the game&#39;s whole memory every 50 screen refreshes, for up to 24,000 of them. Every comparison matched.&lt;/p&gt;
+&lt;h2&gt;Steering&lt;/h2&gt;
+&lt;p&gt;At first the Circle Pad only acted as a D-pad: full left, full right or straight ahead. That was a shortcut in the port. The game itself has code for analog controllers.&lt;/p&gt;
+&lt;p&gt;Since version 0.2.0 the car follows how far you push the pad. The port tells the game that a DualShock is plugged in while you steer that way, and a digital pad again when you press the D-pad. The &lt;a href=&quot;https://kclough.github.io/ridge-racer-type-4-rg-ds-plus/&quot;&gt;RG DS Plus version&lt;/a&gt; steers the same way.&lt;/p&gt;
+&lt;h2&gt;What&#39;s left&lt;/h2&gt;
+&lt;p&gt;In timed runs on the console, with the version built on a computer, races held full speed. The new version works there too, but I haven&#39;t timed it. Memory card saves work, and a Grand Prix no longer hangs after the new-car screen: the game was asking for a file while the music still streamed, and the position moved under it. I haven&#39;t played it from start to finish, and a 60 fps mode is planned but not started.&lt;/p&gt;
+&lt;p&gt;There&#39;s a test release on GitHub for the New 3DS. You need your own disc image of the US version. I haven&#39;t tested it on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Road Rash: Jailbreak on the 3DS</title>
+    <link href="https://kclough.github.io/road-rash-jailbreak-3ds/" />
+    <updated>2026-12-20T00:00:00Z</updated>
+    <id>https://kclough.github.io/road-rash-jailbreak-3ds/</id>
+    <content type="html">&lt;p&gt;Road Rash: Jailbreak came out on the PlayStation in 2000. A fan project has now turned the whole game back into C code, with ports to Windows and the Switch. This one adds the New 3DS, with the 3D slider controlling real depth.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/rrj-l.png&quot; alt=&quot;A rider in a yellow jacket on a wide city road, with a long shadow on the asphalt&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/rrj-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of a race, captured in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;The crash the emulator didn&#39;t show&lt;/h2&gt;
+&lt;p&gt;Races ran for minutes in the emulator. On the console, the first one crashed while loading.&lt;/p&gt;
+&lt;p&gt;The game reads some tables of 16-bit numbers two at a time. The PlayStation&#39;s compiler always placed them where that was safe; ours didn&#39;t. The 3DS stops a program that does this, and the emulator lets it through. The build now places them the way the PlayStation did, and a special test build reports any that are left.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/rrj-race-1.png&quot; alt=&quot;Chasing another bike on a city road, with a right-turn sign ahead&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/rrj-race-2.png&quot; alt=&quot;A rider passing an oncoming car on a wide road lined with shops&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Two more moments from races in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Floating shadows&lt;/h2&gt;
+&lt;p&gt;With the slider up, the shadows looked wrong. They are flat shapes drawn over the road, which is fine on a TV. In 3D each one needs a depth, and the port was guessing it from the position on screen.&lt;/p&gt;
+&lt;p&gt;The fix was to use the exact depth the game calculates for every corner. That took some care, because the game measures bikes, nearby road and scenery in different units. In the emulator, shadows now sit within about 3% of the road&#39;s depth. Two overlapping parts of a shadow also no longer darken the road twice.&lt;/p&gt;
+&lt;p&gt;The same exact positions stop the textures from bending and wobbling as they did on the PlayStation.&lt;/p&gt;
+&lt;h2&gt;Speed&lt;/h2&gt;
+&lt;p&gt;Races average about 40 fps on the console, and range from 28 to 56. The log shows why: the processor core that prepares the drawing and the graphics chip mostly take turns. Getting them to work at the same time is the next job.&lt;/p&gt;
+&lt;p&gt;It isn&#39;t finished. Saving, sleep mode and going through every race type still need testing on the console, and multiplayer hasn&#39;t been tried. It&#39;s made for the New 3DS, and I haven&#39;t tested it on an original 3DS. You need your own disc image of the US version, and for now you have to build it yourself.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Sega Rally on the 3DS</title>
+    <link href="https://kclough.github.io/sega-rally-3ds/" />
+    <updated>2026-12-21T00:00:00Z</updated>
+    <id>https://kclough.github.io/sega-rally-3ds/</id>
+    <content type="html">&lt;p&gt;This is the arcade version of Sega Rally Championship, not the Saturn one. RetroValou&#39;s project translates games for Sega&#39;s Model 2 arcade board into C++ that runs on the PS Vita. I started from that and added a New 3DS version, with its own renderer and the 3D slider.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/srally-l.png&quot; alt=&quot;A white Toyota Celica sliding along a gravel road between green hills, seen from behind&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/srally-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of a race, captured in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Will it fit?&lt;/h2&gt;
+&lt;p&gt;Before writing a renderer, I ran the game on the console with no picture at all, just to time it. The arcade board steps the game 57.5 times a second, which leaves 17.4 milliseconds for each step. On one processor core it needed 22.4, before drawing anything.&lt;/p&gt;
+&lt;p&gt;So the work is split. The game and the drawing lists run on the main core, and the geometry and sound run on one of the New 3DS&#39;s extra cores. In the first version the geometry was only worked out in full for every second step. The game ran at the arcade&#39;s speed, but you saw 28.8 pictures a second where the arcade showed 57.5.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/srally-demo-1.png&quot; alt=&quot;A Lancia Delta in Martini colors leaping over a crest on a red dirt road, with a Toyota behind it&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/srally-demo-2.png&quot; alt=&quot;The Lancia kicking up gravel beside the Toyota on an open bend&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/srally-demo-3.png&quot; alt=&quot;The Lancia sliding through a tunnel lit in orange&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The arcade&#39;s own demo, running in the emulator in widescreen.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Twice the pictures&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;Added December 24, 2026.&lt;/em&gt; The newest version draws a picture for every step, about 57.5 a second in stereo 3D, without skipping any. Three changes made room for that:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cheaper sound.&lt;/strong&gt; The sound board&#39;s code does less work, and its output is still the same bit for bit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Overlapping work.&lt;/strong&gt; The graphics chip draws one picture while the processor works on the next.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Textures in video memory.&lt;/strong&gt; This was the big one. A reader suggested a compressed texture format called ETC1. Tests on the console showed that reading textures was the bottleneck, and copying them to the 3DS&#39;s faster video memory was enough without compressing them. In the test race, the graphics chip&#39;s time fell from 14.7 to 9.5 milliseconds a picture, and the picture stayed the same.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The timings below are from one race on my New 3DS, with widescreen on and the 3D slider up nearly the whole time. Each step has 17.4 milliseconds.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Average&lt;/th&gt;
+&lt;th&gt;Slowest 2 seconds&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Pictures a second&lt;/td&gt;
+&lt;td&gt;57.5&lt;/td&gt;
+&lt;td&gt;52.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Game, main core&lt;/td&gt;
+&lt;td&gt;10.5 ms&lt;/td&gt;
+&lt;td&gt;13.6 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Drawing lists, main core&lt;/td&gt;
+&lt;td&gt;3.7 ms&lt;/td&gt;
+&lt;td&gt;7.4 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Geometry and sound, second core&lt;/td&gt;
+&lt;td&gt;11.2 ms&lt;/td&gt;
+&lt;td&gt;15.2 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Graphics chip&lt;/td&gt;
+&lt;td&gt;10.5 ms&lt;/td&gt;
+&lt;td&gt;14.4 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;Straight from your own ROMs&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;Added December 27, 2026.&lt;/em&gt; Until now, the finished program contained code made from the arcade ROMs, so I couldn&#39;t share it. The new version contains none. Each time it starts, it reads your own ROM set from the SD card, and small interpreters run the game&#39;s code from there.&lt;/p&gt;
+&lt;p&gt;Interpreting costs time, and the first version of this ran a little slower and its sound broke up in places. After that I gave the main core less to do, and let the sound carry on when a picture is late. These are timings of the same scripted race on my New 3DS, two runs each:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Before, with translated code&lt;/th&gt;
+&lt;th&gt;First interpreter version&lt;/th&gt;
+&lt;th&gt;Interpreters now&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Steps over 17.4 ms, of 6,000&lt;/td&gt;
+&lt;td&gt;411 and 418&lt;/td&gt;
+&lt;td&gt;337 and 343&lt;/td&gt;
+&lt;td&gt;70 and 71&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Speed at the start of the race&lt;/td&gt;
+&lt;td&gt;90%&lt;/td&gt;
+&lt;td&gt;90%&lt;/td&gt;
+&lt;td&gt;100%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gaps in the sound&lt;/td&gt;
+&lt;td&gt;8 and 9&lt;/td&gt;
+&lt;td&gt;8 and 8&lt;/td&gt;
+&lt;td&gt;3 and 3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;A crash the emulator allowed&lt;/h2&gt;
+&lt;p&gt;That first test ran in the emulator and crashed on the console before it had started. It asked for one block of 116 MB of memory. The console refuses that, but the emulator hands it over without complaint. Splitting the memory the usual way and keeping one copy of the large tables, not two, fixed it.&lt;/p&gt;
+&lt;h2&gt;Depth and a wider road&lt;/h2&gt;
+&lt;p&gt;With the slider up, both eyes draw the same scene, moved sideways according to distance. The rev counter&#39;s needle and the mirror&#39;s frame are flat overlays, so they stay level with the screen.&lt;/p&gt;
+&lt;p&gt;Races also fill the whole width of the 3DS screen. The picture isn&#39;t stretched: the port keeps more of the scenery at each side, and moves the times and your position out to the edges. Menus stay in the original shape. Tapping the bottom screen switches it on and off.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;It runs at about 57.5 pictures a second on my New 3DS with stereo and widescreen on, apart from a few short dips. The 3D is comfortable. Smoothed edges are now off by default, because they bring it back to 28.8 pictures a second. The Y button switches them on.&lt;/p&gt;
+&lt;p&gt;A menu before the game lets you choose the region, difficulty and steering. The Gentle steering, which turns the wheel smoothly, is new and has only been checked in the emulator; Direct is the one I&#39;ve played with. Using the C-stick as a gradual gas and brake pedal has only been checked in the emulator so far.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/KClough/Sega-Model2-recomp-3ds/releases/tag/3ds-v0.1.0&quot;&gt;test release&lt;/a&gt; has a CIA and a .3dsx. You need your own ROM set, MAME&#39;s &lt;code&gt;srallyc&lt;/code&gt;. I got to the third race with the build just before it, and I haven&#39;t finished the game. I haven&#39;t tested it on an original 3DS, and I don&#39;t expect it to start there, because it has less memory than the port needs.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Lucky &amp; Wild on the 3DS</title>
+    <link href="https://kclough.github.io/lucky-and-wild-3ds/" />
+    <updated>2026-12-21T00:00:00Z</updated>
+    <id>https://kclough.github.io/lucky-and-wild-3ds/</id>
+    <content type="html">&lt;p&gt;In the arcade, one player steered and shot while a second player just shot. LUCKYnWILD&#39;s project translates the game&#39;s code into C and runs it on Windows. I added a New 3DS version with its own renderer and the 3D slider. You steer with the Circle Pad and shoot by touching the bottom screen.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/luckywild-l.png&quot; alt=&quot;A city street seen over a red dashboard, with a black convertible ahead under a round gun sight and trees and shops on both sides&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/luckywild-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of a chase, captured in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Depth from a flat game&lt;/h2&gt;
+&lt;p&gt;The arcade board has no 3D models. The road is a stack of flat lines, and every car, tree and building is a flat picture drawn larger as it gets closer.&lt;/p&gt;
+&lt;p&gt;The road turned out to be the key. The board zooms each line of it to match its distance, so the exact depth was already there. For everything else, I had a bot play the game and compared the size of each picture with the road under its feet. That gave a table of real sizes for about 400 kinds of object, and the size on screen then says how far away each one is.&lt;/p&gt;
+&lt;p&gt;The dashboard, mirror and score stay level with the screen, and the world sits behind them. The gun sight moves to the depth of whatever it points at, because otherwise you&#39;d see it double.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/luckywild-1.png&quot; alt=&quot;A black car and a helicopter ahead on a city street, with bombs coming down on parachutes&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/luckywild-2.png&quot; alt=&quot;A neon-lit theater at night, with a gunman tumbling off a black car&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/luckywild-3.png&quot; alt=&quot;Red rock walls on both sides of a desert valley under an orange sky&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Three of the stages, running in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Too many pixels&lt;/h2&gt;
+&lt;p&gt;The first version ran at full speed in the emulator, which can&#39;t tell you how fast the real graphics chip is. On the console it dropped about one picture in seven, even in 2D.&lt;/p&gt;
+&lt;p&gt;The game stacks up to six full-screen layers, and most of each one is empty or hidden behind the dashboard. I was drawing all of it, about eight screens&#39; worth of pixels for every picture. Leaving out what you can&#39;t see brought that down to about three.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;It works great on my New 3DS. In a two-and-a-half-minute session, nearly all of it in 3D, the game held the arcade&#39;s pace (within about 1%) the whole time and showed 98% of its pictures while driving. The busiest five seconds dropped about one picture in six. The first version dropped nearly that many in ordinary 2D driving.&lt;/p&gt;
+&lt;p&gt;I had hoped to draw both eyes at double width and smooth them down, as the 2D picture is. That was too much for the graphics chip, so the game switched to its lighter 3D mode within the first ten seconds. In 3D, the edges are a little rougher than in 2D.&lt;/p&gt;
+&lt;p&gt;I haven&#39;t played it from start to finish on the console, and it&#39;s one player only.&lt;/p&gt;
+&lt;p&gt;The same code now also builds three more games for this arcade board: &lt;a href=&quot;https://kclough.github.io/steel-gunner-3ds/&quot;&gt;Steel Gunner 2, Steel Gunner and Burning Force&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM set, and you build it yourself. I haven&#39;t tested it on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Super Chase on the 3DS</title>
+    <link href="https://kclough.github.io/super-chase-3ds/" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>https://kclough.github.io/super-chase-3ds/</id>
+    <content type="html">&lt;p&gt;Super Chase: Criminal Termination (1992) is the sequel to Chase H.Q. that Taito built for a heavier board: a 68EC020 runs the game, a 68000 works out the road, and the sound board has a 68000 of its own. The port reuses the recompiler from my &lt;a href=&quot;https://kclough.github.io/taito-z-3ds/&quot;&gt;Taito Z&lt;/a&gt; and &lt;a href=&quot;https://kclough.github.io/lucky-and-wild-3ds/&quot;&gt;Lucky &amp;amp; Wild&lt;/a&gt; ports: all three processors&#39; code is turned into C ahead of time, from your own ROMs. The game runs on one core of the New 3DS, and the road and sound processors on another.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/superchase-1.png&quot; alt=&quot;The cockpit view on a coastal road with palm trees and shops, in Super Chase&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/superchase-2.png&quot; alt=&quot;The player&#39;s red car from behind at a crossing with traffic lights and palm trees&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/superchase-3.png&quot; alt=&quot;A man in a red suit clutching his head as a blue convertible drives off, from the attract mode&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;From the port&#39;s test build on a Mac, which runs the same translated code.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Matching the arcade&lt;/h2&gt;
+&lt;p&gt;I checked the Mac build against MAME frame by frame. Every picture of the attract mode and a whole race, up to frame 6,000, matches MAME&#39;s apart from a few marks MAME draws itself. A few of the problems found on the way:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;One background layer&#39;s tile pixels were in the wrong order, which scrambled the title text.&lt;/li&gt;
+&lt;li&gt;The vblank interrupt has to come after the picture is taken, not before.&lt;/li&gt;
+&lt;li&gt;Zoomed sprites need to pick their pixels exactly the way the arcade chip does.&lt;/li&gt;
+&lt;li&gt;To compare races at all, MAME needed the same steering-wheel calibration as the port. Otherwise its car steers hard to one side.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The cockpit shakes all the time. I think that&#39;s the arcade&#39;s own engine vibration, because MAME&#39;s hood moves the same 4 pixels on the same 4-frame cycle.&lt;/p&gt;
+&lt;p&gt;The two cores exchange results 4 times a frame. Swapping once per frame made the car jitter, because each side was always a frame behind the other.&lt;/p&gt;
+&lt;h2&gt;Depth from the road&lt;/h2&gt;
+&lt;p&gt;As in the Taito Z games, there are no 3D models. The road is drawn line by line, so each line&#39;s distance gives its depth, and cars, trees and buildings take the depth of the road line they stand on. The sky sits far back. The score, timer and gauges stay at the screen.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;It runs well on my New 3DS. I haven&#39;t measured the frame rate there or played it to the end. The console&#39;s graphics chip samples textures differently from the emulator, which put stray lines in zoomed sprites until I moved the sampling away from texel edges.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the arcade ROMs. You need your own &lt;code&gt;superchs&lt;/code&gt; ROM set, and you build it yourself. I haven&#39;t tested it on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Steel Gunner and Burning Force on the 3DS</title>
+    <link href="https://kclough.github.io/steel-gunner-3ds/" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>https://kclough.github.io/steel-gunner-3ds/</id>
+    <content type="html">&lt;p&gt;Steel Gunner 2, Steel Gunner and Burning Force run on the same Namco arcade board as &lt;a href=&quot;https://kclough.github.io/lucky-and-wild-3ds/&quot;&gt;Lucky &amp;amp; Wild&lt;/a&gt;. LUCKYnWILD&#39;s recompiler already translated that board&#39;s main processors into C, and my 3DS version already drew its graphics with the 3D slider. So these three games mostly needed what makes each of them different.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/steelgunner-1.png&quot; alt=&quot;A street at night with a fireball on the left, a jet-pack trooper in the air and a white car on the right&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/steelgunner-2.png&quot; alt=&quot;Green robots advancing past orange and white fuel tanks under a grey sky&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/steelgunner-3.png&quot; alt=&quot;A red and white robot boss rising out of a blue sea, seen from a hovering craft&#39;s cockpit&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Steel Gunner 2, Steel Gunner and Burning Force, from the test build on a Mac, which runs the same translated code.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;A gun on a touch screen&lt;/h2&gt;
+&lt;p&gt;Steel Gunner and its sequel are light-gun games. On the 3DS you drag on the bottom screen to move the sight, like a mouse, and holding the stylus down fires. Left and right on the D-pad change how far the sight moves for each drag. The C-Stick and the Circle Pad aim too.&lt;/p&gt;
+&lt;p&gt;The first Steel Gunner has no sight of its own. It only shows a mark where your shots land, a few frames after you fire. When that mark is gone, the port draws the same mark where the gun points, so there&#39;s always exactly one.&lt;/p&gt;
+&lt;h2&gt;One more chip&lt;/h2&gt;
+&lt;p&gt;The first Steel Gunner and Burning Force use an older input chip than Lucky &amp;amp; Wild, a small Hitachi processor. I wrote a core for it, following how MAME describes the chip.&lt;/p&gt;
+&lt;h2&gt;A sound check that came too early&lt;/h2&gt;
+&lt;p&gt;Burning Force was silent on the console. Shortly after starting, it releases the sound processor and expects an answer within about two frames, or it holds the sound processor off for good. The 3DS port runs sound one frame behind, on a second core, so the answer came too late. Now sound runs in step with the game on the main core for the first ten seconds, then moves to the second core.&lt;/p&gt;
+&lt;p&gt;Burning Force&#39;s sea is a single layer whose colours rotate every frame. Decoding it again each frame cost too much, so each patch of the layer remembers which colours it uses and is recoloured in place. In testing off the console, that roughly halved the time to draw a picture.&lt;/p&gt;
+&lt;h2&gt;Depth&lt;/h2&gt;
+&lt;p&gt;The arcade board has no 3D models: everything is a flat picture drawn bigger as it gets closer. Here the size each picture is drawn at gives its distance. In Burning Force the ground also gets deeper towards the horizon. The score and the gauges stay at the screen.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;I&#39;ve played these on my New 3DS, but none of them to the end. They&#39;re one player only.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the arcade ROMs. You need your own ROM sets, and you build it yourself. Burning Force also needs the &lt;code&gt;ordyne&lt;/code&gt; set, for a table of sprite sizes. I haven&#39;t tested on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Space Gun on the 3DS</title>
+    <link href="https://kclough.github.io/space-gun-3ds/" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>https://kclough.github.io/space-gun-3ds/</id>
+    <content type="html">&lt;p&gt;Space Gun is a light-gun game set in the corridors of a spaceship full of aliens. It runs on Taito&#39;s Z board, the same one as &lt;a href=&quot;https://kclough.github.io/taito-z-3ds/&quot;&gt;Chase H.Q.&lt;/a&gt;, so this port started as a copy of that one and adds Space Gun&#39;s version of the board. Both of its 68000 processors are translated to C from your own ROMs ahead of time, the 3DS graphics chip draws the picture, and the sound is mixed on a second core.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/spacegun-1.png&quot; alt=&quot;An alien bursting out of a hole in a grey corridor wall, with a red targeting frame beside it&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/spacegun-2.png&quot; alt=&quot;A tall green alien behind a bulkhead marked 08, with the red sight over its chest&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/spacegun-3.png&quot; alt=&quot;A green alien coming round the corner of a corridor, next to a scorched hole in the wall&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The arcade&#39;s own demo, from the port&#39;s test build on a Mac, which runs the same translated code.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Aiming&lt;/h2&gt;
+&lt;p&gt;You drag on the bottom screen to move the sight, like a mouse, and holding the stylus down fires. The shoulder buttons and B throw a bomb, and X is the cabinet&#39;s pedal. The C-Stick and Circle Pad aim too.&lt;/p&gt;
+&lt;p&gt;The game only shows its own sight after you pick up a power-up. Without one, the port draws a green ring where the gun points.&lt;/p&gt;
+&lt;h2&gt;Depth&lt;/h2&gt;
+&lt;p&gt;Everything in the corridor, walls included, is a flat picture scaled by the board, and the scale says how far away it is. The walls are drawn as narrow strips, so each strip takes the larger of its two scales. The grey backdrop sits far back, and the control panel, the text and the sight stay at the screen.&lt;/p&gt;
+&lt;h2&gt;Checks&lt;/h2&gt;
+&lt;p&gt;The translated code gives the same memory, frame for frame, as a plain 68000 interpreter over a scripted session of about 16 minutes, and the pictures match MAME&#39;s wherever the demo plays in step. In the emulator at the clock speed I use as a stand-in for the console, it runs at 157% to 205% of full speed with stereo on.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;It plays well on my New 3DS. I haven&#39;t played it to the end, and only one player is supported on the 3DS.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the arcade ROMs. You need your own &lt;code&gt;spacegun&lt;/code&gt; ROM set, and you build it yourself. I haven&#39;t tested it on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Omega Boost on the 3DS</title>
+    <link href="https://kclough.github.io/omega-boost-3ds/" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>https://kclough.github.io/omega-boost-3ds/</id>
+    <content type="html">&lt;p&gt;Omega Boost is a mech shooter from the studio that made Gran Turismo. This port isn&#39;t an emulator. A tool on your computer translates the game&#39;s code from your own disc into C, and that is compiled for the 3DS along with a small runtime that stands in for the PlayStation.&lt;/p&gt;
+&lt;p&gt;That runtime comes from my &lt;a href=&quot;https://kclough.github.io/ridge-racer-type-4-3ds/&quot;&gt;Ridge Racer Type 4 port&lt;/a&gt;, so most of the hard parts already existed: the graphics, the sound chip, the disc and the 3D slider. Omega Boost needed its own fixes on top.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/omegaboost-1.png&quot; alt=&quot;A grey and teal mech floating in space in front of a purple nebula, under the words 1ST ZONE&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/omegaboost-2.png&quot; alt=&quot;The mech firing a spread of white laser beams across a starfield&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/omegaboost-3.png&quot; alt=&quot;The mech hovering in front of a blue cloud, with the score and energy bars at the edges&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Stage 1, from the port&#39;s test build on a Mac, which runs the same translated code.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Waiting the PlayStation way&lt;/h2&gt;
+&lt;p&gt;The first build stopped at the memory card check. The game waits for the card in a loop that only ends when the PlayStation&#39;s hardware answers. On the 3DS nothing answers unless the runtime is told that loop is a wait, so each one is listed and handled as time passing.&lt;/p&gt;
+&lt;p&gt;Stages showed a smaller problem. The game asks for a new picture every second screen refresh, which is how it holds 30 pictures a second. The stereo code only started a new picture on the other kind of request, so in stages every corner kept its depth from the menus and the 3D was flat.&lt;/p&gt;
+&lt;h2&gt;Depth&lt;/h2&gt;
+&lt;p&gt;Each corner the game sends through the PlayStation&#39;s geometry chip gets its real distance, so the mech, the enemies and the debris sit at their true depth. Flames, glows and other flat effects take their depth from the scene around them, and the HUD stays at the screen. One boss&#39;s beam split into dark streaks in 3D until its glowing pieces all shared one depth.&lt;/p&gt;
+&lt;h2&gt;Wider, and save states&lt;/h2&gt;
+&lt;p&gt;Stages fill the whole width of the 3DS screen. The game draws more on each side, and the energy bars and score move out to the edges. The game also skips effects it thinks are off the screen, so those checks are widened as the code is translated. I think they were why explosions looked broken at the sides.&lt;/p&gt;
+&lt;p&gt;A button on the bottom screen opens three save state slots, drawn in the game&#39;s own HUD style with its own font.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;It runs very well on my New 3DS, and the 3D is close to right. I haven&#39;t measured the frame rate on the console yet; stages are meant to run at 30 pictures a second. I&#39;ve mostly played the first stage. I haven&#39;t played it to the end, saving to the memory card is untested, and I&#39;ve only confirmed the save states in the emulator.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the disc. You need your own copy of the US version, and you build it yourself. I haven&#39;t tested it on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Chase H.Q., Night Striker and S.C.I. on the 3DS</title>
+    <link href="https://kclough.github.io/taito-z-3ds/" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <id>https://kclough.github.io/taito-z-3ds/</id>
+    <content type="html">&lt;p&gt;Chase H.Q. (1988), Night Striker (1989) and S.C.I. (1989) are Taito arcade games built on the same board, the Taito Z. As far as I could find, no Taito Z game had been translated into native code before. The port borrows the recompiler from my &lt;a href=&quot;https://kclough.github.io/lucky-and-wild-3ds/&quot;&gt;Lucky &amp;amp; Wild&lt;/a&gt; port: the games&#39; 68000 code is turned into C ahead of time, from your own ROMs. The sound processor runs on a small interpreter, the 3DS graphics chip draws the picture, and the sound is mixed on a second core.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/taitoz-1.png&quot; alt=&quot;A black Porsche on a straight road towards a city skyline and green trees, in Chase H.Q.&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/taitoz-2.png&quot; alt=&quot;A flying car over a curving highway between tall buildings at sunset, in Night Striker&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/taitoz-3.png&quot; alt=&quot;A red Nissan chasing a car on a desert road and firing at it, in S.C.I.&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;From the port&#39;s test build on a Mac, which runs the same translated code.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Depth from the road&lt;/h2&gt;
+&lt;p&gt;Like Lucky &amp;amp; Wild, these games have no 3D models. The road is drawn line by line, each line squeezed to suit its distance, so the depth of every line is already there. Cars, trees and signs take the depth of the road line they stand on. In Night Striker, things in the air take theirs from how large they&#39;re drawn.&lt;/p&gt;
+&lt;p&gt;The sky and scenery sit far back. The score, the timer and the gauges stay at the screen.&lt;/p&gt;
+&lt;h2&gt;Checks&lt;/h2&gt;
+&lt;p&gt;Over a scripted 15-minute session per game, the translated code gives the same memory as a plain 68000 interpreter, with every instruction translated. The pictures match MAME&#39;s, apart from Chase H.Q.&#39;s gear lever, which MAME draws from cabinet artwork. The port draws its own lever beside the picture.&lt;/p&gt;
+&lt;p&gt;In the emulator at the clock speed I use as a stand-in for the console, Chase H.Q. and Night Striker run a little faster than needed. S.C.I. is the tightest, at about full speed.&lt;/p&gt;
+&lt;h2&gt;On the console&lt;/h2&gt;
+&lt;p&gt;All three run on my New 3DS, and Chase H.Q. and S.C.I. run great. I haven&#39;t measured their frame rates there or played them to the end. In Night Striker, buildings behind a sloping road can still show, and I don&#39;t know whether the arcade did the same.&lt;/p&gt;
+&lt;p&gt;There&#39;s no ready-made download, because it would contain code made from the arcade ROMs. You need your own &lt;code&gt;chasehq&lt;/code&gt;, &lt;code&gt;nightstr&lt;/code&gt; or &lt;code&gt;sci&lt;/code&gt; ROM set, and you build it yourself. I haven&#39;t tested on an original 3DS.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>The first WipEout on the RG DS Plus, with the music on the bottom screen</title>
+    <link href="https://kclough.github.io/wipeout-rg-ds-plus/" />
+    <updated>2026-12-25T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;The RG DS Plus already had WipEout through PortMaster, on one screen. This build uses both. It starts from the same code as my &lt;a href=&quot;https://kclough.github.io/wipeout-3ds/&quot;&gt;3DS port&lt;/a&gt;, with a new platform layer: SDL 3 straight on the display hardware, OpenGL ES 3 for the game, and sound through ALSA.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-rgds-race.jpg&quot; alt=&quot;The first seconds of a race, with a Feisar billboard over the track&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The top screen, at the full 1024×768.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Two screens&lt;/h2&gt;
+&lt;p&gt;SDL drives the top screen. The bottom one is driven directly, through the same display device, and gets a new picture only when the page changes, about once a second while a song plays. The page is the one from the 3DS: the track, the time, the song and the artist, and PREV, RANDOM and NEXT. Tapping RANDOM switches it to REPEAT. A pick lasts one race, a restart keeps it, and every new race starts on a random song different from the last.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-rgds-music.jpg&quot; alt=&quot;The music page: track 3 of 11, Cold Comfort by Cold Storage, with PREV, RANDOM and NEXT&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen during a race.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;One fix was needed: the display reads a picture from the top row down, and OpenGL draws from the bottom up, so the first version of the page came out upside down.&lt;/p&gt;
+&lt;h2&gt;Speed&lt;/h2&gt;
+&lt;p&gt;Races run at 60 fps with the page showing, the slowest frame at 16.9 ms, apart from short pauses while a track loads. The taps were checked with a script and screen captures. I haven&#39;t played it through by hand yet.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>X-Wing on both screens of the RG DS Plus</title>
+    <link href="https://kclough.github.io/x-wing-rg-ds-plus/" />
+    <updated>2026-12-26T00:00:00Z</updated>
+    <id>https://kclough.github.io/x-wing-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;OpenXW runs LucasArts&#39; X-Wing natively on modern systems. The port is elyosh&#39;s work. I built it for the RG DS Plus, put it on both screens and gave it gamepad controls. It needs your own copy of the game; I use the 1994 Collector&#39;s CD.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/x-wing-rgds.png&quot; alt=&quot;The X-Wing cockpit in flight, with a TIE fighter ahead and to the right of the sights&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The top screen, captured from the handheld at 1024×768.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Two screens&lt;/h2&gt;
+&lt;p&gt;Only flying happens on the top screen. The menus, the films and the in-flight pages, such as the map and the damage report, are on the bottom one, where you can tap them. While you fly, the bottom screen can list the controls in the game&#39;s own font and colors. That picture is drawn from your game files, so you make it yourself with a script in the repository.&lt;/p&gt;
+&lt;p&gt;X-Wing uses most of a keyboard, so half the commands need Select held down. They take some getting used to.&lt;/p&gt;
+&lt;h2&gt;Getting to 60&lt;/h2&gt;
+&lt;p&gt;OpenXW needs Vulkan, so the game ships with its own build of Mesa&#39;s driver for the handheld&#39;s Mali GPU. In the first version, flight ran at 37 fps in the mission I measured.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Change&lt;/th&gt;
+&lt;th&gt;Flight&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Starting point&lt;/td&gt;
+&lt;td&gt;37 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Let the processor and the GPU work on two frames at once&lt;/td&gt;
+&lt;td&gt;45 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Store the 1994 flight picture in 4 bytes per pixel, not 8&lt;/td&gt;
+&lt;td&gt;49 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Stop drawing the layers hidden behind the flight picture&lt;/td&gt;
+&lt;td&gt;60 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;What isn&#39;t tested&lt;/h2&gt;
+&lt;p&gt;I&#39;ve only flown it briefly, and haven&#39;t finished a campaign. There is no ready-made download, but the repository has the build steps. I&#39;ve only built it on a Mac.&lt;/p&gt;
+&lt;p&gt;The same repository also has my builds of elyosh&#39;s TIE Fighter, X-Wing vs. TIE Fighter and X-Wing Alliance ports.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>WipEout XL on the RG DS Plus, with the race display on the bottom screen</title>
+    <link href="https://kclough.github.io/wipeout-xl-rg-ds-plus/" />
+    <updated>2026-12-26T00:00:00Z</updated>
+    <id>https://kclough.github.io/wipeout-xl-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;This is the same rewrite of WipEout XL (2097 in Europe) that my &lt;a href=&quot;https://kclough.github.io/wipeout-xl-3ds/&quot;&gt;3DS port&lt;/a&gt; is built on, running on Anbernic&#39;s two-screen Linux handheld. The race is on the top screen, and the race display and the music are on the bottom one.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-rgds-two-screens.jpg&quot; alt=&quot;Top screen: a blue and yellow ship on the checkered floor of a tunnel, with the speedometer on the right. Bottom screen: position 11 of 12, lap 0 of 2, the checkpoint timer, an empty weapon display, and PREV and NEXT around Firestarter Instr. by The Prodigy&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Both screens, captured on the handheld during an autopilot race. The top screen is shown above the bottom one.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Finding the speed&lt;/h2&gt;
+&lt;p&gt;The first build seemed fine in the menus, but measured races ran at only 4 to 13 pictures a second. Whenever the game updated a texture the GPU was still reading, the graphics driver made a copy of the whole texture first, and the largest one was 32 MB.&lt;/p&gt;
+&lt;p&gt;Three changes fixed most of it:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wait, then update.&lt;/strong&gt; The game lets the GPU finish before it changes a texture, so there is nothing to copy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Upload less.&lt;/strong&gt; A changed part of the PlayStation&#39;s video memory is sent only when something is about to be drawn from it. The 32 MB texture, a cache of decoded pictures, is switched off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Quicker lookups.&lt;/strong&gt; The game&#39;s drawing buffers are found by their address instead of through a hash table, a trick borrowed from the 3DS port.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Finding the rest&lt;/h2&gt;
+&lt;p&gt;This post first said that version held &amp;quot;a steady 30 fps&amp;quot;. That was wrong. I had counted the game&#39;s own steps, not the pictures that reached the screen. Counting pictures, on all eight tracks, showed 26 to 30 a second and pauses of up to about two seconds. The 60 fps version showed only 30 to 33 on three of the tracks.&lt;/p&gt;
+&lt;p&gt;What was left turned out to be mostly waiting:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Send only what changed.&lt;/strong&gt; An animated texture made the game resend a large part of video memory every frame. Now the GPU draws just the changed pieces into it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Copy on the GPU.&lt;/strong&gt; The video screens beside two of the tracks show the race itself. The game was reading that picture back from the GPU every frame.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Don&#39;t wait for a new texture.&lt;/strong&gt; The game waited for the GPU before filling a texture it had only just made. On Valparaiso that cost 4 to 8 ms of every frame.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Draw once, on time.&lt;/strong&gt; Each frame was drawn twice, and after a hiccup the game skipped pictures to catch up.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;There is now one entry in Ports, and a new line in the game&#39;s OPTIONS menu picks the mode:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;FAVOR RESOLUTION:&lt;/strong&gt; double the PlayStation&#39;s resolution at the game&#39;s own 30 fps. A new install starts with this.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FAVOR PERFORMANCE:&lt;/strong&gt; the PlayStation&#39;s resolution, with in-between pictures at 60 fps.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;These are pictures shown per second in two-lap autopilot races, before and after this round:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Track&lt;/th&gt;
+&lt;th&gt;Resolution&lt;/th&gt;
+&lt;th&gt;Performance&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Talon&#39;s Reach&lt;/td&gt;
+&lt;td&gt;28.0 → 30.0&lt;/td&gt;
+&lt;td&gt;56.9 → about 60&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sagarmatha&lt;/td&gt;
+&lt;td&gt;28.4 → not measured&lt;/td&gt;
+&lt;td&gt;55.0 → 60.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Valparaiso&lt;/td&gt;
+&lt;td&gt;26.5 → 30.0&lt;/td&gt;
+&lt;td&gt;30.0 → 60.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Vostok Island&lt;/td&gt;
+&lt;td&gt;28.2 → 30.0&lt;/td&gt;
+&lt;td&gt;30.0 → 60.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Spilskinanke&lt;/td&gt;
+&lt;td&gt;27.3 → 30.0&lt;/td&gt;
+&lt;td&gt;32.5 → 60.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I haven&#39;t measured Gare d&#39;Europa, Odessa Keys or Phenitia Park since these changes. I also haven&#39;t tried double resolution and 60 fps together again; that was too much for the GPU before.&lt;/p&gt;
+&lt;p&gt;If you downloaded v0.1.0, please update. It was missing the settings I use on my own handheld, so it started with much heavier ones. The new version starts with the right ones, and replaces the old ones if you never changed them. Delete the old &lt;code&gt;Wipeout XL 60fps.sh&lt;/code&gt; from &lt;code&gt;roms/ports/&lt;/code&gt;.&lt;/p&gt;
+&lt;h2&gt;Two screens&lt;/h2&gt;
+&lt;p&gt;Position, lap, checkpoint timer, lap times, weapon and music move to the bottom screen, with PREV and NEXT to change the song. The speedometer, race alerts, the pause menu and results stay on top.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/xl-rgds-hud.png&quot; alt=&quot;The bottom screen: position 1 of 12, lap 2 of 2, lap times, a large weapon icon, and PREV and NEXT around Loops of Fury by the Chemical Brothers&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen, captured during another autopilot race.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;My first try opened a second window for the bottom screen. It was slow, and the game was drawn across both panels. Now the game drives the bottom panel itself and draws the race display in one pass. With FAVOR PERFORMANCE, the bottom screen refreshes every other frame so the GPU keeps up.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;I&#39;ve played the earlier version on my RG DS Plus, but not from start to finish or through every track and mode. The new version has been through unattended tests on the handheld: the races above, switching FAVOR, saving, loading and quitting. Its music hasn&#39;t been checked by ear yet, and I haven&#39;t confirmed that tapping PREV and NEXT changes the song.&lt;/p&gt;
+&lt;p&gt;If the second screen gets in the way, a setting puts everything back on the top one.&lt;/p&gt;
+&lt;p&gt;You need your own disc image of the game. The download contains no game data, and its notes cover installing it.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>The Lot Radio on a dual-screen handheld</title>
+    <link href="https://kclough.github.io/lot-radio-rg-ds-plus/" />
+    <updated>2026-12-26T00:00:00Z</updated>
+    <id>https://kclough.github.io/lot-radio-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://www.thelotradio.com/&quot;&gt;The Lot Radio&lt;/a&gt; is an independent online radio station in Brooklyn that films its DJs while they play. I wanted it on the RG DS Plus without a browser: the video on the top screen, and everything else on the bottom one.&lt;/p&gt;
+&lt;p&gt;This is a fan project. The Lot Radio didn&#39;t make it and hasn&#39;t endorsed it, and the name and logo belong to them.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lot-radio-live.jpg&quot; alt=&quot;Two screens, one above the other: green and pink visuals on top, and below them the show on air, a sound output button, Visuals and Stop&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The top and bottom screens, from a test run on my Mac at the handheld&#39;s resolution.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;What it does&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Plays the live stream, and shows what&#39;s on and what&#39;s next.&lt;/li&gt;
+&lt;li&gt;Browses the archive of about 3,800 sets by date, show or artist, and shows the calendar.&lt;/li&gt;
+&lt;li&gt;Pauses and seeks in a set, and jumps between tracks when the set has a track list.&lt;/li&gt;
+&lt;li&gt;Remembers where you left each set, and keeps your favorite sets, shows and artists.&lt;/li&gt;
+&lt;li&gt;Searches sets, shows and artists with an on-screen keyboard.&lt;/li&gt;
+&lt;li&gt;Swaps the video for MilkDrop visuals that follow the music, drawn by &lt;a href=&quot;https://github.com/projectM-visualizer/projectm&quot;&gt;projectM&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Sends the sound to an AirPlay speaker or Bluetooth headphones, and holds the picture back to match.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lot-radio-set.jpg&quot; alt=&quot;A set&#39;s page with a progress bar marked with its tracks, play controls and the track list&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;A set, with its tracks marked on the bar.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lot-radio-search.jpg&quot; alt=&quot;The letters SHA typed on an on-screen keyboard, with counts of the matching sets, shows and artists&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Search counts the matches as you type.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lot-radio-recent.jpg&quot; alt=&quot;The star tab with a list of recent sets, each with the time left and a progress line, and tabs for favorite sets, shows and artists&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The star tab, with example listening data.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The star tab is new in version 0.4.0. Recent lists the last 100 sets you played for at least 30 seconds, and each one picks up where you stopped, even if you switched to the live stream or closed the app in between. To save a favorite, hold A or a finger on a set, show or artist. All of it stays on the handheld&#39;s card, with no account.&lt;/p&gt;
+&lt;h2&gt;Where it came from&lt;/h2&gt;
+&lt;p&gt;The foundation is Banana Air, an open-source TV and radio app for the same handheld. By my line count, a bit over a third of the code is still identical to it, mostly the drawing, the buttons and part of the video player. AirPlay, Bluetooth and the visuals started as additions to my own copy of Banana Air. The screens and the connection to The Lot Radio are new.&lt;/p&gt;
+&lt;p&gt;The site has no public API, so the app sends the same requests as the site&#39;s own pages. If the site is redesigned, the archive could stop loading until the app is updated.&lt;/p&gt;
+&lt;h2&gt;The handheld&lt;/h2&gt;
+&lt;p&gt;The RG DS Plus is a folding handheld from Anbernic, shaped like a Nintendo DS and sold mainly for playing DS games. It came out in September 2026 at about $95. It has two 4.3-inch screens at 1024×768, and the bottom one is a touchscreen. Inside are a Rockchip RK3568, a modest chip with four Cortex-A55 cores, and 1 GB of memory.&lt;/p&gt;
+&lt;p&gt;It runs Linux, not Android, so there&#39;s no app store to get a radio app from. Mine runs &lt;a href=&quot;https://github.com/Bananalinux/BananaLinux&quot;&gt;BananaOS&lt;/a&gt;, a community system built for this handheld and the original RG DS.&lt;/p&gt;
+&lt;h2&gt;What I&#39;ve tested&lt;/h2&gt;
+&lt;p&gt;Everything here ran on one RG DS Plus with BananaOS 0.8.1.1. Live video ran at 30 fps in an early version. A later one has played live video and sets there, with the sound going to a WiiM Mini over AirPlay. During one set, that version used a little over half of one of the four cores, not counting the separate program that sends the AirPlay sound. I&#39;ve used the star tab on the handheld too.&lt;/p&gt;
+&lt;p&gt;Bluetooth has only been tested against a stand-in, not with real headphones. I also haven&#39;t measured how smoothly the visuals run on the handheld.&lt;/p&gt;
+&lt;h2&gt;Will it run on anything else?&lt;/h2&gt;
+&lt;p&gt;I&#39;ve only tried the RG DS Plus, so the rest is my opinion.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anbernic RG DS: probably.&lt;/strong&gt; It has the same chip and also runs BananaOS, and Banana Air&#39;s author lists it as tested. The app&#39;s layout is designed on a 640×480 grid, which is exactly that handheld&#39;s screen size. If you try one other device, make it this one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RG DS Plus with other systems: not as it is.&lt;/strong&gt; The app takes over both screens and reads the touchscreen, lid and Home button directly, in the way BananaOS allows. On ROCKNIX or Anbernic&#39;s own system, I&#39;d expect to have to change at least how it starts and how it handles the screens and touch.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AYN Thor and AYANEO Pocket DS: only with a port.&lt;/strong&gt; They have far more power than this needs, but they come with Android, and this is a Linux program. ROCKNIX, which is Linux, is reported to support both. That&#39;s where I&#39;d start, and the layout would need work for their different screens.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Single-screen handhelds: no.&lt;/strong&gt; The whole design assumes a second screen. The player could be reused, but the interface would have to be redone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/KClough/lot-radio-rgds/releases/latest&quot;&gt;ready-made ZIP&lt;/a&gt; is on GitHub, which builds it from the public source. The release notes cover installing it and the known limitations, including one about the visuals. If you get it running on an original RG DS, I&#39;d like to hear how it goes.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Ridge Racer Type 4 at 1024×768 on the RG DS Plus</title>
+    <link href="https://kclough.github.io/ridge-racer-type-4-rg-ds-plus/" />
+    <updated>2026-12-27T00:00:00Z</updated>
+    <id>https://kclough.github.io/ridge-racer-type-4-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;The first &lt;a href=&quot;https://kclough.github.io/ridge-racer-type-4-3ds/&quot;&gt;3DS version of R4&lt;/a&gt; translated the PlayStation game&#39;s machine code to C. C can be compiled for other machines too, so we tried it on Anbernic&#39;s RG DS Plus. The translated game code was exactly the same. The renderer and the code that talks to the handheld are new.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-rgds.png&quot; alt=&quot;Three race cars coming over a rise on a two-lane road, a white one in front&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The game&#39;s own demo race at 1024×768, drawn by the new renderer on the Mac.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Drawing at the screen&#39;s size&lt;/h2&gt;
+&lt;p&gt;The PlayStation draws a race at 320×240. Here every polygon is drawn at 1024×768, with smooth textures that no longer bend as they get close.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-rgds-ps1.png&quot; alt=&quot;Close-up of the white car at low resolution, its lettering hard to read&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/r4-rgds-native.png&quot; alt=&quot;The same car at high resolution, with clean edges and readable lettering&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The same moment at the PlayStation&#39;s resolution and at the handheld&#39;s.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The higher resolution showed thin gaps between polygons. The renderer now makes solid ones slightly larger, by less than a pixel, to cover them.&lt;/p&gt;
+&lt;h2&gt;Checking it without the handheld&lt;/h2&gt;
+&lt;p&gt;We built most of this before it ever ran on the device. A test version on the Mac played 24,000 fields, about six and a half minutes of game time, once with the new renderer and once with a simple software one. The game&#39;s memory was identical at every check. The sound matched the Mac version byte for byte in the 20 seconds we compared.&lt;/p&gt;
+&lt;h2&gt;On the handheld&lt;/h2&gt;
+&lt;p&gt;The first session on the handheld was already at full speed. In the 3D scenes it held R4&#39;s own 30 pictures a second, with about two thirds of the time to spare. The longest delay after the scene loaded was a single 38 ms picture.&lt;/p&gt;
+&lt;h2&gt;Steering with the stick&lt;/h2&gt;
+&lt;p&gt;At first the stick only acted as a D-pad: full left, full right or straight ahead. Now it steers by how far you push it. The port tells the game that a DualShock is plugged in while you use the stick, and a digital pad again when you press the D-pad. The rest is the game&#39;s own analog code. I&#39;ve tried it on the handheld, and it feels good.&lt;/p&gt;
+&lt;h2&gt;What&#39;s left&lt;/h2&gt;
+&lt;p&gt;Saving and loading pass a test on the Mac, but aren&#39;t confirmed on the handheld yet. The bottom screen stays dark for now. It could show the lap times and the map, as on the 3DS.&lt;/p&gt;
+&lt;p&gt;The finished build contains the game&#39;s code, so there&#39;s no download. The tools on GitHub make it from your own disc.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Doom on the 3DS&#39;s GPU</title>
+    <link href="https://kclough.github.io/doom-gpu-3ds/" />
+    <updated>2026-12-27T00:00:00Z</updated>
+    <id>https://kclough.github.io/doom-gpu-3ds/</id>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://kclough.github.io/doom-strife-3ds/&quot;&gt;Doom in stereo&lt;/a&gt; drew every pixel on the processor, twice with the 3D slider up. Now the 3DS&#39;s GPU draws the world, which leaves room to make it look better too.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-gpu-imp-1.png&quot; alt=&quot;An imp beside a pool of green slime, with blocky pixels&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-gpu-imp-2.png&quot; alt=&quot;The same imp and slime with smooth textures and edges&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The same spot in E1M3, drawn by the game (left) and by the GPU (right).&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Still Doom&#39;s light&lt;/h2&gt;
+&lt;p&gt;Doom darkens things in steps, by the light in a room and by distance. Those steps go into a small texture that the GPU looks up for every pixel, so rooms keep the mood they had.&lt;/p&gt;
+&lt;p&gt;Menus, messages, the status bar and the map are still drawn by the game and laid on top. That kept most of the game&#39;s own code as it was.&lt;/p&gt;
+&lt;h2&gt;Smooth, not blurry&lt;/h2&gt;
+&lt;p&gt;Doom&#39;s textures are small, and simply smoothing them turns a wall into fog. Each one is first enlarged to twice its size by a filter that rounds off the pixel steps, and only then smoothed. Smaller copies are used in the distance, so far floors don&#39;t shimmer.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-gpu-hell-1.png&quot; alt=&quot;A box of ammo on a pink and brown floor under a red sky, with grainy distant ground&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-gpu-hell-2.png&quot; alt=&quot;The same view with calmer distant ground and rounder shapes&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The start of E3M1, drawn by the game (left) and by the GPU (right).&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;Anti-aliasing is on as well. When a scene gets too heavy, it steps back until there&#39;s time for it again.&lt;/p&gt;
+&lt;h2&gt;Half the time in one setting&lt;/h2&gt;
+&lt;p&gt;The first version with enlarged textures looked great but ran at only 42 to 53 pictures a second in 3D. I had blamed the bigger textures. The emulator couldn&#39;t help, because it doesn&#39;t show how long a real GPU takes.&lt;/p&gt;
+&lt;p&gt;So the console timed ten settings by itself, in three scenes. The cost was the blending between a texture&#39;s near and far copies. This is GPU time for one picture, both eyes, without anti-aliasing:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;E1M1&lt;/th&gt;
+&lt;th&gt;E1M5&lt;/th&gt;
+&lt;th&gt;E4M2&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;With blending&lt;/td&gt;
+&lt;td&gt;12.2 ms&lt;/td&gt;
+&lt;td&gt;11.8 ms&lt;/td&gt;
+&lt;td&gt;10.4 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Without&lt;/td&gt;
+&lt;td&gt;6.2 ms&lt;/td&gt;
+&lt;td&gt;6.1 ms&lt;/td&gt;
+&lt;td&gt;8.2 ms&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Without it, the still pictures look almost the same, and it runs great on my New 3DS. I haven&#39;t measured the final frame rate yet.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/doom-gpu-l.png&quot; alt=&quot;A wooden corridor in Doom&#39;s E1M1 leading to a dark blue room&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/doom-gpu-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of the same frame.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;It&#39;s for the New 3DS, and for Doom only. Strife is still drawn by the processor, in stereo. I&#39;ve tested it with The Ultimate Doom, not with mods.&lt;/p&gt;
+&lt;h2&gt;Try it&lt;/h2&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/KClough/crispy-doom/releases/tag/gpu-v0.1.0&quot;&gt;first release&lt;/a&gt; has a &lt;code&gt;.cia&lt;/code&gt; and a &lt;code&gt;.3dsx&lt;/code&gt; for each game. You need the WAD files from your own copy. The &lt;code&gt;.cia&lt;/code&gt; replaces AlexanderV387&#39;s version if you have it installed, and your saved games stay.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Three Capcom crossover fighters on the RG DS Plus</title>
+    <link href="https://kclough.github.io/capcom-fighters-rg-ds-plus/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <id>https://kclough.github.io/capcom-fighters-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;gibletto has decompiled three of Capcom&#39;s crossover fighters and ported them to modern systems: &lt;a href=&quot;https://github.com/gibletto/cvs2-naomi-dc&quot;&gt;Capcom vs. SNK 2&lt;/a&gt;, &lt;a href=&quot;https://github.com/gibletto/cvs-naomi-dc&quot;&gt;Capcom vs. SNK Pro&lt;/a&gt; and &lt;a href=&quot;https://github.com/gibletto/mvc2-naomi-dc&quot;&gt;Marvel vs. Capcom 2&lt;/a&gt;. All three now run on Anbernic&#39;s RG DS Plus, on the top screen, with fights at about 60 fps.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/mvc2-rgds.jpg&quot; alt=&quot;Marvel vs. Capcom 2: Guile faces Ruby Heart in front of a giant clown face&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Marvel vs. Capcom 2, captured on the handheld.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The games only build as 32-bit programs, as I found with &lt;a href=&quot;https://kclough.github.io/capcom-vs-snk-2-flip-2/&quot;&gt;Capcom vs. SNK 2 on the Flip 2&lt;/a&gt;. BananaOS, the system on this handheld, has no 32-bit libraries at all, so each game brings its own set, graphics driver included. That driver turned out to matter.&lt;/p&gt;
+&lt;h2&gt;Sound that ran 9% fast&lt;/h2&gt;
+&lt;p&gt;Capcom vs. SNK 2 came first. Its fights ran at full speed right away, but the sound kept breaking up.&lt;/p&gt;
+&lt;p&gt;The handheld&#39;s speaker accepts sound at 44,100 samples a second, then plays it at 48,000. Everything came out 9% too fast, and the game ran out of sound about every 0.4 seconds. Asking for 48,000 from the start took it from about 195 gaps in 77 seconds to one, at start-up.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/cvs2-rgds.jpg&quot; alt=&quot;Capcom vs. SNK 2: Ryu and Cammy fight in a green hall hung with red lanterns&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Capcom vs. SNK 2, captured on the handheld.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;The slow character select&lt;/h2&gt;
+&lt;p&gt;Marvel vs. Capcom 2 had the opposite problem. Fights were fine, but the character select ran at about 40 fps with broken sound.&lt;/p&gt;
+&lt;p&gt;I was sure one processor core was the limit. We tried six variations overnight, with work moved to other cores, a build tuned for this processor, and driver settings that skip checks. None of them helped.&lt;/p&gt;
+&lt;p&gt;The diagnosis was wrong. The graphics chip needed about 16 ms for each picture, nearly the whole 16.7 ms available. This kind of chip draws the screen in small tiles, and first sorts the triangles into boxes so that each tile only looks at the ones near it. Our driver, from Mesa 25.0.7, picked the two largest box sizes for this chip. Nearly every tile was checking nearly all of the roughly 4,800 triangles on the screen.&lt;/p&gt;
+&lt;p&gt;Newer versions of Mesa already fix this, and so does the 64-bit driver that comes with BananaOS. Only the 32-bit copy we had packed with the games was missing it, so we patched that copy.&lt;/p&gt;
+&lt;p&gt;It took one more change to reach 60. The game now prepares the next picture on one core while a second core draws the current one. That can put a picture on screen up to a sixtieth of a second later.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Marvel vs. Capcom 2, character select&lt;/th&gt;
+&lt;th&gt;Pictures a second&lt;/th&gt;
+&lt;th&gt;Sound gaps&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Before&lt;/td&gt;
+&lt;td&gt;39.4&lt;/td&gt;
+&lt;td&gt;150&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Second core only&lt;/td&gt;
+&lt;td&gt;39.7&lt;/td&gt;
+&lt;td&gt;147&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Second core and driver fix&lt;/td&gt;
+&lt;td&gt;60.0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Neither was enough alone: with only the driver fix, a shorter run still moved between 51 and 58.&lt;/p&gt;
+&lt;p&gt;Capcom vs. SNK Pro had a slow title screen with the same cause. It went from 41 fps to 48 with the driver fix, and to 60 with both. Capcom vs. SNK 2 only needed the driver fix.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/cvspro-rgds.jpg&quot; alt=&quot;Capcom vs. SNK Pro: Cammy stands over Ryu on a flatcar beside an Orion Pacific train&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Capcom vs. SNK Pro, captured on the handheld.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Buttons&lt;/h2&gt;
+&lt;p&gt;The Back button opens each port&#39;s menu, and Select + Start quits. The ports normally use button combinations for the menu, and one of them needs a right stick click, which this handheld doesn&#39;t have.&lt;/p&gt;
+&lt;h2&gt;What went back&lt;/h2&gt;
+&lt;p&gt;gibletto has merged our &lt;a href=&quot;https://github.com/gibletto/cvs2-naomi-dc/pull/49&quot;&gt;instructions for building Capcom vs. SNK 2 on 32-bit ARM Linux&lt;/a&gt;. Drawing on a second core is offered as an option, off by default, for &lt;a href=&quot;https://github.com/gibletto/mvc2-naomi-dc/pull/62&quot;&gt;Marvel vs. Capcom 2&lt;/a&gt; and &lt;a href=&quot;https://github.com/gibletto/cvs-naomi-dc/pull/1&quot;&gt;Capcom vs. SNK Pro&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;gibletto is happy for the games to go in the BananaOS Store, but can&#39;t support this handheld&#39;s builds. Please report problems with them on my forks. The Store entries for &lt;a href=&quot;https://github.com/Bananalinux/BananaLinux/pull/665&quot;&gt;Capcom vs. SNK 2&lt;/a&gt;, &lt;a href=&quot;https://github.com/Bananalinux/BananaLinux/pull/666&quot;&gt;Pro&lt;/a&gt; and &lt;a href=&quot;https://github.com/Bananalinux/BananaLinux/pull/667&quot;&gt;Marvel vs. Capcom 2&lt;/a&gt; are waiting for review. Until then, the downloads can be installed by hand.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;The numbers come from scripted runs on the handheld, each going from the start of the game into a fight. They used the US arcade versions of Capcom vs. SNK 2 and Marvel vs. Capcom 2, and the Dreamcast version of Pro with its English patch. In the released build of Marvel vs. Capcom 2, the end of the versus screen still dipped, to 59 fps in one run and 54 in another.&lt;/p&gt;
+&lt;p&gt;I haven&#39;t tested online play, long sessions, most characters and stages, or the other versions of each game.&lt;/p&gt;
+&lt;p&gt;You need your own copy of each game: the downloads include no disc, ROM or save. The programs themselves are compiled from the decompiled game code, as gibletto&#39;s own releases are.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Testing on a real 3DS without touching it</title>
+    <link href="https://kclough.github.io/devloop-3ds/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <id>https://kclough.github.io/devloop-3ds/</id>
+    <content type="html">&lt;p&gt;An emulator tells me whether a 3DS port works. It doesn&#39;t tell me how fast it is. For that I need the real console, and until this week I was the slow part.&lt;/p&gt;
+&lt;p&gt;Every test went the same way: copy the build over, find it in the Homebrew Launcher, play the same stretch of the game, quit, and copy the log back. Then change one thing and do it again.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://kclough.github.io/sega-rally-3ds/&quot;&gt;Sega Rally&lt;/a&gt; is where that stopped being good enough. It was missing its time limit by less than a millisecond per picture on the console, and tuning something that small takes a lot of tries.&lt;/p&gt;
+&lt;h2&gt;One command&lt;/h2&gt;
+&lt;p&gt;Dev Loop is a small program that stays open on the 3DS, plus a script on the computer.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;$ ./devloop.py play build/game-test.3dsx /3ds/game-test.3dsx &#92;
+      --put script.txt=/3ds/game/test.txt --get /3ds/game/log.txt=log.txt
+sent /3ds/game-test.3dsx: 3284144 bytes, 903 KB/s
+sent /3ds/game/test.txt: 241 bytes, 1 KB/s
+started /3ds/game-test.3dsx
+back after 97 s
+fetched log.txt
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The game reads the script, plays itself, writes down how long each picture took and exits. Then the 3DS goes back to Dev Loop, ready for the next build.&lt;/p&gt;
+&lt;p&gt;Coming back is the part that makes it a loop. Luma3DS, the custom firmware, lets a program choose what the console starts next. So a test build makes one call when it starts, asking for Dev Loop. That&#39;s the only thing you have to add, as long as your program can run by itself and exit.&lt;/p&gt;
+&lt;h2&gt;A day with Bulk Slash&lt;/h2&gt;
+&lt;p&gt;Today I used it on &lt;a href=&quot;https://kclough.github.io/bulk-slash/&quot;&gt;Bulk Slash&lt;/a&gt;, and it made a huge difference. Between 1:39 and 4:59 in the afternoon, the 3DS went through at least 25 scripted runs of about a minute and a half each. They covered the opening of all seven stages.&lt;/p&gt;
+&lt;p&gt;I didn&#39;t have to carry a single one of those builds. Claude Code could change the code, run it on the console and read the result, while I spent my time on what a log can&#39;t tell me: how the game feels, how it sounds and whether the 3D is comfortable.&lt;/p&gt;
+&lt;p&gt;It can also install a CIA, the kind of package that puts a game on the HOME Menu, without going through an installer on the 3DS. For Bulk Slash that took 8 seconds, including the transfer.&lt;/p&gt;
+&lt;h2&gt;Making it safe to share&lt;/h2&gt;
+&lt;p&gt;My own version had a secret key built into the program, so that only my computer could use it. That&#39;s no good for a public download, where everyone would get the same key.&lt;/p&gt;
+&lt;p&gt;Now the 3DS makes its own random pairing code the first time it starts. You type it on the computer once.&lt;/p&gt;
+&lt;p&gt;Installing is switched off until you say which title IDs are yours. It replaces the old version without asking, and I don&#39;t want it anywhere near the games you own.&lt;/p&gt;
+&lt;p&gt;Nothing is encrypted, so use it on your home network and close it when you&#39;re done.&lt;/p&gt;
+&lt;h2&gt;A skill for coding agents&lt;/h2&gt;
+&lt;p&gt;The repo also has &lt;a href=&quot;https://github.com/KClough/devloop-3ds/tree/main/skills/devloop-3ds&quot;&gt;a skill&lt;/a&gt; that teaches a coding agent how to use all this. It holds what we learned along the way: how to make a build that tests itself, how to get timings you can trust, and how to look after a console that belongs to someone else. There&#39;s a small template to start from.&lt;/p&gt;
+&lt;p&gt;To see whether it was enough, a fresh agent got only the skill and the repo, and had to time a 1 MB memory copy on my New 3DS. Its program worked the first time: about 2.3 milliseconds with the New 3DS&#39;s faster mode on, and 9.9 with it off. It also came back with a list of what the skill had left out, starting with how to compile anything. Those gaps are filled now, but no fresh agent has tried the new version yet.&lt;/p&gt;
+&lt;p&gt;It&#39;s written for Claude Code, but it&#39;s plain Markdown, so other agents can read it too.&lt;/p&gt;
+&lt;h2&gt;What it can&#39;t do&lt;/h2&gt;
+&lt;p&gt;If a build freezes, you still have to restart the console yourself. And if you only want to send a program and start it, devkitPro&#39;s &lt;code&gt;3dslink&lt;/code&gt; already does that.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;The public version ran on my New 3DS today: pairing, sending and fetching files, the full loop, and installing a CIA over the copy that was already there. Installing a game that isn&#39;t on the console yet has only been tested in the emulator. The 25 Bulk Slash runs used my earlier version, and one short run since then used the public one.&lt;/p&gt;
+&lt;p&gt;I haven&#39;t tried it on an original 3DS, and I&#39;ve only used it from a Mac.&lt;/p&gt;
+&lt;p&gt;GitHub builds the downloads from the source, and it&#39;s all under the MIT license. If something doesn&#39;t work, please &lt;a href=&quot;https://github.com/KClough/devloop-3ds/issues&quot;&gt;open an issue&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Quake III Arena in stereo</title>
+    <link href="https://kclough.github.io/quake-3-3ds/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <id>https://kclough.github.io/quake-3-3ds/</id>
+    <content type="html">&lt;p&gt;After &lt;a href=&quot;https://kclough.github.io/quake-3ds/&quot;&gt;Quake&lt;/a&gt; and &lt;a href=&quot;https://kclough.github.io/quake-2-3ds/&quot;&gt;Quake II&lt;/a&gt;, there was one left. masterfeizz had already brought Quake III Arena to the 3DS, with a separate drawing thread and a sharp 800-pixel mode. It didn&#39;t have stereo 3D.&lt;/p&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/quake3-l.png&quot; alt=&quot;An armed player running past stone steps, seen through the flash of a machine gun, with an empty shell in the air&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/quake3-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of the same moment, captured in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;One frame, drawn twice&lt;/h2&gt;
+&lt;p&gt;The obvious way to make stereo is to run the whole picture twice, once for each eye. That&#39;s a lot of work for a small console. Most of it doesn&#39;t depend on the eye, though: which walls are in view, where the players are, how the lights flicker.&lt;/p&gt;
+&lt;p&gt;So the game now prepares each frame once and produces a list of things to draw. That list is played back for each eye, with only the viewpoint changed. While you play in 3D, the game aims for a steady 30 pictures a second. With the slider down, you get the 800-pixel mode back.&lt;/p&gt;
+&lt;p&gt;Your gun is a special case, as it was in Quake. It&#39;s so close to the camera that it would split in two, so it gets its own gentle depth, just in front of the screen. The status bar floats in front of that.&lt;/p&gt;
+&lt;h2&gt;What the emulator didn&#39;t show&lt;/h2&gt;
+&lt;p&gt;The first version ran well in the emulator. On my 3DS, it froze on the intro film. Once that was fixed, it froze when I moved the slider.&lt;/p&gt;
+&lt;p&gt;That second freeze took two fixes. First, the console&#39;s fast video memory was completely full, so the picture for the right eye ended up in ordinary memory. In 3D, each eye only needs half of the 800-pixel picture, so the right eye now uses the half that would sit empty.&lt;/p&gt;
+&lt;p&gt;Then it froze again, a few seconds into a match. In 3D there&#39;s twice as much to draw, and when a buffer filled up in the middle of an object, the rest of that object was drawn from the wrong place. Since that was fixed, I&#39;ve played for minutes at a time in 3D without a freeze.&lt;/p&gt;
+&lt;h2&gt;Playing together&lt;/h2&gt;
+&lt;p&gt;The network code was in the original port. I made it work from start to finish on the 3DS: finding games on your Wi-Fi, hosting them, and choosing one with the buttons instead of the touch screen.&lt;/p&gt;
+&lt;p&gt;I tested this on the real console with &lt;a href=&quot;https://kclough.github.io/devloop-3ds/&quot;&gt;Dev Loop&lt;/a&gt;. In one run, my 3DS hosted a match and an emulated 3DS joined it over Wi-Fi. In another, the console found a server on my Mac from the game&#39;s menu, joined it and fought bots.&lt;/p&gt;
+&lt;p&gt;Many internet servers check that your game files are the originals. This version has the game&#39;s own code built in to make it faster, so it can&#39;t pass that check. It says so right away and doesn&#39;t try to join.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/quake3-1.png&quot; alt=&quot;A player on dark steps, seen through the flash of a machine gun&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/quake3-2.png&quot; alt=&quot;A round stone room with a glowing star on the floor&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/quake3-4.png&quot; alt=&quot;A rocket exploding in a hall lined with skulls&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Flat views from the demo recording that ships with the game, captured in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;There&#39;s also gyro aim, a faster C-stick with its own speed setting, and menus that work with the D-pad.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;On my New 3DS, 3D averages 30 pictures a second in matches with bots. Two heavier moments I measured dipped to about 27 and 29. 2D ran at about 60 in the first arena. A map takes around 20 to 30 seconds to load, and the game can pause for a second or two when a new player joins.&lt;/p&gt;
+&lt;p&gt;I&#39;ve played matches on the console, but I haven&#39;t gone through all the arenas. I haven&#39;t tried gyro aim on the console yet, or a match between two real 3DSes. I haven&#39;t tested this version on an original 3DS.&lt;/p&gt;
+&lt;p&gt;There&#39;s no download yet, but the &lt;a href=&quot;https://github.com/KClough/ioQuake3DS&quot;&gt;source&lt;/a&gt; is public, with build steps. You need the data files from your own copy of the game.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Bulk Slash on four handhelds</title>
+    <link href="https://kclough.github.io/bulk-slash/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <id>https://kclough.github.io/bulk-slash/</id>
+    <content type="html">&lt;p&gt;I&#39;d been trying to get good Saturn performance on my RG DS Plus, and Bulk Slash was one of the games I tried. In an emulator it was painfully slow, with graphics missing. Then wootbeer released a &lt;a href=&quot;https://github.com/wootbeer/bulkslashdecomp&quot;&gt;complete decompilation&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;It&#39;s a wonderful piece of work, and everything below stands on it. All 14 of the game&#39;s programs build back to the original, byte for byte. On top of that there&#39;s a polished port for Windows, Linux and Android, with widescreen, new effects and clear documentation. Thank you, wootbeer!&lt;/p&gt;
+&lt;p&gt;A native port doesn&#39;t have to imitate a whole Saturn, so I wanted to see how many of my handhelds could run it.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Pictures a second in the stages&lt;/th&gt;
+&lt;th&gt;Renderer&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;New 3DS&lt;/td&gt;
+&lt;td&gt;30, in stereo 3D&lt;/td&gt;
+&lt;td&gt;new&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RG DS Plus&lt;/td&gt;
+&lt;td&gt;30, on two screens&lt;/td&gt;
+&lt;td&gt;new&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Retroid Pocket Flip 2&lt;/td&gt;
+&lt;td&gt;about 60&lt;/td&gt;
+&lt;td&gt;wootbeer&#39;s, sped up&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Steam Deck OLED&lt;/td&gt;
+&lt;td&gt;90, with every effect at its maximum&lt;/td&gt;
+&lt;td&gt;wootbeer&#39;s, sped up&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The Saturn game runs its stages at 30. Above that, the port&#39;s Smooth motion setting draws extra pictures between the game&#39;s own.&lt;/p&gt;
+&lt;h2&gt;New 3DS&lt;/h2&gt;
+&lt;figure class=&quot;stereo&quot;&gt;&lt;div class=&quot;eyes&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-l.png&quot; alt=&quot;The blue mech hovering over a city crossing, with office towers and a green tree around it&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;img class=&quot;right&quot; src=&quot;https://kclough.github.io/img/bulkslash-r.png&quot; alt=&quot;&quot; width=&quot;400&quot; height=&quot;240&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;&lt;button type=&quot;button&quot; hidden=&quot;&quot;&gt;Show depth&lt;/button&gt;&lt;span&gt;Both eyes of stage 1, captured in the emulator.&lt;/span&gt;&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The original port draws with Vulkan, which the 3DS doesn&#39;t have, so this version has a new renderer. The 3D slider works: your mech sits at the depth of the screen and the city stretches away behind it. The stages fill the wide top screen. The radar, energy, score, time and speed are on the bottom one.&lt;/p&gt;
+&lt;p&gt;On my New 3DS, a scripted run through the opening of each of the seven stages held 30 pictures a second with the 3D slider at full. The exception was the first second of a stage, where six to ten pictures came late.&lt;/p&gt;
+&lt;figure class=&quot;shots&quot;&gt;&lt;div&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-3ds-1.png&quot; alt=&quot;The mech above a dark road at night, with a glowing violet dome and towers ahead&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-3ds-2.png&quot; alt=&quot;The mech on a platform in space, facing four bombs under yellow markers&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-3ds-3.png&quot; alt=&quot;The mech fighting a large violet boss in a white hangar&quot; width=&quot;400&quot; height=&quot;240&quot; loading=&quot;lazy&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Stages 2, 4 and 7 on the 3DS, captured in the emulator.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;RG DS Plus&lt;/h2&gt;
+&lt;p&gt;This is the handheld where the emulator had struggled. The Vulkan renderer wasn&#39;t an option here either: one picture of stage 1 took 265 milliseconds, and there are only 33 for each. A new OpenGL ES renderer, without the port&#39;s added effects, holds 30 in all seven stages.&lt;/p&gt;
+&lt;p&gt;It also uses the second screen. The radar moved there and grew, with your energy, score, time and speed around it, over the sky of the stage you&#39;re in.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-rgds.jpg&quot; alt=&quot;Left, the mech fighting a tank boss in a long corridor. Right, a large radar with energy, score, time and speed around it&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Stage 7 on the RG DS Plus: the top screen on the left, the bottom one on the right.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Flip 2 and Steam Deck&lt;/h2&gt;
+&lt;p&gt;These two are fast enough for the original renderer, but not with everything switched on. The most expensive step works out the Saturn&#39;s background layers for every dot on the screen, even where most of those layers are empty. Now the screen is checked in small tiles, and each tile only does the work it needs. On the Flip 2, one heavy picture went from 40.6 milliseconds to 14.9.&lt;/p&gt;
+&lt;p&gt;The Flip 2 now runs all seven stages at about 60 with the Modern preset. The resolution adjusts itself to between 600 and 996 lines, scaled up to the 1080p screen.&lt;/p&gt;
+&lt;p&gt;On the Deck, stage 1 with every effect at its maximum ran at 26 pictures a second in the official 1.0.0 release. With the change, all seven stages hold 90. The one setting that doesn&#39;t fit is the strongest edge smoothing, so that stays at 2x2.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/bulkslash-deck.jpg&quot; alt=&quot;The mech with glowing exhaust in front of a dark tower with rows of white lights&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Stage 2 with every effect at its maximum, rendered on the Steam Deck.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;An arrow that pointed the wrong way&lt;/h2&gt;
+&lt;p&gt;While playing on the Flip 2, I noticed that the orange arrow to the next target often pointed somewhere else. The game had worked out the right direction, but one number got lost on the way to the code that turns the arrow. wootbeer merged &lt;a href=&quot;https://github.com/wootbeer/bulkslashdecomp/pull/1&quot;&gt;the fix&lt;/a&gt; the same day.&lt;/p&gt;
+&lt;h2&gt;Save anywhere&lt;/h2&gt;
+&lt;p&gt;All four versions have save states: six slots, each with a small picture, that work in stages, boss fights, films and menus.&lt;/p&gt;
+&lt;p&gt;That&#39;s harder here than in an emulator, which can write down the whole imaginary console. In a native port, the game&#39;s place in its own code is on the processor&#39;s stack. So a state keeps that stack too, along with the game&#39;s memory and the sound. In the tests, a loaded game carried on exactly like one that had never stopped.&lt;/p&gt;
+&lt;p&gt;There&#39;s one catch: a state only works in the exact build that made it. The game&#39;s normal saves carry over between versions.&lt;/p&gt;
+&lt;h2&gt;What went back&lt;/h2&gt;
+&lt;p&gt;Save states and the faster drawing are offered to the original project, and so is the RG DS Plus version, if wootbeer would like it there. The 3DS version lives in my fork.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;The speeds come from scripted runs on each device, covering part of every stage. I&#39;ve also played some of them by hand, but I haven&#39;t gone from start to finish on any of them. The released 3DS build is slightly newer than the one I played, and that exact build has only run in the emulator. I haven&#39;t tested an original 3DS. I don&#39;t expect it to start there, because the port needs more memory than that has.&lt;/p&gt;
+&lt;p&gt;Everything was tested with the English patch 1.001, not the Japanese disc.&lt;/p&gt;
+&lt;p&gt;The 3DS version is the only one with a download from me. It includes no disc image, so you need your own. The program does contain the game&#39;s code, translated to C, as wootbeer&#39;s releases do. Please report 3DS problems to me rather than to wootbeer.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>A remote that knows what the amplifier is doing</title>
+    <link href="https://kclough.github.io/nad-c388-remote/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <id>https://kclough.github.io/nad-c388-remote/</id>
+    <content type="html">&lt;p&gt;My living room amplifier is a NAD C388. One reason I chose it was the NAD Remote app: I could change the volume, the source and the speakers from the other side of the house.&lt;/p&gt;
+&lt;p&gt;Then the app went away. It still worked on the iPhone I had, but when I tried to install it on a new device, the App Store said it was no longer listed.&lt;/p&gt;
+&lt;h2&gt;Asking NAD&lt;/h2&gt;
+&lt;p&gt;I&#39;m an app developer, so I know what it costs to keep an old app in the store. In December 2024 I wrote to NAD&#39;s support and asked whether there was another app for the C388. If not, I asked, would they open source theirs or share the code, so that I could update it myself?&lt;/p&gt;
+&lt;p&gt;The reply was polite, but it was no help. It confirmed that the app was gone and suggested Google Home, the infrared remote or the front panel. About the code, it said: &amp;quot;We currently have no plans to share the source code or making it open source.&amp;quot;&lt;/p&gt;
+&lt;p&gt;That annoyed me. I expect to use an amplifier like this for many years, and the hardware is up to it. The app was part of what I paid for, and it was left to rot. A company doesn&#39;t have to maintain an app forever, but when it stops, it could let its customers take over.&lt;/p&gt;
+&lt;h2&gt;Making my own&lt;/h2&gt;
+&lt;p&gt;NAD did leave one door open. The C388 has an RS232 serial port on the back that accepts commands. In early 2025 I connected a Raspberry Pi to it and made a small phone app with buttons for power, speakers, source and volume.&lt;/p&gt;
+&lt;p&gt;My first version only sent commands. It couldn&#39;t tell you whether the amplifier was on, how loud it was or which source was playing. This week we rebuilt it.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/nad-remote.jpg&quot; alt=&quot;Two phone screens side by side. The left one shows the amplifier on at -25 dB with TV and speaker A selected. The right one is grayed out and says the receiver doesn&#39;t answer.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The remote in normal use, and when the amplifier stops answering. Both are from test runs with a simulated amplifier.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Asking instead of guessing&lt;/h2&gt;
+&lt;p&gt;The C388 answers questions over the serial port as well as taking commands. Send &lt;code&gt;Main.Volume?&lt;/code&gt; and it replies with the level in dB. Ask about its inputs and it gives the name of each one and whether it&#39;s enabled.&lt;/p&gt;
+&lt;p&gt;So the app holds no list of its own. It shows only the inputs I&#39;ve enabled, under the names set on the amplifier. The Pi passes every change on to all the open remotes, and a button press only counts as done once the amplifier has confirmed it.&lt;/p&gt;
+&lt;p&gt;The Pi also refuses to go above -10 dB, so holding the volume button too long can&#39;t get out of hand.&lt;/p&gt;
+&lt;h2&gt;Visuals&lt;/h2&gt;
+&lt;p&gt;The button with the sound waves opens MilkDrop visuals, drawn by &lt;a href=&quot;https://github.com/jberg/butterchurn&quot;&gt;Butterchurn&lt;/a&gt;. They follow the music through the phone&#39;s microphone, so they work with a record as well as a stream. They can also run dimmed behind the controls. The Pi picks the preset, so that every remote shows the same one.&lt;/p&gt;
+&lt;h2&gt;Then the power went out&lt;/h2&gt;
+&lt;p&gt;This morning we had a power cut, and the Pi restarted twice. When I opened the remote, it said the amplifier was on. It was actually stuck in standby.&lt;/p&gt;
+&lt;p&gt;The Pi had come back by itself both times, and its log showed the amplifier answering for almost two hours afterwards. Then I pressed power off, and the replies stopped. The Pi was still sending, but not one byte came back. Reopening the port, resetting the USB adapter and sending a serial break all changed nothing.&lt;/p&gt;
+&lt;p&gt;The amplifier&#39;s own power button didn&#39;t work either. It had crashed. I unplugged it and plugged it back in, and the Pi picked up the connection without being touched.&lt;/p&gt;
+&lt;p&gt;My best guess is that the power cut left the amplifier in a bad state, and that it was still reporting &amp;quot;on&amp;quot; until it hung completely. The log doesn&#39;t record each reply, so I can&#39;t prove it.&lt;/p&gt;
+&lt;h2&gt;What changed afterwards&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;If a command gets no reply at all, every remote now says &amp;quot;Not connected&amp;quot; as soon as that command times out. Before, it took a few more missed checks.&lt;/li&gt;
+&lt;li&gt;If reopening the port doesn&#39;t help, the Pi resets the USB adapter by itself after about a minute.&lt;/li&gt;
+&lt;li&gt;The log says when the Pi has run out of things to try and the amplifier needs unplugging.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The adapter reset ran on the real Pi during the hang, though it couldn&#39;t help that time. The faster &amp;quot;Not connected&amp;quot; has only been tested with the simulated amplifier, because the real one was working again by then.&lt;/p&gt;
+&lt;p&gt;Two things are still out of reach. The Pi can&#39;t cut the amplifier&#39;s power, and if a half-crashed amplifier says it&#39;s on, the remote will believe it until a button press fails.&lt;/p&gt;
+&lt;p&gt;Still, this is a problem I can work on. When NAD&#39;s app stopped being available, all I could do was ask.&lt;/p&gt;
+</content>
+  </entry>
+</feed>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega Boost on the 3DS | Kevin Clough</title>
+<meta name="description" content="Polyphony Digital&#39;s 1999 PlayStation shooter, translated to native code for the New 3DS, with stereo 3D, widescreen stages and save states.">
+<meta property="og:title" content="Omega Boost on the 3DS">
+<meta property="og:description" content="Polyphony Digital&#39;s 1999 PlayStation shooter, translated to native code for the New 3DS, with stereo 3D, widescreen stages and save states.">
+<meta property="og:image" content="https://kclough.github.io/img/omegaboost-2.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="Kevin Clough" href="/feed.xml">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/">Kevin Clough</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/about/">About</a>
+    <a href="https://github.com/KClough">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="title">
+    <p><time datetime="2026-12-22">December 22, 2026</time> <a href="/platform/3ds/">Nintendo 3DS</a></p>
+    <h1>Omega Boost on the 3DS</h1>
+    <p class="lede">Polyphony Digital&#39;s 1999 PlayStation shooter, translated to native code for the New 3DS, with stereo 3D, widescreen stages and save states.</p>
+  </header>
+  <dl class="facts">
+    <div><dt>State</dt><dd>Work in progress, source available</dd></div>
+    <div><dt>Tested on</dt><dd>New 3DS and the Azahar emulator</dd></div>
+    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/omega-boost-3ds">KClough/omega-boost-3ds</a></dd></div>
+  </dl>
+  <div class="prose">
+<p>Omega Boost is a mech shooter from the studio that made Gran Turismo. This port isn't an emulator. A tool on your computer translates the game's code from your own disc into C, and that is compiled for the 3DS along with a small runtime that stands in for the PlayStation.</p>
+<p>That runtime comes from my <a href="/ridge-racer-type-4-3ds/">Ridge Racer Type 4 port</a>, so most of the hard parts already existed: the graphics, the sound chip, the disc and the 3D slider. Omega Boost needed its own fixes on top.</p>
+<figure class="shots"><div><img src="/img/omegaboost-1.png" alt="A grey and teal mech floating in space in front of a purple nebula, under the words 1ST ZONE" width="400" height="240" loading="lazy"><img src="/img/omegaboost-2.png" alt="The mech firing a spread of white laser beams across a starfield" width="400" height="240" loading="lazy"><img src="/img/omegaboost-3.png" alt="The mech hovering in front of a blue cloud, with the score and energy bars at the edges" width="400" height="240" loading="lazy"></div><figcaption>Stage 1, from the port's test build on a Mac, which runs the same translated code.</figcaption></figure>
+<h2>Waiting the PlayStation way</h2>
+<p>The first build stopped at the memory card check. The game waits for the card in a loop that only ends when the PlayStation's hardware answers. On the 3DS nothing answers unless the runtime is told that loop is a wait, so each one is listed and handled as time passing.</p>
+<p>Stages showed a smaller problem. The game asks for a new picture every second screen refresh, which is how it holds 30 pictures a second. The stereo code only started a new picture on the other kind of request, so in stages every corner kept its depth from the menus and the 3D was flat.</p>
+<h2>Depth</h2>
+<p>Each corner the game sends through the PlayStation's geometry chip gets its real distance, so the mech, the enemies and the debris sit at their true depth. Flames, glows and other flat effects take their depth from the scene around them, and the HUD stays at the screen. One boss's beam split into dark streaks in 3D until its glowing pieces all shared one depth.</p>
+<h2>Wider, and save states</h2>
+<p>Stages fill the whole width of the 3DS screen. The game draws more on each side, and the energy bars and score move out to the edges. The game also skips effects it thinks are off the screen, so those checks are widened as the code is translated. I think they were why explosions looked broken at the sides.</p>
+<p>A button on the bottom screen opens three save state slots, drawn in the game's own HUD style with its own font.</p>
+<h2>On the console</h2>
+<p>It runs very well on my New 3DS, and the 3D is close to right. I haven't measured the frame rate on the console yet; stages are meant to run at 30 pictures a second. I've mostly played the first stage. I haven't played it to the end, saving to the memory card is untested, and I've only confirmed the save states in the emulator.</p>
+<p>There's no ready-made download, because it would contain code made from the disc. You need your own copy of the US version, and you build it yourself. I haven't tested it on an original 3DS.</p>
+
+  </div>
+</article>
+
+
+<nav class="more" aria-label="More posts">
+  <a href="/taito-z-3ds/"><span>Newer</span>Chase H.Q., Night Striker and S.C.I. on the 3DS</a>
+  <a href="/space-gun-3ds/"><span>Older</span>Space Gun on the 3DS</a>
+</nav>
+<script src="/js/stereo.js" defer></script>
+
+</main>
+<footer>
+  <p>Games and screenshots belong to their publishers. No game data is hosted here.</p>
+  <p><a href="/feed.xml">Feed</a></p>
+</footer>
+</body>
+</html>
