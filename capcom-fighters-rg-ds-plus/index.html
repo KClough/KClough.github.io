@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three Capcom crossover fighters on the RG DS Plus | Kevin Clough</title>
-<meta name="description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
-<meta property="og:title" content="Three Capcom crossover fighters on the RG DS Plus">
-<meta property="og:description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
+<title>Four Capcom crossover fighters on the RG DS Plus | Kevin Clough</title>
+<meta name="description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro, Marvel vs. Capcom 2 and Capcom Fighting Jam at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
+<meta property="og:title" content="Four Capcom crossover fighters on the RG DS Plus">
+<meta property="og:description" content="Capcom vs. SNK 2, Capcom vs. SNK Pro, Marvel vs. Capcom 2 and Capcom Fighting Jam at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.">
 <meta property="og:image" content="https://kclough.github.io/img/mvc2-rgds.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,17 +28,17 @@
 <article>
   <header class="title">
     <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
-    <h1>Three Capcom crossover fighters on the RG DS Plus</h1>
-    <p class="lede">Capcom vs. SNK 2, Capcom vs. SNK Pro and Marvel vs. Capcom 2 at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.</p>
+    <h1>Four Capcom crossover fighters on the RG DS Plus</h1>
+    <p class="lede">Capcom vs. SNK 2, Capcom vs. SNK Pro, Marvel vs. Capcom 2 and Capcom Fighting Jam at 60 fps, after a sound fix and a slow character select that I first blamed on the processor.</p>
   </header>
   <dl class="facts">
     <div><dt>State</dt><dd>Test releases, offered to the BananaOS Store</dd></div>
     <div><dt>Tested on</dt><dd>Anbernic RG DS Plus with BananaOS</dd></div>
     <div><dt>Original project</dt><dd><a href="https://github.com/gibletto">the ports by gibletto</a></dd></div>
-    <div><dt>Code</dt><dd><a href="https://github.com/KClough/cvs2-naomi-dc/releases/tag/rgds-v0.1.1">Capcom vs. SNK 2, download</a><a href="https://github.com/KClough/cvs-naomi-dc/releases/tag/rgds-v0.1.2">Capcom vs. SNK Pro, download</a><a href="https://github.com/KClough/mvc2-naomi-dc/releases/tag/rgds-v0.1.2">Marvel vs. Capcom 2, download</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/cvs2-naomi-dc/releases/tag/rgds-v0.1.1">Capcom vs. SNK 2, download</a><a href="https://github.com/KClough/cvs-naomi-dc/releases/tag/rgds-v0.1.2">Capcom vs. SNK Pro, download</a><a href="https://github.com/KClough/mvc2-naomi-dc/releases/tag/rgds-v0.1.2">Marvel vs. Capcom 2, download</a><a href="https://github.com/KClough/capcom-fighting-jam-decomp/releases/tag/rgds-v0.1.0">Capcom Fighting Jam, download</a></dd></div>
   </dl>
   <div class="prose">
-<p>gibletto has decompiled three of Capcom's crossover fighters and ported them to modern systems: <a href="https://github.com/gibletto/cvs2-naomi-dc">Capcom vs. SNK 2</a>, <a href="https://github.com/gibletto/cvs-naomi-dc">Capcom vs. SNK Pro</a> and <a href="https://github.com/gibletto/mvc2-naomi-dc">Marvel vs. Capcom 2</a>. All three now run on Anbernic's RG DS Plus, on the top screen, with fights at about 60 fps.</p>
+<p>gibletto has decompiled four of Capcom's crossover fighters and ported them to modern systems: <a href="https://github.com/gibletto/cvs2-naomi-dc">Capcom vs. SNK 2</a>, <a href="https://github.com/gibletto/cvs-naomi-dc">Capcom vs. SNK Pro</a>, <a href="https://github.com/gibletto/mvc2-naomi-dc">Marvel vs. Capcom 2</a> and <a href="https://github.com/gibletto/capcom-fighting-jam-decomp">Capcom Fighting Jam</a>. All four now run on Anbernic's RG DS Plus, on the top screen, with fights at about 60 fps.</p>
 <figure><img src="/img/mvc2-rgds.jpg" alt="Marvel vs. Capcom 2: Guile faces Ruby Heart in front of a giant clown face" loading="lazy"><figcaption>Marvel vs. Capcom 2, captured on the handheld.</figcaption></figure>
 <p>The games only build as 32-bit programs, as I found with <a href="/capcom-vs-snk-2-flip-2/">Capcom vs. SNK 2 on the Flip 2</a>. BananaOS, the system on this handheld, has no 32-bit libraries at all, so each game brings its own set, graphics driver included. That driver turned out to matter.</p>
 <h2>Sound that ran 9% fast</h2>
@@ -79,15 +79,47 @@
 </table>
 <p>Neither was enough alone: with only the driver fix, a shorter run still moved between 51 and 58.</p>
 <p>Capcom vs. SNK Pro had a slow title screen with the same cause. It went from 41 fps to 48 with the driver fix, and to 60 with both. Capcom vs. SNK 2 only needed the driver fix.</p>
+<p>The same two changes later went into <a href="/ultimate-marvel-vs-capcom-2-rg-ds-plus/">Ultimate Marvel vs. Capcom 2</a>, djultra64's expanded version with fighters and stages from Capcom vs. SNK 2. Getting that one to full speed turned up two more fixes, which are now in the Marvel vs. Capcom 2 and Pro downloads too.</p>
 <figure><img src="/img/cvspro-rgds.jpg" alt="Capcom vs. SNK Pro: Cammy stands over Ryu on a flatcar beside an Orion Pacific train" loading="lazy"><figcaption>Capcom vs. SNK Pro, captured on the handheld.</figcaption></figure>
+<h2>Capcom Fighting Jam</h2>
+<p>Capcom Fighting Jam came last. It was sold in the US as Capcom Fighting Evolution, and this build needs the US PlayStation 2 disc.</p>
+<figure><img src="/img/cfj-rgds.jpg" alt="Capcom Fighting Jam: Ryu faces Zangief on a mountain path below a giant stone face" loading="lazy"><figcaption>Capcom Fighting Jam, captured on the handheld.</figcaption></figure>
+<p>The port has more than one way to draw the picture. Its newer renderer, which uses shaders, was far too slow here. The older one, written for the MiSTer, ran at full speed:</p>
+<table>
+<thead>
+<tr>
+<th>Capcom Fighting Jam</th>
+<th>Pictures a second, in a fight</th>
+<th>Sound gaps, whole run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shader renderer</td>
+<td>21 to 25</td>
+<td>80</td>
+</tr>
+<tr>
+<td>MiSTer renderer</td>
+<td>about 60</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The MiSTer renderer didn't draw the port's menu, so we added that.</p>
+<p>Then I noticed thin vertical lines through player one. Fighters are drawn from small tiles, and when a fighter is mirrored, each tile starts a tiny fraction of a pixel away from its neighbor in the image. This graphics chip rounded across that edge and picked up a sliver of the wrong tile. The game now reads from the middle of each pixel, and the lines are gone.</p>
+<figure class="shots"><div><img src="/img/cfj-rgds-lines-before.jpg" alt="Ryu with thin vertical lines running through and beside his legs" width="400" height="240" loading="lazy"><img src="/img/cfj-rgds-lines-after.jpg" alt="Ryu in the same pose without the lines" width="400" height="240" loading="lazy"></div><figcaption>Ryu before and after the fix, captured on the handheld.</figcaption></figure>
 <h2>Buttons</h2>
 <p>The Back button opens each port's menu, and Select + Start quits. The ports normally use button combinations for the menu, and one of them needs a right stick click, which this handheld doesn't have.</p>
+<h2>CRT LOOK</h2>
+<p>All four games have a CRT LOOK option in the menu's DISPLAY page. It adds scanlines and a light mask, and can be off, light or strong. It starts off.</p>
 <h2>What went back</h2>
 <p>gibletto has merged our <a href="https://github.com/gibletto/cvs2-naomi-dc/pull/49">instructions for building Capcom vs. SNK 2 on 32-bit ARM Linux</a>. Drawing on a second core is offered as an option, off by default, for <a href="https://github.com/gibletto/mvc2-naomi-dc/pull/62">Marvel vs. Capcom 2</a> and <a href="https://github.com/gibletto/cvs-naomi-dc/pull/1">Capcom vs. SNK Pro</a>.</p>
-<p>gibletto is happy for the games to go in the BananaOS Store, but can't support this handheld's builds. Please report problems with them on my forks. The Store entries for <a href="https://github.com/Bananalinux/BananaLinux/pull/665">Capcom vs. SNK 2</a>, <a href="https://github.com/Bananalinux/BananaLinux/pull/666">Pro</a> and <a href="https://github.com/Bananalinux/BananaLinux/pull/667">Marvel vs. Capcom 2</a> are waiting for review. Until then, the downloads can be installed by hand.</p>
+<p>gibletto was happy for the first three games to go in the BananaOS Store, but can't support this handheld's builds. Please report problems with them on my forks. The Store entries for <a href="https://github.com/Bananalinux/BananaLinux/pull/665">Capcom vs. SNK 2</a>, <a href="https://github.com/Bananalinux/BananaLinux/pull/666">Pro</a>, <a href="https://github.com/Bananalinux/BananaLinux/pull/667">Marvel vs. Capcom 2</a> and <a href="https://github.com/Bananalinux/BananaLinux/pull/677">Capcom Fighting Jam</a> are waiting for review. Until then, the downloads can be installed by hand.</p>
 <h2>What's been tested</h2>
-<p>The numbers come from scripted runs on the handheld, each going from the start of the game into a fight. They used the US arcade versions of Capcom vs. SNK 2 and Marvel vs. Capcom 2, and the Dreamcast version of Pro with its English patch. In the released build of Marvel vs. Capcom 2, the end of the versus screen still dipped, to 59 fps in one run and 54 in another.</p>
-<p>I haven't tested online play, long sessions, most characters and stages, or the other versions of each game.</p>
+<p>The numbers come from scripted runs on the handheld, each going from the start of the game into a fight. They used the US arcade versions of Capcom vs. SNK 2 and Marvel vs. Capcom 2, and the Dreamcast version of Pro with its English patch. In the first release of Marvel vs. Capcom 2, the end of the versus screen still dipped, to 59 fps in one run and 54 in another.</p>
+<p>The released build of Capcom Fighting Jam averaged 59.9 fps in a 40-second fight, with 57 in its slowest second. The sound can skip for a moment while a fight loads, and as the menu opens or closes.</p>
+<p>I haven't tested online play, long sessions, most characters and stages, or the other versions of each game. The Japanese, European and arcade versions of Capcom Fighting Jam don't work with this build.</p>
 <p>You need your own copy of each game: the downloads include no disc, ROM or save. The programs themselves are compiled from the decompiled game code, as gibletto's own releases are.</p>
 
   </div>
@@ -95,8 +127,8 @@
 
 
 <nav class="more" aria-label="More posts">
-  <a href="/devloop-3ds/"><span>Newer</span>Testing on a real 3DS without touching it</a>
-  <a href="/doom-gpu-3ds/"><span>Older</span>Doom on the 3DS&#39;s GPU</a>
+  <a href="/bulk-slash/"><span>Newer</span>Bulk Slash on four handhelds</a>
+  <a href="/quake-3-3ds/"><span>Older</span>Quake III Arena in stereo</a>
 </nav>
 <script src="/js/stereo.js" defer></script>
 
