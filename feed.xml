@@ -1342,6 +1342,7 @@ fetched log.txt
 &lt;p&gt;The adapter reset ran on the real Pi during the hang, though it couldn&#39;t help that time. The faster &amp;quot;Not connected&amp;quot; has only been tested with the simulated amplifier, because the real one was working again by then.&lt;/p&gt;
 &lt;p&gt;Two things are still out of reach. The Pi can&#39;t cut the amplifier&#39;s power, and if a half-crashed amplifier says it&#39;s on, the remote will believe it until a button press fails.&lt;/p&gt;
 &lt;p&gt;Still, this is a problem I can work on. When NAD&#39;s app stopped being available, all I could do was ask.&lt;/p&gt;
+&lt;p&gt;If you have a C388 too, &lt;a href=&quot;https://github.com/KClough/nad-c388-remote&quot;&gt;the code is on GitHub&lt;/a&gt;, under the MIT license and with a setup guide. You&#39;ll need a Raspberry Pi, a serial adapter and a Mac to build the app.&lt;/p&gt;
 </content>
   </entry>
   <entry>

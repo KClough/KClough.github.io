@@ -32,10 +32,10 @@
     <p class="lede">NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own, with MilkDrop visuals that follow the music.</p>
   </header>
   <dl class="facts">
-    <div><dt>State</dt><dd>In use at home, code not public</dd></div>
+    <div><dt>State</dt><dd>In use at home, source available</dd></div>
     <div><dt>Tested on</dt><dd>NAD C388, Raspberry Pi 4, iPhone Air</dd></div>
     
-    
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/nad-c388-remote">Source and setup guide</a></dd></div>
   </dl>
   <div class="prose">
 <p>My living room amplifier is a NAD C388. One reason I chose it was the NAD Remote app: I could change the volume, the source and the speakers from the other side of the house.</p>
@@ -72,6 +72,7 @@
 <p>The adapter reset ran on the real Pi during the hang, though it couldn't help that time. The faster &quot;Not connected&quot; has only been tested with the simulated amplifier, because the real one was working again by then.</p>
 <p>Two things are still out of reach. The Pi can't cut the amplifier's power, and if a half-crashed amplifier says it's on, the remote will believe it until a button press fails.</p>
 <p>Still, this is a problem I can work on. When NAD's app stopped being available, all I could do was ask.</p>
+<p>If you have a C388 too, <a href="https://github.com/KClough/nad-c388-remote">the code is on GitHub</a>, under the MIT license and with a setup guide. You'll need a Raspberry Pi, a serial adapter and a Mac to build the app.</p>
 
   </div>
 </article>
