@@ -3,10 +3,10 @@
 <title>The Lot Radio on Apple TV</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A prototype of a full Apple TV app for The Lot Radio: Live, the whole archive with Track IDs, staff picks, favorites, the calendar, and visuals that move to the music.">
+<meta name="description" content="An idea for The Lot Radio's Apple TV app, as a working prototype: Live, the whole archive with Track IDs, staff picks, favorites, the calendar, and visuals that move to the music.">
 <meta property="og:title" content="The Lot Radio on Apple TV">
-<meta property="og:description" content="A prototype: Live, the whole archive with Track IDs, and visuals that move to the music. One minute of video and every feature.">
-<meta property="og:image" content="https://kclough.github.io/lot-radio-review/apple-tv/img/share.jpg">
+<meta property="og:description" content="An idea for the Apple TV app, as a working prototype: Live, the whole archive with Track IDs, and visuals that move to the music. One minute of video and every feature.">
+<meta property="og:image" content="https://kclough.github.io/lot-radio-apple-tv/img/share.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -63,6 +63,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;out
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.6vw,40px) var(--gap)}
+.saves{gap:clamp(28px,4vw,72px)}.saves>div{border-top:2px solid var(--line);padding-top:16px}.saves p{margin-top:14px}
 .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
 .mosaic>:nth-child(1){grid-area:1/1/3/3}
 .mosaic>:nth-child(6){grid-column:1/3}.mosaic>:nth-child(7){grid-column:3/5}
@@ -104,7 +105,7 @@ footer p{max-width:90ch}footer p+p{margin-top:12px}
 <header class="top in">
  <h1>The Lot Radio on Apple TV</h1>
  <p class="lead">Live, more than 4,200 sets, and visuals that move to the music. Made for the couch and a remote.</p>
- <p class="note">An independent prototype, December 2026. Not an official app of The Lot Radio, and not in the App Store.</p>
+ <p class="note">An idea for where The Lot Radio's Apple TV app could go next. A working prototype, made independently of the station, December 2026.</p>
  <div class="film"><video id="film" controls playsinline preload="none" width="1920" height="1080" poster="img/poster.webp" src="lot-radio-apple-tv.mp4" aria-label="The app in use, 58 seconds, no sound"></video><button type="button" id="play" hidden><svg viewBox="0 0 20 22" width="20" height="22" aria-hidden="true"><path d="M1 1v20l18-10z" fill="currentColor"/></svg>Play the video</button></div>
  <ol class="parts" id="parts">
   <li><button type="button" data-t="0"><b>0:00</b>Where you left off</button></li>
@@ -122,7 +123,7 @@ footer p{max-width:90ch}footer p+p{margin-top:12px}
  <figure data-tab="Live"><a class="tv" href="img/live.webp"><img src="img/live.webp" srcset="img/live-960.webp 960w, img/live.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="Live fills the screen. A panel says what is on air, the next three shows, and has the buttons Continue, Visuals and speakers."></a><figcaption>The app opens on Live, full screen. One press brings up what is on air, what comes next, and the way back into your last set.</figcaption></figure>
  <figure data-tab="Sets"><a class="tv" href="img/sets.webp"><img src="img/sets.webp" srcset="img/sets-960.webp 960w, img/sets.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="The list of all 4,213 sets, newest first, each with its date, artists, genres and length."></a><figcaption>The whole archive in one list, newest or oldest first. The set that is playing goes on, and its button at the top right brings it back.</figcaption></figure>
  <figure data-tab="Shows"><a class="tv" href="img/shows.webp"><img src="img/shows.webp" srcset="img/shows-960.webp 960w, img/shows.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="187 shows from A to Z, with a column of letters at the left and the number of sets at the right."></a><figcaption>187 shows from A to Z, with their genres and the number of sets. The letters at the left jump through the list.</figcaption></figure>
- <figure data-tab="Artists"><a class="tv" href="img/artists.webp"><img src="img/artists.webp" srcset="img/artists-960.webp 960w, img/artists.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="Artists beginning with T, with the number of sets for each."></a><figcaption>1,339 artists, counted from the sets themselves, so every name in the list has at least one set to play.</figcaption></figure>
+ <figure data-tab="Artists"><a class="tv" href="img/artists.webp"><img src="img/artists.webp" srcset="img/artists-960.webp 960w, img/artists.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="Artists beginning with T, with the number of sets for each."></a><figcaption>1,339 artists from A to Z, each with a page of sets to play.</figcaption></figure>
  <figure data-tab="Calendar"><a class="tv" href="img/calendar.webp"><img src="img/calendar.webp" srcset="img/calendar-960.webp 960w, img/calendar.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="The schedule of Thursday, January 7, with the days in a row above it."></a><figcaption>The schedule day by day, in New York time. Press the show that is on air to go to Live.</figcaption></figure>
  <figure data-tab="Starred"><a class="tv" href="img/favorites.webp"><img src="img/favorites.webp" srcset="img/favorites-960.webp 960w, img/favorites.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="Favorites: a show, an artist and three sets, each with a yellow star."></a><figcaption>Favorite shows, artists and sets, and next to them the sets you listened to last.</figcaption></figure>
  <figure data-tab="Search"><a class="tv" href="img/search.webp"><img src="img/search.webp" srcset="img/search-960.webp 960w, img/search.webp 1920w" sizes="(min-width:1650px) 1392px, 92vw" width="1920" height="1080" loading="lazy" alt="Search for Alejandra: one show, one artist and 33 sets."></a><figcaption>One search for shows, artists and sets.</figcaption></figure>
@@ -193,6 +194,14 @@ footer p{max-width:90ch}footer p+p{margin-top:12px}
  </div>
 </section>
 
+<section class="in" id="saves">
+ <div class="head"><h2>Saves stay on the TV</h2></div>
+ <div class="two saves">
+  <div><h3>Today</h3><p>Favorites, recent sets and "Where you left off" are saved only on the Apple TV itself. The app does not use The Lot Radio's login or its saved sets, so nothing carries over to or from the website and the phone apps.</p></div>
+  <div><h3>What could come next</h3><p>I'd be happy to rewrite this to use The Lot Radio's own logins and saves. For that I'd need to learn more about how they work. If it's possible, I'd love to offer Sign in with Apple, to make it as simple and seamless as it can be on a TV.</p></div>
+ </div>
+</section>
+
 <section class="all" id="features"><div class="in">
  <h2>Every feature</h2>
  <div class="group"><h3>Live</h3><ul>
@@ -229,7 +238,7 @@ footer p{max-width:90ch}footer p+p{margin-top:12px}
   <li>The hold menu: favorite, play from the start, show, artist, remove</li>
   <li>Undo after removing something</li>
   <li>Clear all, which asks first</li>
-  <li>No account needed. Everything is kept on the Apple TV</li>
+  <li>No account needed. Everything is saved <a href="#saves">only on the Apple TV</a></li>
  </ul></div>
  <div class="group"><h3>Visuals</h3><ul>
   <li>24 MilkDrop visuals that follow the sound of Live or of any set</li>
