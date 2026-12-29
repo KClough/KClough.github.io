@@ -4,7 +4,7 @@
   <subtitle>Ports, patches and stereo 3D for old games</subtitle>
   <link href="https://kclough.github.io/feed.xml" rel="self" />
   <link href="https://kclough.github.io/" />
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <id>https://kclough.github.io/</id>
   <author>
     <name>Kevin Clough</name>
@@ -1338,6 +1338,82 @@ fetched log.txt
 &lt;p&gt;The adapter reset ran on the real Pi during the hang, though it couldn&#39;t help that time. The faster &amp;quot;Not connected&amp;quot; has only been tested with the simulated amplifier, because the real one was working again by then.&lt;/p&gt;
 &lt;p&gt;Two things are still out of reach. The Pi can&#39;t cut the amplifier&#39;s power, and if a half-crashed amplifier says it&#39;s on, the remote will believe it until a button press fails.&lt;/p&gt;
 &lt;p&gt;Still, this is a problem I can work on. When NAD&#39;s app stopped being available, all I could do was ask.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <title>Ultimate Marvel vs. Capcom 2 in 4:3 on the RG DS Plus</title>
+    <link href="https://kclough.github.io/ultimate-marvel-vs-capcom-2-rg-ds-plus/" />
+    <updated>2026-12-29T00:00:00Z</updated>
+    <id>https://kclough.github.io/ultimate-marvel-vs-capcom-2-rg-ds-plus/</id>
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://github.com/djultra64/UMVC2&quot;&gt;Ultimate Marvel vs. Capcom 2&lt;/a&gt; is djultra64&#39;s unofficial PC port. It adds four fighters, a rebalanced mode and new stages to the 56 fighters of the original, and grew out of &lt;a href=&quot;https://github.com/gibletto/mvc2-naomi-dc&quot;&gt;gibletto&#39;s decompilation&lt;/a&gt;. It&#39;s made for Windows and Linux PCs, in 16:9. I wanted it on Anbernic&#39;s RG DS Plus, which has a 4:3 screen.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/umvc2-rgds.jpg&quot; alt=&quot;Ruby Heart faces Captain America on a New York rooftop at sunset, with a helicopter behind them&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Captured on the handheld, filling its 1024x768 screen.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Back to 32-bit ARM&lt;/h2&gt;
+&lt;p&gt;Like the &lt;a href=&quot;https://kclough.github.io/capcom-fighters-rg-ds-plus/&quot;&gt;other Capcom fighters&lt;/a&gt; I&#39;ve put on this handheld, the game only builds as a 32-bit program. The decompilation it&#39;s based on can be built for 32-bit ARM Linux, but this version had dropped that support, so we put it back.&lt;/p&gt;
+&lt;p&gt;It went on the Retroid Pocket Flip 2 first, because that screen is 16:9 already. Fights there ran at 59.94 fps, with about 2.5 ms of work in the 16.7 ms each frame has.&lt;/p&gt;
+&lt;h2&gt;Back to 4:3&lt;/h2&gt;
+&lt;p&gt;Marvel vs. Capcom 2 was a 4:3 game, but this port always draws a picture 854 pixels wide and 480 high. On a 4:3 screen that means black bars above and below.&lt;/p&gt;
+&lt;p&gt;We added a build option for the original 640 by 480. The fights were the easy part, since the game still thinks in 640 pixels and the port adds to the sides. The menus took longer, because the port&#39;s own pages were laid out for the wide picture. The buttons of the options page now sit in two columns instead of three, for example. The Color Edit and Disc Setup pages keep their wide layout and are shown smaller.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/umvc2-rgds-menu.jpg&quot; alt=&quot;The main menu: eight round buttons around a panel, with Option Mode selected&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The main menu, fitted to 4:3.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Late frames in fights&lt;/h2&gt;
+&lt;p&gt;Our Marvel vs. Capcom 2 build had already needed two fixes for its slow character select: a patched graphics driver, and drawing on a second processor core. With both carried over, this character select ran at full speed from the start.&lt;/p&gt;
+&lt;p&gt;Fights didn&#39;t, quite. A 20-second scripted fight had ten late frames and six gaps in the sound. They came when a fighter changed pose, so we timed every call to the graphics driver.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sprites arrive in small pieces.&lt;/strong&gt; A new pose is 50 to 80 tiles of 32 by 32 pixels. The driver keeps textures compressed, which usually saves memory bandwidth. Here, each small tile cost a temporary copy and a job for the graphics chip: 0.22 ms apiece. One setting turns the compression off, and a tile then takes 0.017 ms.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The driver was reading its own memory back.&lt;/strong&gt; For each draw, it needs to know which range of points is used. If the game doesn&#39;t say, the driver looks it up in memory that is slow to read. The game now says. Drawing went from 4.6 ms a frame to 2.6.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Scripted fight, original fighters&lt;/th&gt;
+&lt;th&gt;Before&lt;/th&gt;
+&lt;th&gt;After&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Frames a second&lt;/td&gt;
+&lt;td&gt;59.34&lt;/td&gt;
+&lt;td&gt;59.94&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Late frames&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sound gaps&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A fight with the four new characters also had no late frames.&lt;/p&gt;
+&lt;h2&gt;The same fixes in two older ports&lt;/h2&gt;
+&lt;p&gt;Marvel vs. Capcom 2 and Capcom vs. SNK Pro use the same drawing code, so I measured them again. Each ran the same scripted fight twice before and twice after.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Late frames in a fight&lt;/th&gt;
+&lt;th&gt;Before&lt;/th&gt;
+&lt;th&gt;After&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Marvel vs. Capcom 2, 53 seconds&lt;/td&gt;
+&lt;td&gt;14 and 16&lt;/td&gt;
+&lt;td&gt;0 and 0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Capcom vs. SNK Pro, 41 seconds&lt;/td&gt;
+&lt;td&gt;2 and 2&lt;/td&gt;
+&lt;td&gt;0 and 0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The versions on my own handheld have the fixes. The downloads in the &lt;a href=&quot;https://kclough.github.io/capcom-fighters-rg-ds-plus/&quot;&gt;earlier post&lt;/a&gt; don&#39;t yet.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;The numbers come from scripted runs with sound. I also checked the buttons, the menus and that a changed setting is still there after a restart. A few short hitches remain where a screen loads, up to about 0.15 seconds.&lt;/p&gt;
+&lt;p&gt;I haven&#39;t tested the win screen, online play, two controllers, long sessions or most of the stages. Drawing on a second core can also put a picture on screen up to a sixtieth of a second later.&lt;/p&gt;
+&lt;p&gt;This is a personal build, and our changes to the game aren&#39;t published. djultra64&#39;s &lt;a href=&quot;https://github.com/djultra64/UMVC2/releases&quot;&gt;Windows and Linux versions&lt;/a&gt; are, and they need your own copies of two Dreamcast discs: the US Marvel vs. Capcom 2 and the Japanese Capcom vs. SNK 2.&lt;/p&gt;
 </content>
   </entry>
 </feed>
