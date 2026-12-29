@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lot Radio app review</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="The Lot Radio iPhone app, screen by screen: what works, what to fix and ideas, drawn on 20 screenshots. Filter by importance, kind and topic.">
+<meta property="og:title" content="Lot Radio app review">
+<meta property="og:description" content="The iPhone app, screen by screen: what works, what to fix and ideas. Filter by importance, kind and topic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Caveat+Brush&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1f20);--ink:light-dark(#141414,#f3f3f1);--dim:light-dark(#5a5a5e,#b4b4b8);--line:light-dark(#141414,#6a6a70);--on:light-dark(#5145cd,#8f85ff);--onink:light-dark(#fff,#141414);
+--field:#121213;--chalk:#f4f4f2;--soft:#b9b9bd;--r:#ff6464;--y:#ffd60a;--g:#46e391}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--field);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,46px)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+.side{background:var(--bg);padding:26px max(20px,env(safe-area-inset-right,0px)) 26px max(20px,env(safe-area-inset-left,0px))}
+.side p{margin:10px 0 0;color:var(--dim);font-size:15px;max-width:60ch}
+fieldset{border:0;margin:22px 0 0;padding:0}
+legend{padding:0;font-weight:700;margin-bottom:8px}
+legend small{font-weight:400;font-size:14px;color:var(--dim);margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:3px;font-weight:500;font-size:15px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
+.chips button[aria-pressed=false]{color:var(--dim)}
+.chips i{font-style:normal;font-size:13px;margin-left:7px;opacity:.85}
+.tally{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--line)}
+.tally b{font:400 34px/1 Anton,Impact,sans-serif}
+.tally div{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tally button{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+main{color:var(--chalk);--on:#a49bff}
+.band{padding:clamp(30px,4vw,54px) clamp(16px,3.2vw,44px)}
+.band>h2{font-size:clamp(34px,4.6vw,52px)}
+.lead{margin:12px 0 0;max-width:62ch;color:var(--soft);font-size:17px}
+#first{background:#5145cd}
+#first ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));column-gap:36px}
+#first li{border-top:1.5px solid #ffffff70}
+#first a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0 15px;text-decoration:none}
+#first a:hover strong{text-decoration:underline}
+#first strong{font-size:18px;line-height:1.3;font-weight:600}
+#first span{grid-column:1;color:#e9e7ff}
+#first em{grid-area:1/2;font-style:normal;font-size:15px;padding-top:3px}
+.board{padding-top:clamp(30px,4vw,48px);scroll-margin-top:0}
+.board h3{font-size:26px;margin-bottom:18px}
+.play{position:relative}
+.shot{position:relative;width:300px;margin:0 auto;background:#000}
+.shot img{display:block;width:100%;height:auto;border-radius:4px;outline:2px solid #44444a}
+.play>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{padding-left:40px;position:relative}
+.notes .n{position:absolute;left:0;top:1px;width:29px;height:29px;border-radius:50%;background:var(--c);color:#121213;font:21px/29px "Caveat Brush","Marker Felt",cursive;text-align:center}
+.notes .say{margin:0;color:var(--c);font:25px/1.12 "Caveat Brush","Marker Felt",cursive;text-wrap:pretty}
+.notes .fix{margin:5px 0 0;font-size:15px;line-height:1.42;overflow-wrap:break-word}
+.notes .tag{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;margin:0;color:var(--soft);font-size:13px;line-height:1.3}
+.tag button,.tag a{display:inline-flex;align-items:center;min-height:34px;padding:0;font-size:13px;text-decoration:underline;color:var(--soft)}
+.tag button:hover,.tag a:hover{color:#fff}
+.k-bug,.k-apple{--c:var(--r)}.k-idea{--c:var(--y)}.k-good{--c:var(--g)}
+.play[data-m="2"] .notes li,.play[data-m="1"] .notes li{position:absolute;width:var(--w)}
+.play[data-m="2"] li.L{left:0}.play[data-m="2"] li.R,.play[data-m="1"] li{right:0}
+.play[data-m="1"] .shot{margin-left:0}
+.play[data-m="0"] .notes{display:grid;gap:20px;margin-top:24px}
+.play.wide .shot{width:100%;max-width:900px}
+.play.wide .notes{display:grid;gap:22px 32px;margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#none{padding:18vh 24px;text-align:center}
+#none button,.jump{min-height:48px;padding:0 20px;border-radius:3px;background:var(--on);color:#121213;font-weight:600}
+#none button{margin-top:18px}
+#how{border-top:1.5px solid #44444a;margin-top:clamp(30px,4vw,54px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 48px}
+#how h2{font-size:30px}#how ul{margin:14px 0 0;padding-left:20px;color:#dcdcde}#how li{margin:7px 0}
+.jump{position:fixed;z-index:3;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));background:#f4f4f2;box-shadow:0 4px 18px #000a}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .side fieldset{margin-top:16px}
+ .side .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:3px 20px;scrollbar-width:none}
+ .chips button{flex:none;padding:0 12px}
+ .tally{margin-top:14px;padding-top:12px}.tally div:first-child{display:inline-block;margin-right:18px}.tally div+div{display:inline-flex}
+}
+@media(min-width:1120px){
+ body{display:grid;grid-template-columns:312px minmax(0,1fr)}
+ .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
+ .side fieldset{margin-top:16px}.side .chips{gap:6px}
+ .chips button{min-height:36px;padding:0 10px;font-size:14px}
+ .tally{margin-top:16px;padding-top:12px}
+ .jump{display:none}
+}
+</style></head><body>
+<header class="side" id="filters">
+ <h1>Lot Radio app review</h1>
+ <p>An independent review of the iPhone app, version 2.1.0, on December 28, 2026. Not made by The Lot Radio.</p>
+ <fieldset><legend>How picky?</legend><div class="chips" id="level"></div></fieldset>
+ <fieldset><legend>Kind <small>tap to hide</small></legend><div class="chips" id="kind"></div></fieldset>
+ <fieldset><legend>Topic <small>tap to hide</small></legend><div class="chips" id="topic"></div></fieldset>
+ <div class="tally"><div aria-live="polite"><span id="count"></span></div><div><button id="reset">Show everything</button><button id="back" hidden></button><button id="copy" hidden>Copy my hidden list</button></div></div>
+</header>
+<main>
+ <section class="band" id="first"><h2>Start with these</h2><p class="lead" style="color:#e9e7ff">Most of them don't change the design. The sizes are estimates, made without seeing the code.</p><ol></ol></section>
+ <div id="boards"></div>
+ <div id="none" hidden><h2>Nothing matches</h2><button id="none-reset">Show everything</button></div>
+ <section class="band" id="how">
+  <div><h2>How this was checked</h2><ul>
+   <li>Everything comes from one iPhone Air, signed out, on one day.</li>
+   <li>Sizes come from the list of elements the app gives to iOS. Taps just outside a button may still count, and we did not test that.</li>
+   <li data-t="con">Contrast was measured from the pixels in the screenshots.</li>
+   <li data-t="vo">VoiceOver notes come from the same list of elements. We did not listen to VoiceOver itself.</li>
+   <li>Apple's advice comes from its <a href="https://developer.apple.com/design/human-interface-guidelines/">Human Interface Guidelines</a>. It is guidance, not a rule for getting into the App Store.</li>
+   <li>"Our idea" means it does not go against Apple's advice. It is what we would try next.</li></ul></div>
+  <div><h2>Not checked yet</h2><ul>
+   <li>Anything behind the login</li>
+   <li>Whether tapping a track jumps to it, and whether the title row can be dragged to seek</li>
+   <li>Whether tapping the video brings up more controls</li>
+   <li>What Share sends</li>
+   <li>Whether swiping down closes the filter</li>
+   <li>Phone calls, Bluetooth and the lock screen</li>
+   <li data-t="con">Dark mode, larger text and Apple's Increase Contrast setting</li>
+   <li>Android and iPad</li></ul></div>
+ </section>
+</main>
+<button class="jump" id="jump">Filters</button>
+<script src="issues.js"></script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Our ideas',good:'Works well'},ONE={bug:'Bug',apple:"Apple's advice",idea:'Our idea',good:'Works well'};
+const LEVELS={3:'Big ones',2:'Skip nit-picks',1:'Everything'};
+const COLOR={bug:'#ff6464',apple:'#ff6464',idea:'#ffd60a',good:'#46e391'},DARK='#121213';
+const boards=SECTIONS.flatMap(s=>s.boards),byId=Object.fromEntries(boards.map(b=>[b.id,b]));
+const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at])=>({id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
+
+// ---- filters, remembered in this browser
+const KEY='lot-review-filters',fresh=()=>({level:2,kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
+let F=fresh();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)F={level:+o.level||2,kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
+const kindOk=m=>F.kinds.includes(m.kind),topicOk=m=>F.topics.includes(m.topic),levelOk=m=>m.kind==='good'||m.level>=F.level,kept=m=>!F.hide.includes(m.id);
+const shown=m=>kindOk(m)&&topicOk(m)&&levelOk(m)&&kept(m);
+const flip=(a,xs)=>{const all=xs.every(x=>a.includes(x));return all?a.filter(x=>!xs.includes(x)):[...new Set([...a,...xs])]};
+
+// ---- page
+const chip=(d,label)=>`<button type="button" data-v="${d}">${label}</button>`;
+$('#level').innerHTML=[3,2,1].map(l=>chip(l,LEVELS[l])).join('');
+$('#kind').innerHTML=Object.keys(KINDS).map(k=>chip(k,KINDS[k]+'<i></i>')).join('');
+$('#topic').innerHTML=chip('a11y','All accessibility<i></i>')+Object.keys(TOPICS).map(t=>chip(t,TOPICS[t]+'<i></i>')).join('');
+$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?1260:840}" height="${b.crop?501:1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${esc(m.note)}</span></p>${m.fix?`<p class="fix">${esc(m.fix)}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${TOPICS[m.topic]}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
+
+// ---- marker strokes: seeded, so each one keeps its wobble
+const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(a=0,b=1)=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return a+(h>>>0)/4294967296*(b-a)}};
+const f1=x=>x.toFixed(1),path=p=>'M'+p.map(q=>f1(q[0])+','+f1(q[1])).join('L');
+const ink=(d,c,w,x='')=>`<path d="${d}" stroke="#000" stroke-opacity=".6" stroke-width="${w+3.5}" ${x}/><path d="${d}" stroke="${c}" stroke-width="${w}" ${x}/>`;
+function ring(R,[x,y,w,h],kind,c){
+  if(kind==='hatch')return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)"/>`+ink(`M${x},${y}L${x+w},${y}`,c,3,'stroke-dasharray="12 9"');
+  if(kind==='scribble'){const n=Math.max(4,Math.round(h/12)),p=[];for(let i=0;i<=n*2;i++)p.push([x+(i%2?w:0)+R(-5,5),y+h*i/(n*2)+R(-2,2)]);return ink(path(p),c,2.6,'stroke-opacity=".75"')}
+  if(kind==='bracket')return ink(`M${x},${y}L${x+w},${y+2}L${x+w+1},${y+h}L${x},${y+h}`,c,4);
+  const cx=x+w/2,cy=y+h/2,rx=w/2+6,ry=h/2+(h<20?3:6),a0=R(-2.6,-1.9),ph=R(0,6),p=[],q=v=>Math.sign(v)*Math.abs(v)**.72;
+  for(let i=0;i<=72;i++){const t=i/72,a=a0+t*2*Math.PI*1.13,g=1.05-.07*t+.02*Math.sin(3*a+ph);p.push([cx+rx*g*q(Math.cos(a)),cy+ry*g*q(Math.sin(a))])}
+  return ink(path(p),c,4,kind==='dash'?'stroke-dasharray="11 9"':'');
+}
+function arrow(R,x0,y0,[x,y,w,h],c){
+  const cx=x+w/2,cy=y+h/2,dx=x0-cx,dy=y0-cy,s=Math.min(1,1/Math.max(Math.abs(dx)/(w/2+13),Math.abs(dy)/(h/2+13),1e-6)),x1=cx+dx*s,y1=cy+dy*s,L=Math.hypot(x1-x0,y1-y0);
+  if(L<14)return'';
+  const b=(R()<.5?-1:1)*Math.min(18,L*.1),qx=(x0+x1)/2-(y1-y0)/L*b,qy=(y0+y1)/2+(x1-x0)/L*b,a=Math.atan2(y1-qy,x1-qx),t=Math.min(16,L*.45);
+  let d=`M${f1(x0)},${f1(y0)}Q${f1(qx)},${f1(qy)} ${f1(x1)},${f1(y1)}`;
+  for(const o of[.5,-.5])d+=`M${f1(x1)},${f1(y1)}L${f1(x1-t*Math.cos(a+o))},${f1(y1-t*Math.sin(a+o))}`;
+  return ink(d,c,3.4);
+}
+const dot=(x,y,n,c)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="${c}" stroke="#000" stroke-opacity=".6" stroke-width="2"/><text x="${f1(x)}" y="${f1(y+6)}" fill="${DARK}" style="font-size:19px">${n}</text>`;
+
+function lay(b){
+  const art=$('#s'+b.id),play=$('.play',art),shot=$('.shot',art),W=play.clientWidth;if(!W)return;
+  const m=b.crop?0:W>=840?2:W>=560?1:0,vis=b.marks.filter(shown);
+  play.dataset.m=m;play.style.height='';
+  if(!b.crop)shot.style.width=(m===2?Math.min(330,W*.33):m===1?Math.min(300,W*.44):Math.min(340,W))+'px';
+  const pw=shot.clientWidth,k=pw/420,ph=shot.clientHeight,px=shot.offsetLeft,top=b.crop?745:0;
+  const box=t=>[px+t[0]*k,(t[1]-top)*k,t[2]*k,t[3]*k],li=Object.fromEntries($$('.notes li',art).map(e=>[e.dataset.id,e]));
+  if(m){
+    const w=m===2?(W-pw)/2-48:W-pw-52;play.style.setProperty('--w',w+'px');
+    let H=ph;
+    const cols=(m===2?['L','R']:['']).map(s=>vis.filter(v=>!s||v.side===s).map(v=>{const[,y,,h]=box(v.at[0]),e=li[v.id];return{e,h:e.offsetHeight,y:y+h/2-26}}).sort((a,b)=>a.y-b.y));
+    for(const c of cols)H=Math.max(H,c.reduce((s,i)=>s+i.h+16,-16));
+    for(const c of cols){
+      c.forEach((i,j)=>i.y=Math.max(i.y,j?c[j-1].y+c[j-1].h+16:0));
+      for(let j=c.length-1;j>=0;j--)c[j].y=Math.min(c[j].y,(j===c.length-1?H:c[j+1].y-16)-c[j].h);
+      for(const i of c)i.e.style.top=i.y+'px';
+    }
+    play.style.height=H+'px';
+  }else for(const e of Object.values(li))e.style.top='';
+  const O=play.getBoundingClientRect();let rings='',arrows='';
+  for(const v of vis){
+    const R=rng(v.id),c=COLOR[v.kind];
+    v.at.forEach((t,i)=>{const B=box(t),flat=t[4]==='hatch'||t[4]==='scribble';rings+=ring(R,B,t[4],c);
+      if(!m||i)arrows+=flat?dot(B[0]+(t[4]==='hatch'?B[2]/2:24),B[1]+B[3]/2,v.n,c):dot(Math.min(B[0]+B[2]+8,W-13),Math.max(B[1]-4,13),v.n,c)});
+    if(m){const e=li[v.id],r=$('.say span',e).getBoundingClientRect(),n=$('.n',e).getBoundingClientRect(),left=m===2&&v.side==='L';
+      arrows+=arrow(R,left?r.right-O.left+8:n.left-O.left-6,(left?r.top+r.height/2:n.top+n.height/2)-O.top,box(v.at[0]),c)}
+  }
+  $('svg',play).innerHTML='<defs><pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="16" fill="#ff6464" fill-opacity=".5"/></pattern></defs>'+rings+arrows;
+}
+
+function draw(){
+  const vis=new Set(marks.filter(shown).map(m=>m.id)),issues=marks.filter(m=>m.kind!=='good');
+  for(const e of $$('.notes li'))e.hidden=!vis.has(e.dataset.id);
+  for(const b of boards)$('#s'+b.id).hidden=!b.marks.some(m=>vis.has(m.id));
+  for(const s of SECTIONS)$('#'+s.id).hidden=!s.boards.some(b=>b.marks.some(m=>vis.has(m.id)));
+  const first=FIRST.map(f=>[f,f[3].find(r=>vis.has(r))]).filter(x=>x[1]);
+  $('#first').hidden=!first.length;
+  $('#first ol').innerHTML=first.map(([[t,why,size],r])=>`<li><a href="#s${r.split('.')[0]}"><strong>${esc(t)}</strong><span>${esc(why)}</span><em>${size}</em></a></li>`).join('');
+  $('#none').hidden=vis.size>0;
+  for(const e of $$('#how [data-t]'))e.hidden=!F.topics.includes(e.dataset.t);
+  // chips: each number is what that chip adds with the other filters as they are
+  for(const e of $$('#level button'))e.setAttribute('aria-pressed',+e.dataset.v===F.level);
+  for(const e of $$('#kind button')){const k=e.dataset.v;e.setAttribute('aria-pressed',F.kinds.includes(k));$('i',e).textContent=marks.filter(m=>m.kind===k&&topicOk(m)&&levelOk(m)&&kept(m)).length}
+  for(const e of $$('#topic button')){const ts=e.dataset.v==='a11y'?ACCESSIBILITY:[e.dataset.v];e.setAttribute('aria-pressed',ts.every(t=>F.topics.includes(t)));$('i',e).textContent=marks.filter(m=>ts.includes(m.topic)&&kindOk(m)&&levelOk(m)&&kept(m)).length}
+  $('#count').innerHTML=`<b>${issues.filter(m=>vis.has(m.id)).length}</b> of ${issues.length} issues shown`;
+  const n=F.hide.length;$('#back').hidden=$('#copy').hidden=!n;$('#back').textContent=`Bring back ${n} hidden by hand`;$('#copy').textContent='Copy my hidden list';
+  $('#reset').hidden=vis.size===marks.length;
+  for(const b of boards)if(!$('#s'+b.id).hidden)lay(b);
+}
+function set(change){Object.assign(F,change);try{localStorage.setItem(KEY,JSON.stringify(F))}catch{}const a=$$('.board').find(e=>!e.hidden&&e.getBoundingClientRect().bottom>80),y=a?.getBoundingClientRect().top;draw();if(a&&!a.hidden&&y<innerHeight&&scrollY>200)scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'})}
+
+$('#level').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({level:+v})};
+$('#kind').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({kinds:flip(F.kinds,[v])})};
+$('#topic').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({topics:flip(F.topics,v==='a11y'?ACCESSIBILITY:[v])})};
+$('#boards').onclick=e=>{const id=e.target.closest('[data-hide]')?.dataset.hide;if(id)set({hide:[...F.hide,id]})};
+$('#reset').onclick=$('#none-reset').onclick=()=>set({...fresh(),level:1});
+$('#back').onclick=()=>set({hide:[]});
+$('#copy').onclick=async e=>{const t='Hide these notes: '+marks.filter(m=>F.hide.includes(m.id)).map(m=>m.key).join(', ');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch{e.target.textContent=t}};
+$('#jump').onclick=()=>{$('#filters').scrollIntoView();$('#level button').focus({preventScroll:true})};
+draw();
+const seen=new IntersectionObserver(([e])=>$('#jump').hidden=e.isIntersecting);seen.observe($('#filters'));
+let was=innerWidth;const ro=new ResizeObserver(()=>{const w=$('main').clientWidth;if(w!==was){was=w;draw()}});ro.observe($('main'));
+document.fonts?.ready.then(draw);
+if(location.hash)$(CSS.supports('selector(#a)')?'#'+CSS.escape(location.hash.slice(1)):'body')?.scrollIntoView();
+}
+</script>
+</body></html>

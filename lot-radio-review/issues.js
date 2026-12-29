@@ -1,0 +1,168 @@
+// Every note on the page. Edit here: the drawings, filters and counts all follow.
+// [number, kind, side, topic, level, note, fix, Apple page, targets]
+//   kind   bug | apple | idea | good        side  L | R (where the note sits on a wide screen)
+//   level  3 matters most, 2 worth doing, 1 nit-pick or repeat (0 for good)
+//   target [x, y, width, height, shape] in points on a 420 x 912 screen
+const TOPICS = {
+  vo: 'VoiceOver', con: 'Contrast', tap: 'Button size', play: 'Player', find: 'Finding a set',
+  nav: 'Getting around', look: 'Layout', words: 'Names and wording', acct: 'Saving and login',
+};
+const ACCESSIBILITY = ['vo', 'con'];
+const HIG = 'https://developer.apple.com/design/human-interface-guidelines/';
+
+const SECTIONS = [
+  { id: 'every', title: 'On every screen', lead: 'The bottom bars are on almost every screen, so each fix here improves the whole app.', boards: [
+    { id: '00', title: 'The bottom bars', img: '00-every-screen', alt: 'Close-up of the mini player and the tab bar', crop: true, marks: [
+      [1, 'apple', 'L', 'tap', 3, 'Bottom 34 pt belongs to the home bar. The icons sit half in it.', "Move the buttons above that zone. Let only the background reach the edge, as the app's login sheet does.", 'layout', [[0, 878, 420, 34, 'hatch']]],
+      [2, 'apple', 'R', 'nav', 3, 'No words under the icons. Apple asks for labels.', 'Add Live, Index, Saved and Search under the icons.', 'tab-bars', [[137, 860, 40, 38]]],
+      [3, 'apple', 'R', 'con', 2, 'Grey icons: 2.9 to 1. Even the loosest standard asks for 3.', 'Use a darker grey.', 'accessibility', [[347, 860, 40, 38]]],
+      [4, 'bug', 'L', 'vo', 2, 'VoiceOver counts 5 tabs. There are 4.', 'Take the hidden fifth tab out of the count.', '', [[32, 860, 40, 38]]],
+      [5, 'apple', 'L', 'vo', 3, 'Pause and Share have no name for VoiceOver.', 'Name them. Pause is the main button in a radio app.', 'voiceover', [[163, 804, 38, 40], [383, 804, 34, 40]]],
+      [6, 'idea', 'R', 'play', 2, 'Already live. Is LIVE a button or a label?', 'Make it a plain label when live, and a button only when it says BACK TO LIVE.', '', [[272, 814, 38, 20]]],
+    ] },
+  ] },
+  { id: 'live', title: 'Live', lead: 'The picture is right, but the space under it is not doing any work.', boards: [
+    { id: '01', title: 'Live', img: '01-live', alt: 'Live screen with the studio picture and today\'s lineup', marks: [
+      [1, 'idea', 'L', 'tap', 2, 'The main button is only 40 pt wide, with hairline bars.', "Make Play and Pause the biggest control in the bar. Apple's default size is 44 pt.", 'accessibility', [[0, 802, 40, 44]]],
+      [2, 'idea', 'R', 'look', 1, 'Reads "Today\'s 12.28.2026 ... Lineup". Keep the two words together.', "Put TODAY'S LINEUP on one line and the date under it.", '', [[4, 352, 204, 42], [292, 352, 122, 42]]],
+      [3, 'idea', 'L', 'look', 3, 'Dead space! Show tomorrow, or the latest sets to replay.', 'One entry fills the whole day here, so nearly half the screen is empty. Staff picks would fit too.', '', [[30, 535, 360, 190, 'scribble']]],
+      [4, 'idea', 'R', 'words', 2, 'Picture says RESTREAM, player says LIVE. Which is it?', 'Say the same thing in both places.', '', [[4, 100, 412, 16], [190, 812, 46, 24]]],
+      [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'Show both. We did not tap the video to see if that brings them up.', 'airplay', [[330, 290, 80, 44]]],
+      [6, 'good', 'L', 'look', 0, "Big live picture first. That's what people came for.", '', '', [[60, 130, 300, 190]]],
+    ] },
+  ] },
+  { id: 'browse', title: 'Browse, filter and search', lead: 'The archive holds more than 4,000 sets, and fewer than four fit on a screen.', boards: [
+    { id: '02', title: 'Index, list', img: '02-index-list', alt: 'Index as a list of sets', marks: [
+      [1, 'apple', 'L', 'tap', 3, "Only 24 pt tall. Apple's minimum is 28, its default 44.", 'Make the touch areas of Filter and Staff Choice 44 pt tall. The look can stay.', 'accessibility', [[8, 110, 202, 32]]],
+      [2, 'idea', 'R', 'tap', 1, "32 pt: over Apple's minimum, under its default. And 0 pt apart.", 'Use one switch button, or two of 44 pt.', 'accessibility', [[344, 108, 66, 36]]],
+      [3, 'bug', 'R', 'words', 3, "It's SAZÓN. The accent is cut off.", 'Give capital letters more line height. The same thing happens to León, Pérez and Âme.', '', [[62, 392, 46, 20]]],
+      [4, 'idea', 'L', 'look', 2, "Same place on nearly every row. Only show it when it's somewhere else.", '3,983 of 4,166 sets were played at The Lot Radio, NYC.', '', [[8, 334, 136, 16], [8, 467, 136, 16], [8, 600, 136, 16]]],
+      [5, 'apple', 'R', 'vo', 2, "VoiceOver can't reach this heart by itself.", 'Make it a button of its own, named "Save" plus the set.', 'voiceover', [[378, 339, 30, 28]]],
+      [6, 'idea', 'R', 'look', 2, 'Fewer than 4 sets fit on a screen. The list has 4,166.', 'Each row is 133 pt tall. Put the date and genres on one line.', '', [[404, 520, 12, 130, 'bracket']]],
+      [7, 'good', 'L', 'play', 0, 'Play straight from the list. 52 pt, easy to hit.', '', '', [[0, 253, 52, 52]]],
+    ] },
+    { id: '03', title: 'Index, grid', img: '03-index-grid', alt: 'Index as large cards with photos', marks: [
+      [1, 'apple', 'R', 'con', 3, 'Too pale: 2.4 to 1. Apple asks for 4.5 to 1.', 'Pick one darker grey and use it on every screen.', 'accessibility', [[210, 277, 126, 16]]],
+      [2, 'idea', 'L', 'look', 2, 'Empty gap on every card.', 'Close the 90 pt of empty space above PLAY.', '', [[30, 310, 330, 76, 'scribble']]],
+      [3, 'idea', 'R', 'look', 2, 'The icon promises a grid. You get one card per row.', 'Show two cards per row.', '', [[376, 110, 32, 32]]],
+      [4, 'apple', 'R', 'tap', 3, "24 x 24 pt heart. Below Apple's 28 pt minimum.", 'Keep the drawing, but make the touch area 44 x 44 pt on every screen.', 'accessibility', [[370, 400, 28, 28]]],
+      [5, 'good', 'L', 'play', 0, "You can't miss this PLAY button.", '', '', [[16, 396, 348, 36]]],
+      [6, 'good', 'R', 'look', 0, 'The photos sell the set.', '', '', [[90, 470, 240, 170]]],
+    ] },
+    { id: '04', title: 'Index, Staff Choice', img: '04-index-staff-choice', alt: 'Index with Staff Choice turned on', marks: [
+      [1, 'apple', 'L', 'vo', 2, 'On or off, VoiceOver gets the same words. No "selected".', 'Mark the button as selected when it is on.', 'voiceover', [[88, 112, 122, 28]]],
+      [2, 'idea', 'L', 'words', 1, "Still says INDEX. Say STAFF CHOICE, so people know what they're looking at.", 'Change the heading with the filter.', '', [[12, 164, 188, 72]]],
+      [3, 'idea', 'R', 'look', 1, 'Same name twice. Skip the artist line when it matches.', 'It happens when the show is named after the artist.', '', [[62, 262, 86, 32], [62, 395, 70, 32]]],
+      [4, 'bug', 'L', 'words', 1, 'NICK LEÓN lost his accent.', 'Same fix as screen 2.', '', [[62, 396, 68, 14]]],
+      [5, 'good', 'R', 'find', 0, '437 hand-picked sets. Worth its own spot on the Live screen!', '', '', [[326, 221, 86, 20]]],
+    ] },
+    { id: '05', title: 'Filter, shows', img: '05-filter-shows', alt: 'Filter sheet listing shows', marks: [
+      [1, 'apple', 'L', 'tap', 2, "Targets measure 12 pt tall. Apple's minimum is 28.", 'Make SHOWS, ARTISTS, GENRES and LOCATIONS 44 pt tall.', 'accessibility', [[8, 192, 250, 24]]],
+      [2, 'apple', 'R', 'nav', 2, 'No Close or Cancel to be seen. How do I get out?', 'Add a Close button. We did not try swiping down.', 'sheets', [[340, 184, 72, 34]]],
+      [3, 'apple', 'L', 'tap', 1, '8 pt between buttons. Apple suggests about 12.', 'Add space, or use a plain list.', 'accessibility', [[12, 267, 157, 28], [12, 303, 145, 28]]],
+      [4, 'idea', 'R', 'find', 2, 'Biggest first, so finding a name is a hunt. Add A to Z.', 'Offer both orders.', '', [[180, 440, 220, 150]]],
+      [5, 'idea', 'R', 'find', 1, 'Doesn\'t say what you\'ll get. "SHOW 58 SETS" would.', 'Put the count on the Apply button.', '', [[215, 832, 193, 34]]],
+    ] },
+    { id: '06', title: 'Filter, artists', img: '06-filter-artists', alt: 'Filter sheet listing artists', marks: [
+      [1, 'bug', 'R', 'words', 1, 'PÉREZ, with the accent sliced off.', 'Same fix as screen 2.', '', [[231, 447, 131, 28]]],
+      [2, 'apple', 'L', 'con', 1, 'Hint text too pale: 2.9 to 1.', 'Same darker grey as screen 3.', 'accessibility', [[13, 230, 200, 28]]],
+      [3, 'idea', 'L', 'find', 1, 'Names in ragged rows are hard to scan. Use a plain A to Z list.', 'One name per line.', '', [[8, 480, 300, 170]]],
+      [4, 'idea', 'R', 'find', 2, 'FALTYDL is an artist here and a show next door. Which one do I tap?', 'Give each name one page with everything on it.', '', [[251, 663, 98, 28]]],
+      [5, 'idea', 'R', 'tap', 1, 'The search box is only 28 pt tall.', "That is Apple's minimum. 44 pt is easier to hit.", 'accessibility', [[225, 230, 182, 28]]],
+    ] },
+    { id: '07', title: 'Filter, genres', img: '07-filter-genres', alt: 'Filter sheet listing genres with counts', marks: [
+      [1, 'bug', 'R', 'words', 3, 'Says 429. Tap it and you get 443.', 'Count the sets the same way in the filter and in the results.', '', [[223, 267, 104, 28]]],
+      [2, 'idea', 'L', 'find', 2, 'Electronica, electronic, experimental, experimental electronic. Merge or explain.', 'They are four separate genres today.', '', [[12, 303, 131, 28], [151, 303, 210, 28], [12, 411, 137, 28], [250, 411, 124, 28]]],
+      [3, 'good', 'R', 'find', 0, "Counts on every button: you know what's worth tapping.", '', '', [[300, 339, 90, 28]]],
+    ] },
+    { id: '08', title: 'Filter, locations', img: '08-filter-locations', alt: 'Filter sheet listing six locations', marks: [
+      [1, 'idea', 'L', 'find', 2, '3,983 of 4,166 sets are from one place. The other five are the story: call it ON THE ROAD.', 'Turn the other five into a collection.', '', [[12, 267, 182, 28]]],
+      [2, 'idea', 'L', 'words', 1, 'A raw mailing address. Just "RUKA, FINLAND".', 'It now reads "Ruka, 93830 Ruka, Finland".', '', [[12, 339, 216, 28]]],
+      [3, 'idea', 'R', 'find', 1, "Six places don't need a search box.", 'Leave it out here.', '', [[13, 230, 394, 28]]],
+    ] },
+    { id: '15', title: 'Index, filtered', img: '15-index-filtered', alt: 'Index with one genre filter on', marks: [
+      [1, 'idea', 'L', 'find', 2, 'Which filter? Show "AMBIENT x" so one tap removes it.', 'FILTERS (1) does not say which one is on.', '', [[8, 112, 116, 28]]],
+      [2, 'bug', 'R', 'words', 1, '443 here. The filter button said 429.', 'Same fix as screen 7.', '', [[326, 221, 86, 20]]],
+      [3, 'idea', 'R', 'find', 1, 'Nothing marks why these match. Highlight AMBIENT.', 'Highlight the matching genre in each row.', '', [[36, 353, 62, 18], [256, 486, 52, 18], [8, 619, 54, 18]]],
+    ] },
+    { id: '13', title: 'Search', img: '13-search', alt: 'Empty search page with the keyboard open', marks: [
+      [1, 'idea', 'R', 'find', 3, 'Blank on a first visit. Offer genres, shows and staff picks.', 'Recent searches do appear later. Apple suggests offering ideas before people type.', 'searching', [[40, 230, 340, 250, 'scribble']]],
+      [2, 'idea', 'L', 'words', 1, "Sessions? It's episodes and shows elsewhere. Pick one word.", 'Use the same word on every screen.', '', [[136, 120, 156, 40]]],
+      [3, 'good', 'L', 'find', 0, 'Keyboard is up right away, with a real Search key.', '', '', [[316, 785, 98, 46]]],
+    ] },
+    { id: '14', title: 'Search results', img: '14-search-results', alt: 'Search results for Disco as a list', marks: [
+      [1, 'apple', 'R', 'tap', 1, '28 pt, and 8 pt from the next button. Easy to hit the wrong one.', 'Give Clear 44 pt and more space.', 'accessibility', [[306, 124, 104, 36]]],
+      [2, 'idea', 'L', 'find', 2, 'November, January, March, October. Sorted by what? Let me choose.', 'Say how results are sorted, and offer newest first.', '', [[8, 290, 78, 16], [8, 423, 78, 16], [8, 556, 78, 16], [8, 689, 78, 16]]],
+      [3, 'idea', 'R', 'find', 2, '611 results and no way to narrow them. Split: shows, artists, genres.', 'The genre filter for Disco gives 271.', 'search-fields', [[326, 197, 86, 20]]],
+      [4, 'idea', 'R', 'look', 2, 'The part that tells these sets apart is cut off.', 'Let titles use two lines.', '', [[290, 378, 118, 18]]],
+    ] },
+    { id: '16', title: 'Search results, grid', img: '16-search-results-grid', alt: 'Search results for Disco as large cards', marks: [
+      [1, 'bug', 'R', 'look', 1, 'Text runs into the cut corner.', 'Stop the genres before the corner.', '', [[354, 252, 52, 18]]],
+      [2, 'apple', 'R', 'con', 1, 'Same pale grey: 2.4 to 1.', 'Same darker grey as screen 3.', 'accessibility', [[212, 266, 120, 14]]],
+      [3, 'idea', 'L', 'look', 1, 'Empty gap again. One set fills the screen.', 'Same fix as screen 3.', '', [[30, 285, 340, 80, 'scribble']]],
+      [4, 'good', 'L', 'look', 0, 'The guests are the show. Keep the photos big.', '', '', [[110, 440, 240, 190]]],
+    ] },
+  ] },
+  { id: 'player', title: 'Episode and player', lead: 'The tracklist with times is the best thing in the app. Build the player around it: jump to a track, skip ahead, see where you are.', boards: [
+    { id: '09', title: 'Episode', img: '09-episode', alt: 'Episode page with photo, title and tracklist', marks: [
+      [1, 'apple', 'R', 'tap', 1, "24 x 24 pt heart in the corner. Below Apple's 28 pt minimum.", 'Same fix as screen 3.', 'accessibility', [[386, 75, 28, 28]]],
+      [2, 'idea', 'L', 'look', 1, 'Title twice on one screen.', 'Show it in the top bar only after the big one scrolls away.', '', [[72, 80, 276, 18], [8, 354, 360, 70]]],
+      [3, 'bug', 'R', 'look', 1, 'Divider glued to the word before it.', 'Add the missing space.', '', [[200, 437, 34, 20]]],
+      [4, 'apple', 'R', 'con', 1, 'Artist names too pale: 2.4 to 1. Apple asks for 4.5.', 'Same darker grey as screen 3.', 'accessibility', [[70, 647, 90, 14], [70, 705, 36, 14]]],
+      [5, 'idea', 'R', 'nav', 2, 'Share what? This set, or the live show in the bar?', 'Put a Share button for the set next to the heart. We did not tap this one.', '', [[380, 802, 40, 44]]],
+      [6, 'idea', 'L', 'nav', 2, 'No tab lit up. Where am I?', 'Keep the tab lit that you came from.', '', [[14, 858, 392, 42]]],
+      [7, 'good', 'L', 'play', 0, 'The whole picture is a Play button.', '', '', [[188, 204, 44, 44]]],
+    ] },
+    { id: '10', title: 'Episode, tracklist', img: '10-episode-tracklist', alt: 'Episode page scrolled down the tracklist', marks: [
+      [1, 'good', 'L', 'play', 0, 'A time for every track. This is gold.', '', '', [[6, 370, 50, 250]]],
+      [2, 'idea', 'L', 'play', 3, 'Nothing says "tap to jump here". Make the time look like a button.', 'Highlight the track that is playing too. We did not test whether a tap already jumps.', '', [[6, 605, 56, 18]]],
+      [3, 'bug', 'R', 'words', 1, "It's ÂME. The accent is gone.", 'Same fix as screen 2.', '', [[68, 686, 36, 16]]],
+      [4, 'idea', 'R', 'look', 2, 'The picture stays put and takes a third of the space for tracks.', 'Shrink it as you scroll.', '', [[60, 120, 300, 200]]],
+      [5, 'apple', 'R', 'con', 1, 'Artist names too pale here too.', 'Same darker grey as screen 3.', 'accessibility', [[70, 385, 84, 14]]],
+    ] },
+    { id: '17', title: 'Episode, end of the list', img: '17-episode-tracklist-end', alt: 'The last tracks of an episode', marks: [
+      [1, 'idea', 'R', 'find', 2, 'The end. Offer the next thing: more from this show, more SOUL.', 'The page just stops after the last track.', '', [[60, 730, 300, 20, 'scribble']]],
+      [2, 'idea', 'L', 'play', 2, 'Found a track you love? Let me open it in a music app or copy its name.', 'We saw no way to take a track with you.', '', [[68, 684, 116, 32]]],
+      [3, 'apple', 'R', 'tap', 1, 'Same small heart on every row.', 'Same fix as screen 3.', 'accessibility', [[386, 374, 28, 28], [386, 432, 28, 28], [386, 490, 28, 28]]],
+      [4, 'apple', 'R', 'vo', 1, "VoiceOver can't reach the hearts by themselves.", 'Same fix as screen 2.', 'voiceover', [[386, 559, 28, 28]]],
+    ] },
+    { id: '18', title: 'Playing a set', img: '18-episode-playing', alt: 'Episode page while a set plays', marks: [
+      [1, 'idea', 'L', 'play', 3, 'Is this the seek bar? 21 seconds in, all you see is a thin purple edge.', 'Add a visible seek bar with a handle.', '', [[0, 758, 24, 44]]],
+      [2, 'idea', 'L', 'play', 2, 'Sizes are upside down. PAUSE is 40 pt wide, LEAVING is 340.', 'Make Pause big and BACK TO LIVE small.', '', [[0, 802, 40, 44], [130, 808, 160, 32]]],
+      [3, 'idea', 'R', 'play', 3, 'Nearly two hours, and no way to skip. Add -15, +30, next track.', 'The track times are already there, so next track should be easy to offer.', '', [[304, 768, 108, 24]]],
+      [4, 'idea', 'R', 'play', 1, 'Name cut off. Scroll it, or give it two lines.', '', '', [[236, 770, 60, 20]]],
+      [5, 'idea', 'R', 'play', 1, 'No visible full-screen or AirPlay button.', 'Same fix as screen 1.', 'playing-video', [[330, 290, 80, 44]]],
+    ] },
+    { id: '19', title: 'Paused', img: '19-episode-paused', alt: 'Episode page with the set paused', marks: [
+      [1, 'bug', 'R', 'play', 3, "Apple's text scanner pops up over your video. One setting turns it off.", 'Turn off allowsVideoFrameAnalysis on the video view.', '', [[375, 299, 40, 40]]],
+      [2, 'idea', 'L', 'play', 2, 'The big Play button is gone. Only the tiny one at the bottom is left.', 'Show the big one whenever the set is paused.', '', [[180, 196, 60, 60, 'dash'], [0, 802, 40, 44]]],
+    ] },
+  ] },
+  { id: 'saved', title: 'Saved and log in', lead: 'The Saved tab asks for an account before it gives anything back.', boards: [
+    { id: '11', title: 'Saved', img: '11-saved-login-required', alt: 'Login sheet over the Index after tapping Saved', marks: [
+      [1, 'apple', 'L', 'acct', 3, 'A login wall. Save on the phone first, then offer an account to sync.', 'Apple says to ask for an account only if the core of the app needs one.', 'managing-accounts', [[12, 548, 132, 20]]],
+      [2, 'apple', 'R', 'acct', 2, "Doesn't say what an account gives you. Apple asks you to.", 'Say it: keep your sets on every device.', 'managing-accounts', [[8, 686, 330, 34]]],
+      [3, 'idea', 'L', 'words', 1, 'The tab says SAVED, this says SELECTION. Pick one word.', 'Use SAVED in both.', '', [[8, 644, 180, 34]]],
+      [4, 'idea', 'R', 'nav', 2, "I tapped Saved, but I'm still on Index.", 'Open a Saved page and explain it there.', '', [[12, 166, 200, 74]]],
+      [5, 'good', 'R', 'tap', 0, '44 pt buttons, clear of the home bar. Do this everywhere!', '', '', [[12, 766, 396, 96]]],
+    ] },
+    { id: '12', title: 'Log in', img: '12-login-permission', alt: 'iOS question shown before login', marks: [
+      [1, 'idea', 'L', 'words', 1, 'The app\'s internal name. Should be "The Lot Radio".', 'iOS shows "TheLotRadio" here.', '', [[78, 386, 114, 24]]],
+      [2, 'idea', 'R', 'acct', 2, 'iOS asks this because login is a web page. Sign in with Apple inside the app skips it.', 'Offer it next to the web login.', 'managing-accounts', [[78, 460, 242, 38]]],
+    ] },
+  ] },
+];
+
+// The short list at the top. A row shows while any of its notes ("screen.number") passes the filters.
+const FIRST = [
+  ['Lift the tab bar out of the home bar zone, and add words under the icons', 'It is on every screen, and swiping home starts in the same place.', 'Small', ['00.1', '00.2']],
+  ['Add a real seek bar, skip buttons and next track', 'The set we played runs nearly two hours, and its progress is almost invisible.', 'Medium', ['18.1', '18.3', '10.2']],
+  ['Make the touch areas of hearts, Filter and Staff Choice bigger', "They measure 24 pt. Apple's minimum is 28 and its default is 44.", 'Small', ['03.4', '02.1']],
+  ['Give Play, Pause and Share a spoken name', 'VoiceOver gets no name for the main button in a radio app.', 'Small', ['00.5']],
+  ['Stop cutting the accents off names', 'Sazón, León, Pérez and Âme are shown misspelled.', 'Small', ['02.3']],
+  ['Let people save without an account', 'Saved is a login wall on the first tap.', 'Large', ['11.1']],
+  ['Make the pale grey text darker', 'It measures 2.4 to 1. Apple asks for 4.5 to 1.', 'Small', ['03.1']],
+  ['Correct the filter counts', 'Ambient says 429 and gives 443.', 'Small', ['07.1']],
+  ['Turn off the text scanner on paused video', 'An Apple button covers the picture.', 'Small', ['19.1']],
+  ['Fill the empty Search and Live screens', 'Both have room to lead people to a set.', 'Medium', ['13.1', '01.3']],
+];
