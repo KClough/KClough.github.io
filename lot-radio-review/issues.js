@@ -10,10 +10,10 @@ const TOPICS = {
 };
 const PLACES = { app: 'iPhone app', ipad: 'iPad app', android: 'Android app', web: 'Website' };
 // iPhone notes that were seen on the iPad too
-const ALSO_IPAD = ('00.2 00.3 00.4 00.5 00.6 01.1 01.2 01.3 01.5 01.6 02.1 02.2 02.3 02.4 02.5 02.7 03.1 03.2 03.4 03.5 03.6 05.1 05.2 05.3 05.4 05.5 06.1 06.2 06.3 06.4 06.5 07.3 '
+const ALSO_IPAD = ('00.2 00.3 00.4 00.5 00.6 01.1 01.2 01.5 01.6 02.1 02.2 02.3 02.4 02.5 02.7 03.1 03.2 03.4 03.5 03.6 05.1 05.2 05.3 05.4 05.5 06.1 06.2 06.3 06.4 06.5 07.3 '
   + '08.1 08.2 08.3 09.1 09.2 09.3 09.4 09.5 09.6 09.7 10.1 10.2 10.3 10.4 10.5 11.1 11.2 11.3 11.4 11.5 13.1 13.2 13.3 14.1 14.2 14.3 15.1 17.1 17.3 17.4 18.2 18.3 18.5 19.1 19.2').split(' ');
 // ... and in the Android app
-const ALSO_ANDROID = ('00.2 00.5 00.6 01.1 01.2 01.3 02.1 02.2 02.4 02.6 02.7 03.2 03.3 03.4 03.5 03.6 04.2 04.3 04.5 05.4 05.5 06.4 '
+const ALSO_ANDROID = ('00.2 00.5 00.6 01.1 01.2 02.1 02.2 02.4 02.6 02.7 03.2 03.3 03.4 03.5 03.6 04.2 04.3 04.5 05.4 05.5 06.4 '
   + '09.2 09.5 09.6 09.7 10.1 10.2 10.4 11.1 11.3 11.4 11.5 13.1 13.2 13.3 14.2 14.3 14.4 15.1 15.2 18.2 18.3 18.4').split(' ');
 const ACCESSIBILITY = ['vo', 'con'];
 const HIG = 'https://developer.apple.com/design/human-interface-guidelines/';
@@ -29,11 +29,10 @@ const SECTIONS = [
       [6, 'idea', 'R', 'play', 2, 'When you are already live, LIVE should look like a label, not a button.', 'Keep the button for when it says BACK TO LIVE.', '', [[272, 814, 38, 20]]],
     ] },
   ] },
-  { id: 'live', title: 'Live', lead: 'The picture is right, but the space under it is not doing any work.', boards: [
+  { id: 'live', title: 'Live', lead: 'The big picture is right. The controls around it should be bigger and easier to find.', boards: [
     { id: '01', title: 'Live', img: '01-live', alt: 'Live screen with the studio picture and today\'s lineup', marks: [
       [1, 'idea', 'L', 'tap', 2, 'The main button is only 40 pt wide, with hairline bars.', "Make Play and Pause the biggest control in the bar. Apple's default size is 44 pt.", 'accessibility', [[0, 802, 40, 44]]],
       [2, 'idea', 'R', 'look', 1, 'Reads "Today\'s 12.28.2026 ... Lineup". Keep the two words together.', "Put TODAY'S LINEUP on one line and the date under it.", '', [[4, 352, 204, 42], [292, 352, 122, 42]]],
-      [3, 'idea', 'L', 'look', 3, 'Dead space! Show tomorrow, or the latest sets to replay.', 'One entry fills the whole day here, so nearly half the screen is empty. Staff picks would fit too.', '', [[30, 535, 360, 190, 'scribble']]],
       [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'On the iPad, AirPlay shows up when you tap the picture, and full screen when you turn it sideways. Keep both in view.', 'airplay', [[330, 290, 80, 44]]],
       [6, 'good', 'L', 'look', 0, "Big live picture first. That's what people came for.", '', '', [[60, 130, 300, 190]]],
     ] },
@@ -232,7 +231,7 @@ const SECTIONS = [
       [2, 'good', 'L', 'look', 0, 'You can pause the banner or close it. It stands still for people who ask for less motion.', '', '', [[300, 1, 196, 20]]],
     ] },
     { id: '36', title: 'Calendar', img: '36-web-calendar', alt: 'After midnight, the calendar says today is December 28 and the home page says December 29. Below, the lineup for Saturday', crop: { w: 1020, h: 630, unit: 1020, top: 0 }, where: ['web'], marks: [
-      [1, 'bug', 'L', 'data', 2, 'Half past midnight, and TODAY is still yesterday.', 'The home page has it right. The calendar is a stored copy from before midnight. Work out the date when the page opens.', '', [[4, 102, 498, 64], [886, 24, 134, 38]]],
+      [1, 'bug', 'L', 'data', 2, 'Half past midnight, and TODAY is still yesterday.', 'The home page has it right. The calendar is a stored copy from before midnight. Work out the date when the page opens. This might be due to the holiday schedule.', '', [[4, 102, 498, 64], [886, 24, 134, 38]]],
       [2, 'idea', 'L', 'words', 3, 'These are New York times, and the page does not say so.', 'A listener in Paris or Tokyo sees the same 10AM. Write NEW YORK TIME, or show their own time next to it.', '', [[2, 418, 80, 206]]],
       [3, 'good', 'L', 'find', 0, 'A whole week ahead, with the genres.', '', '', [[4, 322, 500, 66]]],
     ] },
@@ -269,9 +268,6 @@ const SECTIONS = [
       [3, 'idea', 'L', 'play', 2, 'A page for every track, with a copy button and every set that played it.', 'This does what we ask for on screen 17, and more.', '', [[518, 48, 240, 78]]],
       [4, 'idea', 'L', 'tap', 2, 'The names are 12 pixels tall and about 22 apart. Easy to open the wrong artist.', 'The common web standard (WCAG 2.2) asks for 24. Make each name a taller row.', '', [[778, 164, 119, 200]], ['web']],
     ] },
-    { id: '43', title: 'Shop', img: '43-web-shop', alt: 'The shop page: store is closed for the season, and below it Opening soon', crop: { w: 1020, h: 375, unit: 1020, top: 0 }, where: ['web'], marks: [
-      [1, 'bug', 'L', 'words', 1, '"Opening soon" and "when we launch", right under "closed for the season".', "It is Shopify's standard text. Change it to match the line above.", '', [[326, 12, 368, 46], [374, 212, 272, 80]]],
-    ] },
   ] },
 ];
 
@@ -296,7 +292,7 @@ const FIRST = [
   ['Let the filter find every artist, and count right', 'It only knows 100 names, and Ambient says 429 but gives 443.', 'Medium', ['24.1', '07.1']],
   ['Turn off the text scanner on paused video', 'An Apple button covers the picture.', 'Small', ['19.1']],
   ['Show more than one set at a time on the iPad', 'Its list and grid are the phone ones, stretched.', 'Medium', ['31.2', '31.1']],
-  ['Fill the empty Search and Live screens', 'Both have room to lead people to a set.', 'Medium', ['13.1', '01.3']],
+  ['Fill the empty Search screen', 'It is blank until you type. Offer genres, shows and staff picks.', 'Medium', ['13.1']],
   ['Let links open in the app', 'People who have the app still land on the website.', 'Medium', ['38.1']],
   ['Bring the calendar and the artist pages to the apps', 'The website has both. The apps only have today.', 'Large', ['42.1', '42.2']],
 ];
