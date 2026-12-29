@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A remote that knows what the amplifier is doing | Kevin Clough</title>
-<meta name="description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.">
+<meta name="description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own, with MilkDrop visuals that follow the music.">
 <meta property="og:title" content="A remote that knows what the amplifier is doing">
-<meta property="og:description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.">
+<meta property="og:description" content="NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own, with MilkDrop visuals that follow the music.">
 <meta property="og:image" content="https://kclough.github.io/img/nad-remote.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <header class="title">
     <p><time datetime="2026-12-28">December 28, 2026</time> <a href="/platform/home-audio/">Home audio</a></p>
     <h1>A remote that knows what the amplifier is doing</h1>
-    <p class="lede">NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own.</p>
+    <p class="lede">NAD dropped the iPhone app for my amplifier and wouldn&#39;t share the source, so I made my own, with MilkDrop visuals that follow the music.</p>
   </header>
   <dl class="facts">
     <div><dt>State</dt><dd>In use at home, code not public</dd></div>
@@ -53,7 +53,11 @@
 <p>So the app holds no list of its own. It shows only the inputs I've enabled, under the names set on the amplifier. The Pi passes every change on to all the open remotes, and a button press only counts as done once the amplifier has confirmed it.</p>
 <p>The Pi also refuses to go above -10 dB, so holding the volume button too long can't get out of hand.</p>
 <h2>Visuals</h2>
-<p>The button with the sound waves opens MilkDrop visuals, drawn by <a href="https://github.com/jberg/butterchurn">Butterchurn</a>. They follow the music through the phone's microphone, so they work with a record as well as a stream. They can also run dimmed behind the controls. The Pi picks the preset, so that every remote shows the same one.</p>
+<p>The button with the sound waves opens MilkDrop visuals, drawn by <a href="https://github.com/jberg/butterchurn">Butterchurn</a>. They follow the music through the phone's microphone, so they work with a record as well as a stream.</p>
+<figure><img src="/img/nad-remote-visuals.jpg" alt="Two phone screens side by side. The left one is filled by a green and yellow spiral on blue and pink. The right one shows the remote's controls over a dimmed version of the spiral." loading="lazy"><figcaption>The same preset full screen and dimmed behind the controls. Both are from a test run with a simulated amplifier and a made-up tune.</figcaption></figure>
+<p>A microphone across the room doesn't hear much, so the app brings the sound up to an even level before drawing it. It does that slowly, so the beats still stand out and quiet music still moves the picture.</p>
+<p>There are 100 presets, and a new one comes on every 30 seconds. Arrows skip ahead or go back. The Pi keeps track of which one is next, so every remote shows the same preset and changes at the same time.</p>
+<p>Once the microphone is allowed, the visuals also run dimmed behind the controls whenever the amplifier is on.</p>
 <h2>Then the power went out</h2>
 <p>This morning we had a power cut, and the Pi restarted twice. When I opened the remote, it said the amplifier was on. It was actually stuck in standby.</p>
 <p>The Pi had come back by itself both times, and its log showed the amplifier answering for almost two hours afterwards. Then I pressed power off, and the replies stopped. The Pi was still sending, but not one byte came back. Reopening the port, resetting the USB adapter and sending a serial break all changed nothing.</p>
