@@ -8,8 +8,11 @@ const TOPICS = {
   vo: 'VoiceOver', con: 'Contrast', tap: 'Button size', play: 'Player', find: 'Finding a set',
   nav: 'Getting around', look: 'Layout', words: 'Names and wording', acct: 'Saving and login', data: 'Data',
 };
-const PLACES = { app: 'iPhone app', android: 'Android app', web: 'Website' };
-// iPhone notes that were seen in the Android app too
+const PLACES = { app: 'iPhone app', ipad: 'iPad app', android: 'Android app', web: 'Website' };
+// iPhone notes that were seen on the iPad too
+const ALSO_IPAD = ('00.2 00.3 00.4 00.5 00.6 01.1 01.2 01.3 01.5 01.6 02.1 02.2 02.3 02.4 02.5 02.7 03.1 03.2 03.4 03.5 03.6 05.1 05.2 05.3 05.4 05.5 06.1 06.2 06.3 06.4 06.5 07.3 '
+  + '08.1 08.2 08.3 09.1 09.2 09.3 09.4 09.5 09.6 09.7 10.1 10.2 10.3 10.4 10.5 11.1 11.2 11.3 11.4 11.5 13.1 13.2 13.3 14.1 14.2 14.3 15.1 17.1 17.3 17.4 18.2 18.3 18.5 19.1 19.2').split(' ');
+// ... and in the Android app
 const ALSO_ANDROID = ('00.2 00.5 00.6 01.1 01.2 01.3 02.1 02.2 02.4 02.6 02.7 03.2 03.3 03.4 03.5 03.6 04.2 04.3 04.5 05.4 05.5 06.4 '
   + '09.2 09.5 09.6 09.7 10.1 10.2 10.4 11.1 11.3 11.4 11.5 13.1 13.2 13.3 14.2 14.3 14.4 15.1 15.2 18.2 18.3 18.4').split(' ');
 const ACCESSIBILITY = ['vo', 'con'];
@@ -31,7 +34,7 @@ const SECTIONS = [
       [1, 'idea', 'L', 'tap', 2, 'The main button is only 40 pt wide, with hairline bars.', "Make Play and Pause the biggest control in the bar. Apple's default size is 44 pt.", 'accessibility', [[0, 802, 40, 44]]],
       [2, 'idea', 'R', 'look', 1, 'Reads "Today\'s 12.28.2026 ... Lineup". Keep the two words together.', "Put TODAY'S LINEUP on one line and the date under it.", '', [[4, 352, 204, 42], [292, 352, 122, 42]]],
       [3, 'idea', 'L', 'look', 3, 'Dead space! Show tomorrow, or the latest sets to replay.', 'One entry fills the whole day here, so nearly half the screen is empty. Staff picks would fit too.', '', [[30, 535, 360, 190, 'scribble']]],
-      [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'Keep both in view.', 'airplay', [[330, 290, 80, 44]]],
+      [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'On the iPad, AirPlay shows up when you tap the picture, and full screen when you turn it sideways. Keep both in view.', 'airplay', [[330, 290, 80, 44]]],
       [6, 'good', 'L', 'look', 0, "Big live picture first. That's what people came for.", '', '', [[60, 130, 300, 190]]],
     ] },
   ] },
@@ -118,7 +121,7 @@ const SECTIONS = [
     ] },
     { id: '10', title: 'Episode, tracklist', img: '10-episode-tracklist', alt: 'Episode page scrolled down the tracklist', marks: [
       [1, 'good', 'L', 'play', 0, 'A time for every track. This is gold.', '', '', [[6, 370, 50, 250]]],
-      [2, 'idea', 'L', 'play', 3, 'Nothing says "tap to jump here". Make the time look like a button.', 'On Android a tap already works, and the playing track lights up.', '', [[6, 605, 56, 18]]],
+      [2, 'idea', 'L', 'play', 3, 'Nothing says "tap to jump here". Make the time look like a button.', 'The tap already works on the iPad and Android, and the playing track lights up.', '', [[6, 605, 56, 18]]],
       [3, 'bug', 'R', 'words', 1, "It's ÂME. The accent is gone.", 'Same fix as screen 2.', '', [[68, 686, 36, 16]]],
       [4, 'idea', 'R', 'look', 2, 'The picture stays put and takes a third of the space for tracks.', 'Shrink it as you scroll.', '', [[60, 120, 300, 200]]],
       [5, 'apple', 'R', 'con', 1, 'Artist names too pale here too.', 'Same darker grey as screen 3.', 'accessibility', [[70, 385, 84, 14]]],
@@ -157,7 +160,7 @@ const SECTIONS = [
     { id: '20', title: '"See all" on an artist page', img: '20-see-all', alt: 'The See all Juan MacLean sessions link, and the empty page it opens', crop: { w: 1020, h: 612, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'data', 3, 'SEE ALL opens an empty page instead of 13 sets.', 'The name is stored with a space at the end. The browser drops it from the link, and the archive wants an exact match. The same link fails for 52 more artists. Trim names when they are saved in the CMS, and clean up the 67 artists and 3 shows that have a stray space today.', '', [[11, 160, 297, 24], [904, 475, 94, 24]]],
     ] },
-    { id: '21', title: 'Filter', img: '21-filter-zero', alt: 'The Yokubari Show picked in the filter with 17 sets, and the empty page after Apply', crop: { w: 1020, h: 576, unit: 1020, top: 0 }, where: ['android', 'web'], marks: [
+    { id: '21', title: 'Filter', img: '21-filter-zero', alt: 'The Yokubari Show picked in the filter with 17 sets, and the empty page after Apply', crop: { w: 1020, h: 576, unit: 1020, top: 0 }, where: ['ipad', 'android', 'web'], marks: [
       [1, 'bug', 'L', 'data', 3, 'The button says 17. Apply it and you get 0.', 'The filter looks for "The Yokubari show", the archive has "The Yokubari Show". Of the 200 artists and shows the filter offers first, 10 find nothing, because of a capital letter or a stray space. Honey Bun and Sorry Records are two of them. Trim the names, and ignore capital letters when matching.', '', [[563, 109, 276, 46], [904, 439, 94, 24]]],
     ] },
     { id: '22', title: 'Artists, A to Z', img: '22-artists', alt: 'The Artists page: T, U and V are empty, and names with a stray space are under the number sign', crop: { w: 1020, h: 934, unit: 1020, top: 0 }, where: ['web'], marks: [
@@ -167,26 +170,45 @@ const SECTIONS = [
     { id: '23', title: 'Track times', img: '23-track-times', alt: 'A tracklist where every time is below zero', crop: { w: 1020, h: 668, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'data', 2, 'Track times below zero.', 'Every track of this set has one. In all, 32 sets do. In 26 of them only the first track is wrong, by less than a second, and it shows as -1:-1:-1. Correct the start time of the others, and never show less than 0:00.', '', [[2, 58, 156, 596]]],
     ] },
-    { id: '24', title: 'Filter, search box', img: '24-filter-search', alt: 'The filter finds FaltyDL, but nobody called Khadija', crop: { w: 1020, h: 440, unit: 1020, top: 0 }, where: ['android', 'web'], marks: [
+    { id: '24', title: 'Filter, search box', img: '24-filter-search', alt: 'The filter finds FaltyDL, but nobody called Khadija', crop: { w: 1020, h: 440, unit: 1020, top: 0 }, where: ['ipad', 'android', 'web'], marks: [
       [1, 'bug', 'L', 'data', 3, 'Khadija has 6 sets. The filter finds nobody.', 'The box only looks through the 100 names with the most sets, out of more than 1,300 artists. FaltyDL is one of the 100. Let it search all of them.', '', [[64, 207, 84, 34]]],
+    ] },
+  ] },
+  { id: 'ipad', title: 'iPad', lead: 'It fills the screen, and held upright it works well. Sideways is where it goes wrong.', boards: [
+    { id: '29', title: 'Turned sideways', img: '29-ipad-sideways', alt: 'The Index on an upright iPad, and the same iPad turned sideways, showing only the video', crop: { w: 1020, h: 503, unit: 1020, top: 0 }, where: ['ipad'], marks: [
+      [1, 'bug', 'L', 'nav', 3, 'Turn the iPad sideways and the app is gone. Only the video is left.', 'Index, Search, Saved, the lineup and the tracks are out of reach until you turn it back, playing or paused. Open the app with the iPad already sideways, as in a stand or a keyboard case, and you never see them. Apple says people expect an app to stay familiar when they rotate it.', 'layout', [[348, 24, 668, 394]]],
+      [2, 'idea', 'L', 'look', 3, 'Sideways is the best shape for this app: video on the left, lineup or tracks on the right.', 'There is room for both, so people can browse while they watch.', '', [[800, 40, 212, 350, 'hatch']]],
+      [3, 'apple', 'L', 'play', 2, 'Nothing on this screen takes you back.', 'No close button, and swiping does nothing. Apple says to let people choose when to leave full screen. Add an X, and a full-screen button in the app.', 'going-full-screen', [[352, 28, 60, 52]]],
+      [4, 'good', 'L', 'play', 0, 'A great full-screen player. The controls fade away by themselves.', '', '', [[348, 398, 86, 30]]],
+      [5, 'good', 'L', 'nav', 0, 'Turn it back and you are on the same screen, with your search word still there.', '', '', [[4, 54, 90, 36]]],
+    ] },
+    { id: '30', title: 'Sideways, with something open', img: '30-ipad-open', alt: 'The filter lying on top of the video, and the keyboard lying on top of the video', crop: { w: 1020, h: 330, unit: 1020, top: 0 }, where: ['ipad'], marks: [
+      [1, 'bug', 'L', 'find', 2, 'The filter stays open, on top of the video.', 'Tap Apply, and the results are hidden behind the video.', '', [[252, 297, 246, 18]]],
+      [2, 'bug', 'L', 'find', 2, 'The keyboard stays too, but the word you type is behind the video.', 'Both go away once the app works sideways.', '', [[522, 26, 494, 108]]],
+    ] },
+    { id: '31', title: 'Upright', img: '31-ipad-upright', alt: 'Three iPad screens: the Index as a list, as a grid, and a set', crop: { w: 1020, h: 503, unit: 1020, top: 0 }, where: ['ipad'], marks: [
+      [1, 'idea', 'L', 'look', 2, 'The phone list, stretched. Fewer than 6 sets on a whole iPad.', 'More than half of every row is empty. Put the date and genres next to the title, or use two columns.', '', [[172, 100, 136, 326, 'hatch']]],
+      [2, 'idea', 'L', 'look', 3, 'Grid view: one set fills the iPad.', 'There is room for two or three across.', '', [[349, 98, 322, 262]]],
+      [3, 'idea', 'L', 'tap', 1, 'Text and buttons are the same size as on the phone.', 'Go up a step on the iPad.', '', [[3, 31, 94, 18]]],
+      [4, 'good', 'L', 'look', 0, 'Video, story and tracks on one page. Tap the picture for a seek bar and AirPlay.', '', '', [[692, 197, 326, 20]]],
     ] },
   ] },
   { id: 'android', title: 'Android', lead: 'It is the same app, with the same strengths. These are the things that are different.', boards: [
     { id: '25', title: 'Search', img: '25-android-search', alt: 'Three Android screens: a search for Disco, a blank white screen, and the message The Lot Radio keeps stopping', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'find', 3, 'Search, and the app goes blank.', 'Open the app, tap Search, type a word, press the search key: a white screen, or "The Lot Radio keeps stopping". It happened in all 12 tries. Only closing the app helps. The log says "Unable to find viewState for tag 424", from React Native.', '', [[284, 647, 40, 38], [375, 290, 270, 130, 'scribble'], [706, 308, 298, 138]]],
-      [2, 'good', 'L', 'find', 0, 'Remembers your searches, and finds Asphodèle without the accent.', '', '', [[6, 166, 167, 32]]],
+      [2, 'good', 'L', 'find', 0, 'Remembers your searches, and finds Asphodèle without the accent.', '', '', [[6, 166, 167, 32]], ['ipad', 'android']],
     ] },
     { id: '26', title: 'A phone call', img: '26-android-call', alt: 'The Live screen during a phone call and after it, paused in both', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'play', 3, 'After a call, the radio stays silent.', 'Pausing when the phone rings is right. But it never starts again, not even after a missed call. Pick the live show up again when the call ends.', '', [[223, 8, 70, 24], [517, 627, 32, 34]]],
     ] },
     { id: '27', title: 'Playing a set', img: '27-android-set', alt: 'A set with the playing track lit up, a set where every track says 0:00, and the notification with skip buttons', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
-      [1, 'good', 'L', 'play', 0, 'Tap a track and it plays from there. The playing one lights up.', '', '', [[0, 555, 330, 34]]],
-      [2, 'bug', 'L', 'data', 2, 'Every track says 0:00, so every tap starts the set over.', 'It is the set from screen 23. The website shows its wrong times as "-19:-56:-23", the app as 0:00.', '', [[344, 284, 44, 290]]],
+      [1, 'good', 'L', 'play', 0, 'Tap a track and it plays from there. The playing one lights up.', '', '', [[0, 555, 330, 34]], ['ipad', 'android']],
+      [2, 'bug', 'L', 'data', 2, 'Every track says 0:00, so every tap starts the set over.', 'It is the set from screen 23. The website shows its wrong times as "-19:-56:-23", the apps as 0:00.', '', [[344, 284, 44, 290]], ['ipad', 'android']],
       [3, 'idea', 'L', 'play', 3, 'The notification has 10-second skip buttons. The app has none.', 'The hard part is done. Put the same two buttons next to Pause.', '', [[697, 125, 28, 28], [984, 125, 28, 28]]],
-      [4, 'good', 'L', 'play', 0, 'Tap the picture for Pause and a seek bar.', '', '', [[348, 220, 324, 34]]],
+      [4, 'good', 'L', 'play', 0, 'Tap the picture for Pause and a seek bar.', '', '', [[348, 220, 324, 34]], ['ipad', 'android']],
     ] },
     { id: '28', title: 'Filter and large text', img: '28-android-filter', alt: 'The filter before and after the first tap on Ambient, and the Index with large text', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
-      [1, 'bug', 'L', 'find', 2, 'The first tap on AMBIENT only closes the keyboard.', 'The second tap picks it. Let the first one count.', '', [[7, 220, 90, 28], [352, 220, 90, 28]]],
+      [1, 'bug', 'L', 'find', 2, 'The first tap on AMBIENT only closes the keyboard.', 'The second tap picks it. Let the first one count.', '', [[7, 220, 90, 28], [352, 220, 90, 28]], ['ipad', 'android']],
       [2, 'good', 'L', 'look', 0, 'Set your phone to large text and the app follows. It all still fits.', '', '', [[740, 196, 278, 46]]],
     ] },
   ] },
@@ -195,6 +217,7 @@ const SECTIONS = [
 // The short list at the top. A row shows while any of its notes ("screen.number") passes the filters.
 const FIRST = [
   ['Fix the search crash on Android', 'Search right after opening the app, and the screen goes blank.', 'Medium', ['25.1']],
+  ['Make the app work with the iPad sideways', 'Today it shows the video and nothing else, even when you open it that way.', 'Large', ['29.1', '29.2']],
   ['Start the radio again after a phone call', 'On Android it stays silent until you press Play.', 'Small', ['26.1']],
   ['Lift the tab bar out of the home bar zone, and add words under the icons', 'It is on every screen, and swiping home starts in the same place.', 'Small', ['00.1', '00.2']],
   ['Add skip buttons and next track', 'Some sets run nearly two hours. The Android notification already has skip buttons.', 'Medium', ['18.3', '10.2', '27.3']],
@@ -207,5 +230,6 @@ const FIRST = [
   ['Make the pale grey text darker', 'It measures 2.4 to 1. Apple asks for 4.5 to 1.', 'Small', ['03.1']],
   ['Let the filter find every artist, and count right', 'It only knows 100 names, and Ambient says 429 but gives 443.', 'Medium', ['24.1', '07.1']],
   ['Turn off the text scanner on paused video', 'An Apple button covers the picture.', 'Small', ['19.1']],
+  ['Show more than one set at a time on the iPad', 'Its list and grid are the phone ones, stretched.', 'Medium', ['31.2', '31.1']],
   ['Fill the empty Search and Live screens', 'Both have room to lead people to a set.', 'Medium', ['13.1', '01.3']],
 ];

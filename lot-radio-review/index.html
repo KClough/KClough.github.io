@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Lot Radio app review</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="The Lot Radio's iPhone and Android apps, screen by screen: what works, what to fix and ideas, drawn on the screenshots, plus data bugs on the website. Filter by importance, place, kind and topic.">
+<meta name="description" content="The Lot Radio's iPhone, iPad and Android apps, screen by screen: what works, what to fix and ideas, drawn on the screenshots, plus data bugs on the website. Filter by importance, place, kind and topic.">
 <meta property="og:title" content="Lot Radio app review">
-<meta property="og:description" content="The iPhone and Android apps, screen by screen: what works, what to fix and ideas. Filter by importance, place, kind and topic.">
+<meta property="og:description" content="The iPhone, iPad and Android apps, screen by screen: what works, what to fix and ideas. Filter by importance, place, kind and topic.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Caveat+Brush&display=swap">
 <style>
@@ -92,7 +92,7 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
 </style></head><body>
 <header class="side" id="filters">
  <h1>Lot Radio app review</h1>
- <p>An independent review of the iPhone and Android apps, version 2.1.0, and the data on the website, on December 28, 2026. Not made by The Lot Radio.</p>
+ <p>An independent review of the iPhone, iPad and Android apps, version 2.1.0, and the data on the website, on December 28, 2026. Not made by The Lot Radio.</p>
  <fieldset><legend>How picky?</legend><div class="chips" id="level"></div></fieldset>
  <fieldset><legend>Where <small>tap to hide</small></legend><div class="chips" id="where"></div></fieldset>
  <fieldset><legend>Kind <small>tap to hide</small></legend><div class="chips" id="kind"></div></fieldset>
@@ -105,7 +105,7 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
  <div id="none" hidden><h2>Nothing matches</h2><button id="none-reset">Show everything</button></div>
  <section class="band" id="how">
   <div><h2>How this was checked</h2><ul>
-   <li>The app notes come from one iPhone Air and from the Google Play version on Google's Android 16 emulator, both signed out, on one day. Notes marked for both were seen in both, and their sizes and pictures are the iPhone's.</li>
+   <li>The app notes come from one iPhone Air, one iPad mini, and the Google Play version on Google's Android 16 emulator, all signed out, on one day. A note names every place where it was seen. When the iPhone is one of them, the sizes and the picture are the iPhone's.</li>
    <li data-t="data">The data bugs come from the website's full list of sets, shows and artists, more than 4,000 sets. We opened each page shown here to confirm it.</li>
    <li>Sizes come from the list of elements the app gives to iOS. Taps just outside a button may still count.</li>
    <li data-t="con">Contrast was measured from the pixels in the screenshots.</li>
@@ -124,12 +124,12 @@ const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Our ideas',good:'Works well
 const LEVELS={3:'Big ones',2:'Skip nit-picks',1:'Everything'};
 const COLOR={bug:'#ff6464',apple:'#ff6464',idea:'#ffd60a',good:'#46e391'},DARK='#121213';
 const boards=SECTIONS.flatMap(s=>s.boards),byId=Object.fromEntries(boards.map(b=>[b.id,b]));
-const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:where||b.where||(ALSO_ANDROID.includes(b.id+'.'+n)?['app','android']:['app']),id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
+const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:where||b.where||['app',...(ALSO_IPAD.includes(b.id+'.'+n)?['ipad']:[]),...(ALSO_ANDROID.includes(b.id+'.'+n)?['android']:[])],id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
 
 // ---- filters, remembered in this browser
-const KEY='lot-review-filters-3',OLD=['lot-review-filters-2','lot-review-filters'],fresh=()=>({level:2,where:Object.keys(PLACES),kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
+const KEY='lot-review-filters-4',OLD=['lot-review-filters-3','lot-review-filters-2','lot-review-filters'],fresh=()=>({level:2,where:Object.keys(PLACES),kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
 let F=fresh();
-try{let o=JSON.parse(localStorage.getItem(KEY));if(!o){const v=OLD.findIndex(k=>localStorage.getItem(k));if(v>=0){o=JSON.parse(localStorage.getItem(OLD[v]));o.where=Object.keys(PLACES);if(v)o.topics.push('data')}}if(o)F={level:+o.level||2,where:o.where.filter(w=>PLACES[w]),kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
+try{let o=JSON.parse(localStorage.getItem(KEY));if(!o){const v=OLD.findIndex(k=>localStorage.getItem(k));if(v>=0){o=JSON.parse(localStorage.getItem(OLD[v]));o.where=Object.keys(PLACES);if(v===2)o.topics.push('data')}}if(o)F={level:+o.level||2,where:o.where.filter(w=>PLACES[w]),kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
 const kindOk=m=>F.kinds.includes(m.kind),topicOk=m=>F.topics.includes(m.topic),levelOk=m=>m.kind==='good'||m.level>=F.level,whereOk=m=>m.where.some(w=>F.where.includes(w)),kept=m=>!F.hide.includes(m.id)&&whereOk(m);
 const shown=m=>kindOk(m)&&topicOk(m)&&levelOk(m)&&kept(m);
 const flip=(a,xs)=>{const all=xs.every(x=>a.includes(x));return all?a.filter(x=>!xs.includes(x)):[...new Set([...a,...xs])]};
