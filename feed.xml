@@ -355,15 +355,49 @@
     <link href="https://kclough.github.io/lightsynth-mac/" />
     <updated>2026-12-12T00:00:00Z</updated>
     <id>https://kclough.github.io/lightsynth-mac/</id>
-    <content type="html">&lt;p&gt;The Lightsynth Collection gathers Jeff Minter&#39;s light synthesizers from 1984 to 2005, from Psychedelia on the Commodore 64 to Neon on the Xbox 360. They play along with your music. The collection was made for Windows, and it now runs natively on Apple silicon.&lt;/p&gt;
+    <content type="html">&lt;p&gt;Jeff Minter has been making light synthesizers since 1984. They&#39;re not quite games: you play them like an instrument, and what comes out is light. The Lightsynth Collection gathers them in one place, from Psychedelia on the Commodore 64 to Neon on the Xbox 360, and has them play along with your music.&lt;/p&gt;
+&lt;p&gt;The collection was made for Windows. I ported it to Apple silicon, and the port is now part of the project.&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/lightsynth.jpg&quot; alt=&quot;The Lightsynth Collection launcher with Psychedelia selected between other light synths&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The launcher on the Mac.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;The synths&lt;/h2&gt;
+&lt;p&gt;I recorded all seven on my Mac, playing by themselves to a tune made for these clips. The clips have sound, and they only play when you press play.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;These clips contain flashing lights and fast-changing patterns.&lt;/strong&gt;&lt;/p&gt;
+&lt;h3&gt;Psychedelia, 1984&lt;/h3&gt;
+&lt;p&gt;The first one, for the Commodore 64. You move a cursor, and every spot it touches blooms into a pattern that is mirrored across the screen. This is the original program on an emulated C64.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-psychedelia.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-psychedelia.jpg&quot; aria-label=&quot;Blocks of purple, green and yellow growing into mirrored patterns on a black screen&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;Psychedelia. The soft glow is the collection&#39;s own CRT effect.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;It was written for a joystick and knows nothing about music. In the collection, the music moves the stick: it picks gestures, follows the beat and changes the pattern when the song changes.&lt;/p&gt;
+&lt;h3&gt;Colourspace, 1985&lt;/h3&gt;
+&lt;p&gt;The follow-up for the Atari 800, with finer shapes and many more colors. It runs from its original disk too, on an emulated Atari.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-colourspace.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-colourspace.jpg&quot; aria-label=&quot;A large mirrored shape in pink and red, changing color in bands&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;Colourspace.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h3&gt;Colourspace ST, 1986&lt;/h3&gt;
+&lt;p&gt;The Atari ST version is steered with the mouse and draws with much smaller dots and dashes.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-colourspace-st.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-colourspace-st.jpg&quot; aria-label=&quot;Fine green, blue and orange dashes forming symmetrical shapes on black&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;Colourspace ST.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h3&gt;Trip-A-Tron, 1988&lt;/h3&gt;
+&lt;p&gt;The big one of the ST years. It has its own control panels and even its own programming language for light shows. The collection composes scenes for it as the music plays, mixing dots, lines and laser fans.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-trip-a-tron.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-trip-a-tron.jpg&quot; aria-label=&quot;Fans of colored lines and rings of dots on black, with sudden changes of background color&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;Trip-A-Tron.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h3&gt;Virtual Light Machine, 1995&lt;/h3&gt;
+&lt;p&gt;This one was built into the Atari Jaguar&#39;s CD player and really did listen to the music. The maintainer has rebuilt it as native code that matches the Jaguar&#39;s pictures and also fills a widescreen.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-vlm.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-vlm.jpg&quot; aria-label=&quot;A glowing red and yellow mandala of dots that pulses and changes shape&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;The Virtual Light Machine, going from one effect to another.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h3&gt;VLM-2, 2000&lt;/h3&gt;
+&lt;p&gt;The rare one. VLM-2 only existed inside DVD players with a Nuon chip. It was written for a small picture at 20 frames a second. The collection&#39;s version redraws its 152 effects in high resolution at 60.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-vlm-2.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-vlm-2.jpg&quot; aria-label=&quot;White feathery shapes drifting over red smoke, then green and blue frames glowing on blue&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;VLM-2, with a change of effect halfway through.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;You supply the firmware update for a Samsung DVD player that contains it.&lt;/p&gt;
+&lt;h3&gt;Neon, 2005&lt;/h3&gt;
+&lt;p&gt;The visualizer from the first Xbox 360 dashboard. It&#39;s the original Xbox program, recompiled to run on a computer. This one also needs a file you supply, from the old dashboard.&lt;/p&gt;
+&lt;figure class=&quot;clip&quot;&gt;&lt;video src=&quot;https://kclough.github.io/video/lightsynth-neon.mp4&quot; poster=&quot;https://kclough.github.io/video/lightsynth-neon.jpg&quot; aria-label=&quot;Bright yellow and white shapes at the center of streaming purple and green light&quot; width=&quot;960&quot; height=&quot;540&quot; controls=&quot;&quot; loop=&quot;&quot; playsinline=&quot;&quot; preload=&quot;none&quot;&gt;&lt;/video&gt;&lt;figcaption&gt;Neon.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The Windows version has an eighth synth, Neon Rev. It&#39;s a mod for the Windows game Gridrunner Revolution, so it isn&#39;t on the Mac.&lt;/p&gt;
 &lt;h2&gt;Hearing the music&lt;/h2&gt;
-&lt;p&gt;The synths listen to whatever the Mac is playing through a feature Apple added in macOS 14.2, so there&#39;s no audio driver to install.&lt;/p&gt;
-&lt;p&gt;Neon is the Xbox 360 program, recompiled. On the Mac it draws through Metal at 60 fps. When the maintainer released version 2.0 partway through, we rebuilt the port on top of it, which cut the app from about 100 MB to 56 MB.&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/vlm.jpg&quot; alt=&quot;A burst of purple and blue squares radiating from the centre of a black screen&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The Virtual Light Machine.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;The synths need to hear what the Mac is playing. That used to mean installing an audio driver. Since macOS 14.2, an app can ask for the system&#39;s sound directly, so you allow it once and play music from anywhere.&lt;/p&gt;
+&lt;h2&gt;Drawing on the Mac&lt;/h2&gt;
+&lt;p&gt;The collection&#39;s shaders were built for Windows, so they&#39;re translated to Metal, Apple&#39;s graphics system. For VLM-2, I compared one effect drawn by the graphics chip with the same effect drawn by the processor. No color was off by more than the smallest possible step. I haven&#39;t compared the other 151.&lt;/p&gt;
+&lt;p&gt;Neon changed the most along the way. My first Mac version emulated the Xbox 360&#39;s graphics chip. Then the maintainer released version 2.0, partway through the port, with a Neon that needs no emulation. We rebuilt the port on top of it. Neon runs at 60 frames a second on Metal, and the app shrank from about 100 MB to 56 MB.&lt;/p&gt;
+&lt;h2&gt;The Lightshow&lt;/h2&gt;
+&lt;p&gt;The Lightshow runs the synths one after another and mixes between them in time with the music. On Windows, it films each synth&#39;s window. On a Mac, that would need permission to record your screen.&lt;/p&gt;
+&lt;p&gt;So on the Mac, each synth hands its finished pictures straight to the Lightshow through shared memory. The synths run out of sight, and nothing records your screen. The clips above were captured the same way.&lt;/p&gt;
 &lt;h2&gt;Lightsynth Camera&lt;/h2&gt;
-&lt;p&gt;The second part is a virtual camera. Pick it in Zoom or FaceTime, and it cuts you out of your webcam picture and puts you in front of the running lightshow. The webcam only turns on while something is watching.&lt;/p&gt;
+&lt;p&gt;The second part is a virtual camera. Pick it in Zoom or FaceTime, and it cuts you out of your webcam picture and puts you in front of the running Lightshow. The webcam only turns on while something is watching.&lt;/p&gt;
 &lt;p&gt;On macOS 26 it leaves call apps out of the audio it listens to, so the lights follow the music and not the voices. It has been through a real Zoom call.&lt;/p&gt;
+&lt;h2&gt;Where it stands&lt;/h2&gt;
+&lt;p&gt;The port was merged on December 13, after the maintainer checked that nothing had changed on Windows. The camera is still waiting for review. There&#39;s no Mac download yet: an app has to be signed and approved by Apple before it opens easily on someone else&#39;s Mac. Until then, you can build it from the &lt;a href=&quot;https://github.com/jedeyesniv-art/Lightsynth-Collection&quot;&gt;source&lt;/a&gt;.&lt;/p&gt;
 </content>
   </entry>
   <entry>
