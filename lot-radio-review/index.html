@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Lot Radio app review</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="The Lot Radio iPhone app, screen by screen: what works, what to fix and ideas, drawn on 20 screenshots. Filter by importance, kind and topic.">
+<meta name="description" content="The Lot Radio iPhone app, screen by screen: what works, what to fix and ideas, drawn on the screenshots, plus data bugs on the website. Filter by importance, place, kind and topic.">
 <meta property="og:title" content="Lot Radio app review">
 <meta property="og:description" content="The iPhone app, screen by screen: what works, what to fix and ideas. Filter by importance, kind and topic.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -84,16 +84,17 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
 @media(min-width:1120px){
  body{display:grid;grid-template-columns:312px minmax(0,1fr)}
  .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
- .side fieldset{margin-top:16px}.side .chips{gap:6px}
- .chips button{min-height:36px;padding:0 10px;font-size:14px}
- .tally{margin-top:16px;padding-top:12px}
+ .side{padding-top:22px}.side fieldset{margin-top:12px}.side legend{margin-bottom:6px}.side .chips{gap:5px}
+ .chips button{min-height:32px;padding:0 9px;font-size:14px}
+ .tally{margin-top:13px;padding-top:11px}
  .jump{display:none}
 }
 </style></head><body>
 <header class="side" id="filters">
  <h1>Lot Radio app review</h1>
- <p>An independent review of the iPhone app, version 2.1.0, on December 28, 2026. Not made by The Lot Radio.</p>
+ <p>An independent review of the iPhone app, version 2.1.0, and the data on the website, on December 28, 2026. Not made by The Lot Radio.</p>
  <fieldset><legend>How picky?</legend><div class="chips" id="level"></div></fieldset>
+ <fieldset><legend>Where <small>tap to hide</small></legend><div class="chips" id="where"></div></fieldset>
  <fieldset><legend>Kind <small>tap to hide</small></legend><div class="chips" id="kind"></div></fieldset>
  <fieldset><legend>Topic <small>tap to hide</small></legend><div class="chips" id="topic"></div></fieldset>
  <div class="tally"><div aria-live="polite"><span id="count"></span></div><div><button id="reset">Show everything</button><button id="back" hidden></button><button id="copy" hidden>Copy my hidden list</button></div></div>
@@ -104,21 +105,13 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
  <div id="none" hidden><h2>Nothing matches</h2><button id="none-reset">Show everything</button></div>
  <section class="band" id="how">
   <div><h2>How this was checked</h2><ul>
-   <li>Everything comes from one iPhone Air, signed out, on one day.</li>
-   <li>Sizes come from the list of elements the app gives to iOS. Taps just outside a button may still count, and we did not test that.</li>
+   <li>The app notes come from one iPhone Air, signed out, on one day.</li>
+   <li data-t="data">The data bugs come from the website's full list of sets, shows and artists, more than 4,000 sets. We opened each page shown here to confirm it.</li>
+   <li>Sizes come from the list of elements the app gives to iOS. Taps just outside a button may still count.</li>
    <li data-t="con">Contrast was measured from the pixels in the screenshots.</li>
-   <li data-t="vo">VoiceOver notes come from the same list of elements. We did not listen to VoiceOver itself.</li>
+   <li data-t="vo">VoiceOver notes come from the same list of elements, not from listening.</li>
    <li>Apple's advice comes from its <a href="https://developer.apple.com/design/human-interface-guidelines/">Human Interface Guidelines</a>. It is guidance, not a rule for getting into the App Store.</li>
    <li>"Our idea" means it does not go against Apple's advice. It is what we would try next.</li></ul></div>
-  <div><h2>Not checked yet</h2><ul>
-   <li>Anything behind the login</li>
-   <li>Whether tapping a track jumps to it, and whether the title row can be dragged to seek</li>
-   <li>Whether tapping the video brings up more controls</li>
-   <li>What Share sends</li>
-   <li>Whether swiping down closes the filter</li>
-   <li>Phone calls, Bluetooth and the lock screen</li>
-   <li data-t="con">Dark mode, larger text and Apple's Increase Contrast setting</li>
-   <li>Android and iPad</li></ul></div>
  </section>
 </main>
 <button class="jump" id="jump">Filters</button>
@@ -131,22 +124,23 @@ const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Our ideas',good:'Works well
 const LEVELS={3:'Big ones',2:'Skip nit-picks',1:'Everything'};
 const COLOR={bug:'#ff6464',apple:'#ff6464',idea:'#ffd60a',good:'#46e391'},DARK='#121213';
 const boards=SECTIONS.flatMap(s=>s.boards),byId=Object.fromEntries(boards.map(b=>[b.id,b]));
-const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at])=>({id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
+const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:where||b.where||['app'],id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
 
 // ---- filters, remembered in this browser
-const KEY='lot-review-filters',fresh=()=>({level:2,kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
+const KEY='lot-review-filters-2',OLD='lot-review-filters',fresh=()=>({level:2,where:Object.keys(PLACES),kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
 let F=fresh();
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o)F={level:+o.level||2,kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
-const kindOk=m=>F.kinds.includes(m.kind),topicOk=m=>F.topics.includes(m.topic),levelOk=m=>m.kind==='good'||m.level>=F.level,kept=m=>!F.hide.includes(m.id);
+try{let o=JSON.parse(localStorage.getItem(KEY));if(!o&&(o=JSON.parse(localStorage.getItem(OLD)))){o.where=Object.keys(PLACES);o.topics.push('data')}if(o)F={level:+o.level||2,where:o.where.filter(w=>PLACES[w]),kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
+const kindOk=m=>F.kinds.includes(m.kind),topicOk=m=>F.topics.includes(m.topic),levelOk=m=>m.kind==='good'||m.level>=F.level,whereOk=m=>m.where.some(w=>F.where.includes(w)),kept=m=>!F.hide.includes(m.id)&&whereOk(m);
 const shown=m=>kindOk(m)&&topicOk(m)&&levelOk(m)&&kept(m);
 const flip=(a,xs)=>{const all=xs.every(x=>a.includes(x));return all?a.filter(x=>!xs.includes(x)):[...new Set([...a,...xs])]};
 
 // ---- page
 const chip=(d,label)=>`<button type="button" data-v="${d}">${label}</button>`;
 $('#level').innerHTML=[3,2,1].map(l=>chip(l,LEVELS[l])).join('');
+$('#where').innerHTML=Object.keys(PLACES).map(w=>chip(w,PLACES[w]+'<i></i>')).join('');
 $('#kind').innerHTML=Object.keys(KINDS).map(k=>chip(k,KINDS[k]+'<i></i>')).join('');
 $('#topic').innerHTML=chip('a11y','All accessibility<i></i>')+Object.keys(TOPICS).map(t=>chip(t,TOPICS[t]+'<i></i>')).join('');
-$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?1260:840}" height="${b.crop?501:1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${esc(m.note)}</span></p>${m.fix?`<p class="fix">${esc(m.fix)}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${TOPICS[m.topic]}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
+$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?.w||840}" height="${b.crop?.h||1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${esc(m.note)}</span></p>${m.fix?`<p class="fix">${esc(m.fix)}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${TOPICS[m.topic]}</span>${m.where.includes('web')?`<span>${m.where.includes('app')?'App and website':'Website'}</span>`:''}${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
 
 // ---- marker strokes: seeded, so each one keeps its wobble
 const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(a=0,b=1)=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return a+(h>>>0)/4294967296*(b-a)}};
@@ -154,7 +148,7 @@ const f1=x=>x.toFixed(1),path=p=>'M'+p.map(q=>f1(q[0])+','+f1(q[1])).join('L');
 const ink=(d,c,w,x='')=>`<path d="${d}" stroke="#000" stroke-opacity=".6" stroke-width="${w+3.5}" ${x}/><path d="${d}" stroke="${c}" stroke-width="${w}" ${x}/>`;
 function ring(R,[x,y,w,h],kind,c){
   if(kind==='hatch')return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)"/>`+ink(`M${x},${y}L${x+w},${y}`,c,3,'stroke-dasharray="12 9"');
-  if(kind==='scribble'){const n=Math.max(4,Math.round(h/12)),p=[];for(let i=0;i<=n*2;i++)p.push([x+(i%2?w:0)+R(-5,5),y+h*i/(n*2)+R(-2,2)]);return ink(path(p),c,2.6,'stroke-opacity=".75"')}
+  if(kind==='scribble'){const n=Math.max(4,Math.min(16,Math.round(h/12))),p=[];for(let i=0;i<=n*2;i++)p.push([x+(i%2?w:0)+R(-5,5),y+h*i/(n*2)+R(-2,2)]);return ink(path(p),c,2.6,'stroke-opacity=".75"')}
   if(kind==='bracket')return ink(`M${x},${y}L${x+w},${y+2}L${x+w+1},${y+h}L${x},${y+h}`,c,4);
   const cx=x+w/2,cy=y+h/2,rx=w/2+6,ry=h/2+(h<20?3:6),a0=R(-2.6,-1.9),ph=R(0,6),p=[],q=v=>Math.sign(v)*Math.abs(v)**.72;
   for(let i=0;i<=72;i++){const t=i/72,a=a0+t*2*Math.PI*1.13,g=1.05-.07*t+.02*Math.sin(3*a+ph);p.push([cx+rx*g*q(Math.cos(a)),cy+ry*g*q(Math.sin(a))])}
@@ -175,7 +169,7 @@ function lay(b){
   const m=b.crop?0:W>=840?2:W>=560?1:0,vis=b.marks.filter(shown);
   play.dataset.m=m;play.style.height='';
   if(!b.crop)shot.style.width=(m===2?Math.min(330,W*.33):m===1?Math.min(300,W*.44):Math.min(340,W))+'px';
-  const pw=shot.clientWidth,k=pw/420,ph=shot.clientHeight,px=shot.offsetLeft,top=b.crop?745:0;
+  const pw=shot.clientWidth,k=pw/(b.crop?.unit||420),ph=shot.clientHeight,px=shot.offsetLeft,top=b.crop?.top||0;
   const box=t=>[px+t[0]*k,(t[1]-top)*k,t[2]*k,t[3]*k],li=Object.fromEntries($$('.notes li',art).map(e=>[e.dataset.id,e]));
   if(m){
     const w=m===2?(W-pw)/2-48:W-pw-52;play.style.setProperty('--w',w+'px');
@@ -212,6 +206,7 @@ function draw(){
   for(const e of $$('#how [data-t]'))e.hidden=!F.topics.includes(e.dataset.t);
   // chips: each number is what that chip adds with the other filters as they are
   for(const e of $$('#level button'))e.setAttribute('aria-pressed',+e.dataset.v===F.level);
+  for(const e of $$('#where button')){const w=e.dataset.v;e.setAttribute('aria-pressed',F.where.includes(w));$('i',e).textContent=marks.filter(m=>m.where.includes(w)&&kindOk(m)&&topicOk(m)&&levelOk(m)&&!F.hide.includes(m.id)).length}
   for(const e of $$('#kind button')){const k=e.dataset.v;e.setAttribute('aria-pressed',F.kinds.includes(k));$('i',e).textContent=marks.filter(m=>m.kind===k&&topicOk(m)&&levelOk(m)&&kept(m)).length}
   for(const e of $$('#topic button')){const ts=e.dataset.v==='a11y'?ACCESSIBILITY:[e.dataset.v];e.setAttribute('aria-pressed',ts.every(t=>F.topics.includes(t)));$('i',e).textContent=marks.filter(m=>ts.includes(m.topic)&&kindOk(m)&&levelOk(m)&&kept(m)).length}
   $('#count').innerHTML=`<b>${issues.filter(m=>vis.has(m.id)).length}</b> of ${issues.length} issues shown`;
@@ -222,6 +217,7 @@ function draw(){
 function set(change){Object.assign(F,change);try{localStorage.setItem(KEY,JSON.stringify(F))}catch{}const a=$$('.board').find(e=>!e.hidden&&e.getBoundingClientRect().bottom>80),y=a?.getBoundingClientRect().top;draw();if(a&&!a.hidden&&y<innerHeight&&scrollY>200)scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'})}
 
 $('#level').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({level:+v})};
+$('#where').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({where:flip(F.where,[v])})};
 $('#kind').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({kinds:flip(F.kinds,[v])})};
 $('#topic').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({topics:flip(F.topics,v==='a11y'?ACCESSIBILITY:[v])})};
 $('#boards').onclick=e=>{const id=e.target.closest('[data-hide]')?.dataset.hide;if(id)set({hide:[...F.hide,id]})};
