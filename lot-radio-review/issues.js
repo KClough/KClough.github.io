@@ -6,7 +6,7 @@
 // A board or a note can say where: ['web'] or ['android', 'web']. Without it, it is the iPhone app. Only name a place where it was seen.
 const TOPICS = {
   vo: 'VoiceOver', con: 'Contrast', tap: 'Button size', play: 'Player', find: 'Finding a set',
-  nav: 'Getting around', look: 'Layout', words: 'Names and wording', acct: 'Saving and login', data: 'Data',
+  nav: 'Getting around', look: 'Layout', words: 'Names and wording', acct: 'Saving and login', data: 'Data', fast: 'Speed and data use',
 };
 const PLACES = { app: 'iPhone app', ipad: 'iPad app', android: 'Android app', web: 'Website' };
 // iPhone notes that were seen on the iPad too
@@ -217,16 +217,77 @@ const SECTIONS = [
       [2, 'good', 'L', 'look', 0, 'Set your phone to large text and the app follows. It all still fits.', '', '', [[740, 196, 278, 46]]],
     ] },
   ] },
+  { id: 'web', title: 'Website', lead: 'It does more than the apps, and it does it well, on a computer, a tablet and a phone. These are the things to fix.', boards: [
+    { id: '33', title: 'Live, and the small player', img: '33-web-live', alt: 'The Live page on a computer, and the privacy policy on a phone with the live video playing in a small box, and a close-up of that small player', crop: { w: 1020, h: 602, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'fast', 3, 'The small, muted picture streams full HD.', 'On every page, even the privacy policy. It takes about 38 MB at the start and 30 MB a minute after that, a lot for a phone plan. There is already a 480p version. Use that one for the small picture.', '', [[4, 471, 231, 125]]],
+      [2, 'bug', 'L', 'fast', 2, 'Press Pause, and it keeps downloading.', 'About 30 MB a minute, as before. Stop loading when someone pauses.', '', [[243, 537, 62, 60]]],
+      [3, 'idea', 'L', 'play', 2, 'The page never tells the phone what is playing.', 'Send the show, the artist and a picture, and the lock screen can show them, with skip buttons. Browsers have this built in, as Media Session.', '', [[250, 476, 455, 52]]],
+      [4, 'idea', 'L', 'words', 1, 'A purple 1. On a wider screen it says THE LOT LIVE.', 'LIVE fits here too.', '', [[312, 537, 60, 60]]],
+      [5, 'good', 'L', 'play', 0, 'The sound never stops while you look around the site.', '', '', [[2, 34, 290, 22]]],
+    ] },
+    { id: '34', title: 'Opening it on a slow phone', img: '34-web-slow', alt: 'The home page on a slow phone connection: empty after 5, 10 and 15 seconds, and there after 20', crop: { w: 1020, h: 560, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'fast', 3, 'Fifteen seconds of nothing.', 'The page waits for 42 pictures first. 35 of them are the small previews on the Staff Picks cards, far below. Without those it takes 7 seconds, and the Index takes 4. Load them when someone scrolls there.', '', [[4, 36, 748, 520, 'scribble']]],
+    ] },
+    { id: '35', title: 'The yellow banner', img: '35-web-banner', alt: 'The Events page with the yellow banner, where the pictures cover PAST EVENTS, and without the banner, where they do not', crop: { w: 1020, h: 308, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'look', 2, 'With the banner on, the pictures cover PAST EVENTS.', 'The title moves down for the banner, the pictures do not. It happens on a computer, a tablet and a phone. SHOWS and PLAYLISTS are cut off the same way. Close the banner and all three are fine.', '', [[2, 204, 118, 20]]],
+      [2, 'good', 'L', 'look', 0, 'You can pause the banner or close it. It stands still for people who ask for less motion.', '', '', [[300, 1, 196, 20]]],
+    ] },
+    { id: '36', title: 'Calendar', img: '36-web-calendar', alt: 'After midnight, the calendar says today is December 28 and the home page says December 29. Below, the lineup for Saturday', crop: { w: 1020, h: 630, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'data', 2, 'Half past midnight, and TODAY is still yesterday.', 'The home page has it right. The calendar is a stored copy from before midnight. Work out the date when the page opens.', '', [[4, 102, 498, 64], [886, 24, 134, 38]]],
+      [2, 'idea', 'L', 'words', 3, 'These are New York times, and the page does not say so.', 'A listener in Paris or Tokyo sees the same 10AM. Write NEW YORK TIME, or show their own time next to it.', '', [[2, 418, 80, 206]]],
+      [3, 'good', 'L', 'find', 0, 'A whole week ahead, with the genres.', '', '', [[4, 322, 500, 66]]],
+    ] },
+    { id: '37', title: 'A set', img: '37-web-set', alt: 'A set page with the live stream in the bar, the Share box with Share at 0:03, and a close-up of the genres', crop: { w: 1020, h: 388, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'nav', 3, 'Share sends the live stream, not this set.', 'Open a set from a link and the live stream is still in the bar, so Share passes on thelotradio.com. It only works once the set is playing. Put a Share button next to the heart of the set.', '', [[618, 10, 28, 28]]],
+      [2, 'idea', 'L', 'play', 2, 'Reload the page, and what you were playing is gone.', 'You are back on the live stream, muted. Remember the set and the minute.', '', [[50, 14, 260, 20]]],
+      [3, 'bug', 'L', 'words', 1, 'The genres run together.', 'Add a space after each comma. The Index already has it.', '', [[136, 332, 542, 34]]],
+      [4, 'good', 'L', 'play', 0, 'Share from this minute. This is great!', '', '', [[825, 52, 194, 113]]],
+      [5, 'good', 'L', 'con', 0, 'The grey names are easy to read here: 6.2 to 1. In the apps they are 2.4 to 1.', '', '', [[372, 62, 60, 14]]],
+    ] },
+    { id: '38', title: 'A link in a message', img: '38-web-share', alt: 'The preview pictures of a shared set and a shared artist', crop: { w: 1020, h: 348, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'idea', 'L', 'nav', 3, 'The link opens the website, even if you have the app.', 'Apple and Google look for a small file on thelotradio.com that lets the app open its links. Both addresses return a normal web page today.', '', [[4, 4, 654, 340]]],
+      [2, 'idea', 'L', 'find', 2, 'No page has a description, and there is no sitemap.', 'Search engines use both. The text under THE SESSION is a good description for a set.', '', [[676, 4, 340, 340]]],
+      [3, 'good', 'L', 'look', 0, 'Photo, name, date and genres. You want to tap it.', '', '', [[11, 265, 640, 72]]],
+    ] },
+    { id: '39', title: 'About', img: '39-web-about', alt: 'How to tune in: website, iOS app, Apple TV app, Apple Music, Sonos, Discord', crop: { w: 1020, h: 362, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'words', 2, 'The Android app is missing.', 'Add the link to Google Play.', '', [[455, 212, 110, 28]]],
+      [2, 'idea', 'L', 'nav', 2, 'The apps are only mentioned here, near the end of a long page.', "Put them at the bottom of every page, and turn on Apple's app banner for people on an iPhone.", '', [[176, 187, 669, 146]]],
+    ] },
+    { id: '40', title: 'Search', img: '40-web-search', alt: 'Search results for Khadija', crop: { w: 1020, h: 480, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'idea', 'L', 'find', 2, 'The dates are in no clear order, and you cannot sort them.', 'In the Index one click on a column does it. Do the same here.', '', [[504, 224, 62, 246]]],
+      [2, 'idea', 'L', 'find', 2, 'Nothing shows up while you type.', 'Results only come after Enter. Show the first few right away.', '', [[850, 1, 62, 24]]],
+      [3, 'good', 'L', 'find', 0, 'It forgives your spelling. "juan mclean" and "kornel kovacs" both work.', '', '', [[248, 78, 524, 60]]],
+    ] },
+    { id: '41', title: 'Index', img: '41-web-index', alt: 'The Index sorted by name on a computer, and the Index on a tablet', crop: { w: 1020, h: 468, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'data', 2, 'Sort by name, and 30 sets jump the queue.', 'Their names start with a space. Roulette Intermedium has two, so it comes first. Trimming names in the CMS fixes this as well.', '', [[36, 240, 300, 96]]],
+      [2, 'idea', 'L', 'look', 2, 'A tablet gets the phone list: 5 sets on a screen.', 'More than half of it is empty. The one-line rows from the computer would fit.', '', [[858, 83, 150, 340, 'hatch']]],
+      [3, 'good', 'L', 'find', 0, 'Go back from a set, and you are in the same spot with your filter still on.', '', '', [[8, 84, 316, 112]]],
+      [4, 'good', 'L', 'nav', 0, 'All of it works from the keyboard, and you always see where you are.', '', '', [[310, 24, 340, 22]]],
+    ] },
+    { id: '42', title: 'What the apps could borrow', img: '42-web-borrow', alt: 'Four website pages on a phone: the calendar, an artist, a track and the list of artists', crop: { w: 1020, h: 528, unit: 1020, top: 0 }, where: ['app', 'ipad', 'android'], marks: [
+      [1, 'idea', 'L', 'find', 3, 'A week of shows. The apps only have today.', 'People tune in for a show. Let them see when it is on.', '', [[4, 64, 240, 300]]],
+      [2, 'idea', 'L', 'find', 2, 'A page for every artist, with their story and their sets. The apps have none.', 'Open it from the name on a set.', '', [[262, 98, 238, 156]]],
+      [3, 'idea', 'L', 'play', 2, 'A page for every track, with a copy button and every set that played it.', 'This does what we ask for on screen 17, and more.', '', [[518, 48, 240, 78]]],
+      [4, 'idea', 'L', 'tap', 2, 'The names are 12 pixels tall and about 22 apart. Easy to open the wrong artist.', 'The common web standard (WCAG 2.2) asks for 24. Make each name a taller row.', '', [[778, 164, 119, 200]], ['web']],
+    ] },
+    { id: '43', title: 'Shop', img: '43-web-shop', alt: 'The shop page: store is closed for the season, and below it Opening soon', crop: { w: 1020, h: 375, unit: 1020, top: 0 }, where: ['web'], marks: [
+      [1, 'bug', 'L', 'words', 1, '"Opening soon" and "when we launch", right under "closed for the season".', "It is Shopify's standard text. Change it to match the line above.", '', [[326, 12, 368, 46], [374, 212, 272, 80]]],
+    ] },
+  ] },
 ];
 
 // The short list at the top. A row shows while any of its notes ("screen.number") passes the filters.
 const FIRST = [
   ['Fix the search crash on Android', 'Search right after opening the app, and the screen goes blank.', 'Medium', ['25.1']],
   ['Make the app work with the iPad sideways', 'Today it shows the video and nothing else, even when you open it that way or in a wide window.', 'Large', ['29.1', '29.2', '32.1']],
+  ['Stop sending full HD to the small, muted picture', 'Every page of the website does it: 30 MB a minute, even while paused.', 'Small', ['33.1', '33.2']],
+  ['Show the home page before its small pictures', 'On a slow phone connection it stays empty for 15 seconds.', 'Small', ['34.1']],
   ['Start the radio again after a phone call', 'On Android it stays silent until you press Play.', 'Small', ['26.1']],
   ['Lift the tab bar out of the home bar zone, and add words under the icons', 'It is on every screen, and swiping home starts in the same place.', 'Small', ['00.1', '00.2']],
   ['Add skip buttons and next track', 'Some sets run nearly two hours. The Android notification already has skip buttons.', 'Medium', ['18.3', '10.2', '27.3']],
-  ['Trim names when they are saved in the CMS', '"See all" and the filter find nothing for Juan MacLean, Honey Bun and others.', 'Small', ['20.1', '21.1']],
+  ['Trim names when they are saved in the CMS', '"See all" and the filter find nothing for Juan MacLean, Honey Bun and others, and sorting by name goes wrong.', 'Small', ['20.1', '21.1', '41.1']],
+  ['Share the set on the page', "On the website, Share sends the live stream's link until you press Play.", 'Small', ['37.1']],
+  ['Say that the calendar is in New York time', 'Listeners in other countries see the same hours, with no hint.', 'Small', ['36.2']],
   ['Show the artists from T to Z', "The website's list stops after 1,000 names.", 'Small', ['22.1']],
   ['Make the touch areas of hearts, Filter and Staff Choice bigger', "They measure 24 pt. Apple's minimum is 28 and its default is 44.", 'Small', ['03.4', '02.1']],
   ['Give Play, Pause and Share a spoken name', 'VoiceOver gets no name for the main button in a radio app.', 'Small', ['00.5']],
@@ -237,4 +298,6 @@ const FIRST = [
   ['Turn off the text scanner on paused video', 'An Apple button covers the picture.', 'Small', ['19.1']],
   ['Show more than one set at a time on the iPad', 'Its list and grid are the phone ones, stretched.', 'Medium', ['31.2', '31.1']],
   ['Fill the empty Search and Live screens', 'Both have room to lead people to a set.', 'Medium', ['13.1', '01.3']],
+  ['Let links open in the app', 'People who have the app still land on the website.', 'Medium', ['38.1']],
+  ['Bring the calendar and the artist pages to the apps', 'The website has both. The apps only have today.', 'Large', ['42.1', '42.2']],
 ];
