@@ -1409,7 +1409,7 @@ fetched log.txt
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;The versions on my own handheld have the fixes. The downloads in the &lt;a href=&quot;https://kclough.github.io/capcom-fighters-rg-ds-plus/&quot;&gt;earlier post&lt;/a&gt; don&#39;t yet.&lt;/p&gt;
+&lt;p&gt;Both fixes are in version 0.1.1 of &lt;a href=&quot;https://github.com/KClough/mvc2-naomi-dc/releases/tag/rgds-v0.1.1&quot;&gt;Marvel vs. Capcom 2&lt;/a&gt; and &lt;a href=&quot;https://github.com/KClough/cvs-naomi-dc/releases/tag/rgds-v0.1.1&quot;&gt;Capcom vs. SNK Pro&lt;/a&gt; for the RG DS Plus.&lt;/p&gt;
 &lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
 &lt;p&gt;The numbers come from scripted runs with sound. I also checked the buttons, the menus and that a changed setting is still there after a restart. A few short hitches remain where a screen loads, up to about 0.15 seconds.&lt;/p&gt;
 &lt;p&gt;I haven&#39;t tested the win screen, online play, two controllers, long sessions or most of the stages. Drawing on a second core can also put a picture on screen up to a sixtieth of a second later.&lt;/p&gt;
