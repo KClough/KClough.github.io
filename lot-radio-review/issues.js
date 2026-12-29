@@ -187,10 +187,15 @@ const SECTIONS = [
       [2, 'bug', 'L', 'find', 2, 'The keyboard stays too, but the word you type is behind the video.', 'Both go away once the app works sideways.', '', [[522, 26, 494, 108]]],
     ] },
     { id: '31', title: 'Upright', img: '31-ipad-upright', alt: 'Three iPad screens: the Index as a list, as a grid, and a set', crop: { w: 1020, h: 503, unit: 1020, top: 0 }, where: ['ipad'], marks: [
-      [1, 'idea', 'L', 'look', 2, 'The phone list, stretched. Fewer than 6 sets on a whole iPad.', 'More than half of every row is empty. Put the date and genres next to the title, or use two columns.', '', [[172, 100, 136, 326, 'hatch']]],
+      [1, 'idea', 'L', 'look', 2, 'The phone list, stretched. About 6 sets on a whole iPad, mini or Pro.', 'More than half of every row is empty. Put the date and genres next to the title, or use two columns.', '', [[172, 100, 136, 326, 'hatch']]],
       [2, 'idea', 'L', 'look', 3, 'Grid view: one set fills the iPad.', 'There is room for two or three across.', '', [[349, 98, 322, 262]]],
       [3, 'idea', 'L', 'tap', 1, 'Text and buttons are the same size as on the phone.', 'Go up a step on the iPad.', '', [[3, 31, 94, 18]]],
       [4, 'good', 'L', 'look', 0, 'Video, story and tracks on one page. Tap the picture for a seek bar and AirPlay.', '', '', [[692, 197, 326, 20]]],
+    ] },
+    { id: '32', title: 'In a window', img: '32-ipad-window', alt: 'The app in a window on an iPad Pro: the whole app, then only the video in a slightly wider window, and a close-up of the window buttons over the Back button', crop: { w: 1020, h: 400, unit: 1020, top: 0 }, where: ['ipad'], marks: [
+      [1, 'apple', 'L', 'nav', 3, 'Make the window a touch wider and the app is gone.', 'At 800 by 807 points it is all there. At 829 by 807 only the video is left, between two black bars. Apple says not to change what an app can do based on the space it has.', 'layout', [[411, 84, 407, 232]]],
+      [2, 'apple', 'L', 'nav', 2, 'The window buttons cover the Back button and the start of the title.', 'It reads "ORLD GALAXY". Apple asks to keep the two apart: move the bar over when the window buttons are there.', 'windows', [[836, 14, 84, 48]]],
+      [3, 'good', 'L', 'look', 0, 'A tall window shows the whole app, even with the iPad sideways.', '', '', [[4, 52, 112, 52]]],
     ] },
   ] },
   { id: 'android', title: 'Android', lead: 'It is the same app, with the same strengths. These are the things that are different.', boards: [
@@ -217,7 +222,7 @@ const SECTIONS = [
 // The short list at the top. A row shows while any of its notes ("screen.number") passes the filters.
 const FIRST = [
   ['Fix the search crash on Android', 'Search right after opening the app, and the screen goes blank.', 'Medium', ['25.1']],
-  ['Make the app work with the iPad sideways', 'Today it shows the video and nothing else, even when you open it that way.', 'Large', ['29.1', '29.2']],
+  ['Make the app work with the iPad sideways', 'Today it shows the video and nothing else, even when you open it that way or in a wide window.', 'Large', ['29.1', '29.2', '32.1']],
   ['Start the radio again after a phone call', 'On Android it stays silent until you press Play.', 'Small', ['26.1']],
   ['Lift the tab bar out of the home bar zone, and add words under the icons', 'It is on every screen, and swiping home starts in the same place.', 'Small', ['00.1', '00.2']],
   ['Add skip buttons and next track', 'Some sets run nearly two hours. The Android notification already has skip buttons.', 'Medium', ['18.3', '10.2', '27.3']],
