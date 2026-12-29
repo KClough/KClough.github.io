@@ -221,7 +221,6 @@ const SECTIONS = [
     { id: '33', title: 'Live, and the small player', img: '33-web-live', alt: 'The Live page on a computer, and the privacy policy on a phone with the live video playing in a small box, and a close-up of that small player', crop: { w: 1020, h: 602, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'fast', 3, 'The small, muted picture streams full HD.', 'On every page, even the privacy policy. It takes about 38 MB at the start and 30 MB a minute after that, a lot for a phone plan. There is already a 480p version. Use that one for the small picture.', '', [[4, 471, 231, 125]]],
       [2, 'bug', 'L', 'fast', 2, 'Press Pause, and it keeps downloading.', 'About 30 MB a minute, as before. Stop loading when someone pauses.', '', [[243, 537, 62, 60]]],
-      [3, 'idea', 'L', 'play', 2, 'The page never tells the phone what is playing.', 'Send the show, the artist and a picture, and the lock screen can show them, with skip buttons. Browsers have this built in, as Media Session.', '', [[250, 476, 455, 52]]],
       [4, 'idea', 'L', 'words', 1, 'A purple 1. On a wider screen it says THE LOT LIVE.', 'LIVE fits here too.', '', [[312, 537, 60, 60]]],
       [5, 'good', 'L', 'play', 0, 'The sound never stops while you look around the site.', '', '', [[2, 34, 290, 22]]],
     ] },
