@@ -28,7 +28,6 @@ const SECTIONS = [
       [1, 'idea', 'L', 'tap', 2, 'The main button is only 40 pt wide, with hairline bars.', "Make Play and Pause the biggest control in the bar. Apple's default size is 44 pt.", 'accessibility', [[0, 802, 40, 44]]],
       [2, 'idea', 'R', 'look', 1, 'Reads "Today\'s 12.28.2026 ... Lineup". Keep the two words together.', "Put TODAY'S LINEUP on one line and the date under it.", '', [[4, 352, 204, 42], [292, 352, 122, 42]]],
       [3, 'idea', 'L', 'look', 3, 'Dead space! Show tomorrow, or the latest sets to replay.', 'One entry fills the whole day here, so nearly half the screen is empty. Staff picks would fit too.', '', [[30, 535, 360, 190, 'scribble']]],
-      [4, 'idea', 'R', 'words', 2, 'Picture says RESTREAM, player says LIVE.', 'Say the same thing in both places.', '', [[4, 100, 412, 16], [190, 812, 46, 24]]],
       [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'Keep both in view.', 'airplay', [[330, 290, 80, 44]]],
       [6, 'good', 'L', 'look', 0, "Big live picture first. That's what people came for.", '', '', [[60, 130, 300, 190]]],
     ] },
