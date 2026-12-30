@@ -1362,7 +1362,7 @@ fetched log.txt
 &lt;p&gt;That&#39;s harder here than in an emulator, which can write down the whole imaginary console. In a native port, the game&#39;s place in its own code is on the processor&#39;s stack. So a state keeps that stack too, along with the game&#39;s memory and the sound. In the tests, a loaded game carried on exactly like one that had never stopped.&lt;/p&gt;
 &lt;p&gt;There&#39;s one catch: a state only works in the exact build that made it. The game&#39;s normal saves carry over between versions.&lt;/p&gt;
 &lt;h2&gt;What went back&lt;/h2&gt;
-&lt;p&gt;wootbeer merged all of it: the arrow fix, save states, the faster drawing and the RG DS Plus version, which I maintain there. Save states and the faster drawing are already in the official 1.1.0 release. The 3DS version lives in my fork, and so do the newest RG DS Plus fixes for now.&lt;/p&gt;
+&lt;p&gt;wootbeer merged all of it: the arrow fix, save states, the faster drawing and the RG DS Plus version, which I maintain there. Save states and the faster drawing are already in the official 1.1.0 release. The newest RG DS Plus fixes are merged too. The 3DS version lives in my fork.&lt;/p&gt;
 &lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
 &lt;p&gt;The speeds come from scripted runs on each device, covering part of every stage. I&#39;ve also played some of them by hand, but I haven&#39;t gone from start to finish on any of them. For the 3DS I played 0.1.1 on my own console. The RG DS Plus package went through a scripted test on the handheld. I haven&#39;t tested an original 3DS. I don&#39;t expect it to start there, because the port needs more memory than that has.&lt;/p&gt;
 &lt;p&gt;Everything was tested with the English patch 1.001, not the Japanese disc.&lt;/p&gt;
