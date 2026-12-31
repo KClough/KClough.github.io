@@ -41,7 +41,7 @@ const SECTIONS = [
     { id: '02', title: 'Index, list', img: '02-index-list', alt: 'Index as a list of sets', marks: [
       [1, 'apple', 'L', 'tap', 3, "Only 24 pt tall. Apple's minimum is 28, its default 44.", 'Make the touch areas of Filter and Staff Choice 44 pt tall. The look can stay.', 'accessibility', [[8, 110, 202, 32]]],
       [2, 'idea', 'R', 'tap', 1, "32 pt: over Apple's minimum, under its default. And 0 pt apart.", 'Use one switch button, or two of 44 pt.', 'accessibility', [[344, 108, 66, 36]]],
-      [3, 'bug', 'R', 'words', 3, "It's SAZÓN. The accent is cut off.", 'Give capital letters more line height. The same thing happens to León, Pérez and Âme.', '', [[62, 392, 46, 20]]],
+      [3, 'bug', 'R', 'words', 2, "It's SAZÓN. The accent is cut off.", 'Give capital letters more line height. The same thing happens to León, Pérez and Âme.', '', [[62, 392, 46, 20]]],
       [4, 'idea', 'L', 'look', 2, "Same place on nearly every row. Only show it when it's somewhere else.", '3,983 of 4,166 sets were played at The Lot Radio, NYC.', '', [[8, 334, 136, 16], [8, 467, 136, 16], [8, 600, 136, 16]]],
       [5, 'apple', 'R', 'vo', 2, "VoiceOver can't reach this heart by itself.", 'Make it a button of its own, named "Save" plus the set.', 'voiceover', [[378, 339, 30, 28]]],
       [6, 'idea', 'R', 'look', 2, 'Fewer than 4 sets fit on a screen. The list has 4,166.', 'Each row is 133 pt tall. Put the date and genres on one line.', '', [[404, 520, 12, 130, 'bracket']]],
