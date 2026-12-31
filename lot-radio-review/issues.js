@@ -20,6 +20,15 @@ const ALSO_ANDROID = ('00.5 00.6 01.1 01.2 02.1 02.2 02.4 02.6 03.2 03.3 03.4 04
 const ACCESSIBILITY = ['vo', 'con'];
 const HIG = 'https://developer.apple.com/design/human-interface-guidelines/';
 
+// The parts of the page: whose screens the pictures come from. `sections` are ids from SECTIONS, in the same order
+const PARTS = [
+  { id: 'iphone', title: 'iPhone app', sections: ['every', 'live', 'browse', 'player'], lead: 'These pictures are from the iPhone. Most of the notes are true for the iPad or Android too, and each one says where.' },
+  { id: 'cms', title: 'CMS bugs', sections: ['data'] },
+  { id: 'ipad-app', title: 'iPad app', sections: ['ipad'], more: 'What it shares with the iPhone is in the iPhone part.' },
+  { id: 'android-app', title: 'Android app', sections: ['android'] },
+  { id: 'website', title: 'Website', sections: ['web'] },
+];
+
 const SECTIONS = [
   { id: 'every', title: 'On every screen', lead: 'The bottom bars are on almost every screen, so each fix here improves the whole app.', boards: [
     { id: '00', title: 'The bottom bars', img: '00-every-screen', alt: 'Close-up of the mini player and the tab bar', crop: { w: 1260, h: 501, unit: 420, top: 745 }, marks: [

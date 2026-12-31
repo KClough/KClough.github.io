@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--field);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
+h1,h2,h3,.bt{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
 h1{font-size:clamp(38px,5vw,46px)}
 a{color:inherit;text-underline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
@@ -51,8 +51,17 @@ main{color:var(--chalk);--on:#a49bff}
 #first strong{font-size:18px;line-height:1.3;font-weight:600}
 #first span{grid-column:1;color:#e9e7ff}
 #first em{grid-area:1/2;font-style:normal;font-size:15px;padding-top:3px}
-.board{padding-top:clamp(44px,5.5vw,72px);scroll-margin-top:0}
-.board h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:22px}
+.board{padding-top:clamp(44px,5.5vw,72px);scroll-margin-top:16px}
+.sep+.band{padding-top:58px}.sep+.band>.board:first-child{padding-top:0;scroll-margin-top:40px}
+.st{font-size:clamp(34px,4.6vw,52px)}.bt{font-size:clamp(30px,3.6vw,42px);margin-bottom:22px}
+/* A new part: whose screens these are. The strip waits behind the big bar and stays at the top once that has scrolled away */
+.part{padding-top:clamp(30px,4vw,54px)}
+.sep{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);padding:clamp(22px,2.8vw,36px) clamp(16px,3.2vw,44px);background:var(--chalk);color:#121213;scroll-margin-top:-16px}
+.sep h2{font-size:clamp(46px,7vw,84px);line-height:1}
+.sep svg{flex:none;width:clamp(50px,6.6vw,80px);height:auto}
+.sep p{margin:8px 0 0;max-width:62ch;font-size:17px;line-height:1.4}
+.here{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;height:42px;margin-bottom:-42px;padding:0 clamp(16px,3.2vw,44px);background:var(--chalk);color:#121213;font:400 21px/1 Anton,Impact,sans-serif;text-transform:uppercase;box-shadow:0 3px 14px #000a;clip-path:inset(0 0 -20px)}
+.here svg{flex:none;width:24px;height:24px}
 .play{position:relative}
 .shot{position:relative;width:300px;margin:0 auto;background:#000}
 .shot img{display:block;width:100%;height:auto;border-radius:4px;outline:2px solid #44444a}
@@ -154,7 +163,10 @@ $('#level').innerHTML=[3,2,1].map(l=>chip(l,LEVELS[l])).join('');
 $('#where').innerHTML=Object.keys(PLACES).map(w=>chip(w,PLACES[w]+'<i></i>')).join('');
 $('#kind').innerHTML=Object.keys(KINDS).map(k=>chip(k,KINDS[k]+'<i></i>')).join('');
 $('#topic').innerHTML=chip('a11y','All accessibility<i></i>')+Object.keys(TOPICS).map(t=>chip(t,TOPICS[t]+'<i></i>')).join('');
-$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?.w||840}" height="${b.crop?.h||1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${vo(esc(m.note))}</span></p>${m.fix?`<p class="fix">${vo(esc(m.fix))}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${vo(TOPICS[m.topic])}</span><span>${m.where[0]==='data'?'CMS, seen on ':''}${m.seen.map(w=>PLACES[w].replace(' app','')).join(' + ')}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
+const ICON={iphone:'<rect x="6.5" y="1.5" width="11" height="21" rx="2.6"/><path d="M10.6 4.3h2.8"/>',cms:'<ellipse cx="12" cy="5" rx="8.5" ry="3.2"/><path d="M3.5 5v14c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2V5M3.5 12c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2"/>','ipad-app':'<rect x="1.5" y="3.5" width="21" height="17" rx="2.4"/><path d="M9.5 17.8h5"/>','android-app':'<rect x="6.5" y="1.5" width="11" height="21" rx="1.6"/><path d="M12 4.5v.01"/>',website:'<rect x="1.5" y="3.5" width="21" height="17" rx="1.6"/><path d="M1.5 8.5h21M4.6 6v.01M7.4 6v.01"/>'};
+const icon=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[p.id]}</svg>`;
+const section=(s,own)=>{const[h,t]=own?['h4',`<h3 class="st">${s.title}</h3><p class="lead">${esc(s.lead)}</p>`]:['h3',''];return`<section class="band" id="${s.id}">${t}${s.boards.map(b=>`<article class="board" id="s${b.id}"><${h} class="bt">${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</${h}><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?.w||840}" height="${b.crop?.h||1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${vo(esc(m.note))}</span></p>${m.fix?`<p class="fix">${vo(esc(m.fix))}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${vo(TOPICS[m.topic])}</span><span>${m.where[0]==='data'?'CMS, seen on ':''}${m.seen.map(w=>PLACES[w].replace(' app','')).join(' + ')}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`};
+$('#boards').innerHTML=PARTS.map(p=>{const ss=p.sections.map(id=>SECTIONS.find(s=>s.id===id)),own=ss.length>1;return`<div class="part" id="${p.id}"><p class="here" aria-hidden="true">${icon(p)}${esc(p.title)}</p><header class="sep">${icon(p)}<div><h2>${esc(p.title)}</h2><p>${esc(own?p.lead:ss[0].lead+(p.more?' '+p.more:''))}</p></div></header>${ss.map(s=>section(s,own)).join('')}</div>`}).join('');
 
 // ---- marker strokes: seeded, so each one keeps its wobble
 const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(a=0,b=1)=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return a+(h>>>0)/4294967296*(b-a)}};
@@ -213,6 +225,7 @@ function draw(){
   for(const e of $$('.notes li'))e.hidden=!vis.has(e.dataset.id);
   for(const b of boards)$('#s'+b.id).hidden=!b.marks.some(m=>vis.has(m.id));
   for(const s of SECTIONS)$('#'+s.id).hidden=!s.boards.some(b=>b.marks.some(m=>vis.has(m.id)));
+  for(const p of PARTS)$('#'+p.id).hidden=p.sections.every(id=>$('#'+id).hidden);
   const first=FIRST.map(f=>[f,f[2].find(r=>vis.has(r))]).filter(x=>x[1]);
   $('#first').hidden=!first.length;
   $('#first ol').innerHTML=first.map(([[t,why],r])=>`<li><a href="#s${r.split('.')[0]}"><strong>${esc(t)}</strong><span>${esc(why)}</span></a></li>`).join('');
