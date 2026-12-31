@@ -1,7 +1,7 @@
 // Every note on the page. Edit here: the drawings, filters and counts all follow.
 // [number, kind, side, topic, level, note, fix, Apple page, targets]
-//   kind   bug | apple | idea | good        side  L | R (where the note sits on a wide screen)
-//   level  3 matters most, 2 worth doing, 1 nit-pick or repeat (0 for good)
+//   kind   bug | apple | idea        side  L | R (where the note sits on a wide screen)
+//   level  3 matters most, 2 worth doing, 1 nit-pick or repeat
 //   target [x, y, width, height, shape] in points on a 420 x 912 screen, or in pixels of a website picture
 // A board or a note can say where: ['web'] or ['android', 'web']. Without it, it is the iPhone app. Only name a place where it was seen.
 const TOPICS = {
@@ -10,11 +10,11 @@ const TOPICS = {
 };
 const PLACES = { app: 'iPhone app', ipad: 'iPad app', android: 'Android app', web: 'Website' };
 // iPhone notes that were seen on the iPad too
-const ALSO_IPAD = ('00.2 00.3 00.4 00.5 00.6 01.1 01.2 01.5 01.6 02.1 02.2 02.3 02.4 02.5 02.7 03.1 03.2 03.4 03.5 03.6 05.1 05.2 05.3 05.4 05.5 06.1 06.2 06.3 06.4 06.5 07.3 '
-  + '08.1 08.2 08.3 09.1 09.2 09.3 09.4 09.5 09.6 09.7 10.1 10.2 10.3 10.4 10.5 11.1 11.2 11.3 11.4 11.5 13.1 13.2 13.3 14.1 14.2 14.3 15.1 17.1 17.3 17.4 18.2 18.3 18.5 19.1 19.2').split(' ');
+const ALSO_IPAD = ('00.2 00.3 00.4 00.5 00.6 01.1 01.2 01.5 02.1 02.2 02.3 02.4 02.5 03.1 03.2 03.4 05.1 05.2 05.3 05.4 05.5 06.1 06.2 06.3 06.4 06.5 '
+  + '08.1 08.2 08.3 09.1 09.2 09.3 09.4 09.5 09.6 10.2 10.3 10.4 10.5 11.1 11.2 11.3 11.4 13.1 13.2 14.1 14.2 14.3 15.1 17.1 17.3 17.4 18.2 18.3 18.5 19.1 19.2').split(' ');
 // ... and in the Android app
-const ALSO_ANDROID = ('00.2 00.5 00.6 01.1 01.2 02.1 02.2 02.4 02.6 02.7 03.2 03.3 03.4 03.5 03.6 04.2 04.3 04.5 05.4 05.5 06.4 '
-  + '09.2 09.5 09.6 09.7 10.1 10.2 10.4 11.1 11.3 11.4 11.5 13.1 13.2 13.3 14.2 14.3 14.4 15.1 15.2 18.2 18.3 18.4').split(' ');
+const ALSO_ANDROID = ('00.2 00.5 00.6 01.1 01.2 02.1 02.2 02.4 02.6 03.2 03.3 03.4 04.2 04.3 05.4 05.5 06.4 '
+  + '09.2 09.5 09.6 10.2 10.4 11.1 11.3 11.4 13.1 13.2 14.2 14.3 14.4 15.1 15.2 18.2 18.3 18.4').split(' ');
 const ACCESSIBILITY = ['vo', 'con'];
 const HIG = 'https://developer.apple.com/design/human-interface-guidelines/';
 
@@ -34,7 +34,6 @@ const SECTIONS = [
       [1, 'idea', 'L', 'tap', 2, 'The main button is only 40 pt wide, with hairline bars.', "Make Play and Pause the biggest control in the bar. Apple's default size is 44 pt.", 'accessibility', [[0, 802, 40, 44]]],
       [2, 'idea', 'R', 'look', 1, 'Reads "Today\'s 12.28.2026 ... Lineup". Keep the two words together.', "Put TODAY'S LINEUP on one line and the date under it.", '', [[4, 352, 204, 42], [292, 352, 122, 42]]],
       [5, 'idea', 'R', 'play', 2, 'No visible full-screen or AirPlay button.', 'On the iPad, AirPlay shows up when you tap the picture, and full screen when you turn it sideways. Keep both in view.', 'airplay', [[330, 290, 80, 44]]],
-      [6, 'good', 'L', 'look', 0, "Big live picture first. That's what people came for.", '', '', [[60, 130, 300, 190]]],
     ] },
   ] },
   { id: 'browse', title: 'Browse, filter and search', lead: 'The archive holds more than 4,000 sets, and fewer than four fit on a screen.', boards: [
@@ -45,22 +44,18 @@ const SECTIONS = [
       [4, 'idea', 'L', 'look', 2, "Same place on nearly every row. Only show it when it's somewhere else.", '3,983 of 4,166 sets were played at The Lot Radio, NYC.', '', [[8, 334, 136, 16], [8, 467, 136, 16], [8, 600, 136, 16]]],
       [5, 'apple', 'R', 'vo', 2, "VoiceOver can't reach this heart by itself.", 'Make it a button of its own, named "Save" plus the set.', 'voiceover', [[378, 339, 30, 28]]],
       [6, 'idea', 'R', 'look', 2, 'Fewer than 4 sets fit on a screen. The list has 4,166.', 'Each row is 133 pt tall. Put the date and genres on one line.', '', [[404, 520, 12, 130, 'bracket']]],
-      [7, 'good', 'L', 'play', 0, 'Play straight from the list. 52 pt, easy to hit.', '', '', [[0, 253, 52, 52]]],
     ] },
     { id: '03', title: 'Index, grid', img: '03-index-grid', alt: 'Index as large cards with photos', marks: [
       [1, 'apple', 'R', 'con', 3, 'Too pale: 2.4 to 1. Apple asks for 4.5 to 1.', 'Pick one darker grey and use it on every screen.', 'accessibility', [[210, 277, 126, 16]]],
       [2, 'idea', 'L', 'look', 2, 'Empty gap on every card.', 'Close the 90 pt of empty space above PLAY.', '', [[30, 310, 330, 76, 'scribble']]],
       [3, 'idea', 'R', 'look', 2, 'The icon promises a grid. You get one card per row.', 'Show two cards per row.', '', [[376, 110, 32, 32]]],
       [4, 'apple', 'R', 'tap', 3, "24 x 24 pt heart. Below Apple's 28 pt minimum.", 'Keep the drawing, but make the touch area 44 x 44 pt on every screen.', 'accessibility', [[370, 400, 28, 28]]],
-      [5, 'good', 'L', 'play', 0, "You can't miss this PLAY button.", '', '', [[16, 396, 348, 36]]],
-      [6, 'good', 'R', 'look', 0, 'The photos sell the set.', '', '', [[90, 470, 240, 170]]],
     ] },
     { id: '04', title: 'Index, Staff Choice', img: '04-index-staff-choice', alt: 'Index with Staff Choice turned on', marks: [
       [1, 'apple', 'L', 'vo', 2, 'On or off, VoiceOver gets the same words. No "selected".', 'Mark the button as selected when it is on.', 'voiceover', [[88, 112, 122, 28]]],
       [2, 'idea', 'L', 'words', 1, "Still says INDEX. Say STAFF CHOICE, so people know what they're looking at.", 'Change the heading with the filter.', '', [[12, 164, 188, 72]]],
       [3, 'idea', 'R', 'look', 1, 'Same name twice. Skip the artist line when it matches.', 'It happens when the show is named after the artist.', '', [[62, 262, 86, 32], [62, 395, 70, 32]]],
       [4, 'bug', 'L', 'words', 1, 'NICK LEÓN lost his accent.', 'Same fix as screen 2.', '', [[62, 396, 68, 14]]],
-      [5, 'good', 'R', 'find', 0, '437 hand-picked sets. Worth its own spot on the Live screen!', '', '', [[326, 221, 86, 20]]],
     ] },
     { id: '05', title: 'Filter, shows', img: '05-filter-shows', alt: 'Filter sheet listing shows', marks: [
       [1, 'apple', 'L', 'tap', 2, "Targets measure 12 pt tall. Apple's minimum is 28.", 'Make SHOWS, ARTISTS, GENRES and LOCATIONS 44 pt tall.', 'accessibility', [[8, 192, 250, 24]]],
@@ -78,7 +73,6 @@ const SECTIONS = [
     ] },
     { id: '07', title: 'Filter, genres', img: '07-filter-genres', alt: 'Filter sheet listing genres with counts', marks: [
       [1, 'bug', 'R', 'data', 3, 'Says 429. Tap it and you get 443.', 'Count the sets the same way in the filter and in the results. On the website, all 30 genres we checked were off.', '', [[223, 267, 104, 28]], ['app', 'android', 'web']],
-      [3, 'good', 'R', 'find', 0, "Counts on every button: you know what's worth tapping.", '', '', [[300, 339, 90, 28]]],
     ] },
     { id: '08', title: 'Filter, locations', img: '08-filter-locations', alt: 'Filter sheet listing six locations', marks: [
       [1, 'idea', 'L', 'find', 2, '3,983 of 4,166 sets are from one place. The other five are the story: call it ON THE ROAD.', 'Turn the other five into a collection.', '', [[12, 267, 182, 28]]],
@@ -93,7 +87,6 @@ const SECTIONS = [
     { id: '13', title: 'Search', img: '13-search', alt: 'Empty search page with the keyboard open', marks: [
       [1, 'idea', 'R', 'find', 3, 'Blank on a first visit. Offer genres, shows and staff picks.', 'Recent searches do appear later. Apple suggests offering ideas before people type.', 'searching', [[40, 230, 340, 250, 'scribble']]],
       [2, 'idea', 'L', 'words', 1, 'SESSIONS here, episodes and shows elsewhere. Pick one word.', 'Use the same word on every screen.', '', [[136, 120, 156, 40]]],
-      [3, 'good', 'L', 'find', 0, 'Keyboard is up right away, with a real Search key.', '', '', [[316, 785, 98, 46]]],
     ] },
     { id: '14', title: 'Search results', img: '14-search-results', alt: 'Search results for Disco as a list', marks: [
       [1, 'apple', 'R', 'tap', 1, '28 pt, and 8 pt from the next button. Easy to hit the wrong one.', 'Give Clear 44 pt and more space.', 'accessibility', [[306, 124, 104, 36]]],
@@ -105,7 +98,6 @@ const SECTIONS = [
       [1, 'bug', 'R', 'look', 1, 'Text runs into the cut corner.', 'Stop the genres before the corner.', '', [[354, 252, 52, 18]]],
       [2, 'apple', 'R', 'con', 1, 'Same pale grey: 2.4 to 1.', 'Same darker grey as screen 3.', 'accessibility', [[212, 266, 120, 14]]],
       [3, 'idea', 'L', 'look', 1, 'Empty gap again. One set fills the screen.', 'Same fix as screen 3.', '', [[30, 285, 340, 80, 'scribble']]],
-      [4, 'good', 'L', 'look', 0, 'The guests are the show. Keep the photos big.', '', '', [[110, 440, 240, 190]]],
     ] },
   ] },
   { id: 'player', title: 'Episode and player', lead: 'The tracklist with times is the best thing in the app. Build the player around it: make jumping to a track obvious, and let people skip ahead.', boards: [
@@ -116,10 +108,8 @@ const SECTIONS = [
       [4, 'apple', 'R', 'con', 1, 'Artist names too pale: 2.4 to 1. Apple asks for 4.5.', 'Same darker grey as screen 3.', 'accessibility', [[70, 647, 90, 14], [70, 705, 36, 14]]],
       [5, 'idea', 'R', 'nav', 2, 'It is not clear if this shares the set or the live show in the bar.', 'Put a Share button for the set next to the heart.', '', [[380, 802, 40, 44]]],
       [6, 'idea', 'L', 'nav', 2, 'No tab is lit up on this page.', 'Keep the tab lit that you came from.', '', [[14, 858, 392, 42]]],
-      [7, 'good', 'L', 'play', 0, 'The whole picture is a Play button.', '', '', [[188, 204, 44, 44]]],
     ] },
     { id: '10', title: 'Episode, tracklist', img: '10-episode-tracklist', alt: 'Episode page scrolled down the tracklist', marks: [
-      [1, 'good', 'L', 'play', 0, 'A time for every track. This is gold.', '', '', [[6, 370, 50, 250]]],
       [2, 'idea', 'L', 'play', 3, 'Nothing says "tap to jump here". Make the time look like a button.', 'The tap already works on the iPad and Android, and the playing track lights up.', '', [[6, 605, 56, 18]]],
       [3, 'bug', 'R', 'words', 1, "It's ÂME. The accent is gone.", 'Same fix as screen 2.', '', [[68, 686, 36, 16]]],
       [4, 'idea', 'R', 'look', 2, 'The picture stays put and takes a third of the space for tracks.', 'Shrink it as you scroll.', '', [[60, 120, 300, 200]]],
@@ -148,7 +138,6 @@ const SECTIONS = [
       [2, 'apple', 'R', 'acct', 2, "Doesn't say what an account gives you. Apple asks you to.", 'Say it: keep your sets on every device.', 'managing-accounts', [[8, 686, 330, 34]]],
       [3, 'idea', 'L', 'words', 1, 'The tab says SAVED, this says SELECTION. Pick one word.', 'Use SAVED in both.', '', [[8, 644, 180, 34]]],
       [4, 'idea', 'R', 'nav', 2, "I tapped Saved, but I'm still on Index.", 'Open a Saved page and explain it there.', '', [[12, 166, 200, 74]]],
-      [5, 'good', 'R', 'tap', 0, '44 pt buttons, clear of the home bar. Do this everywhere!', '', '', [[12, 766, 396, 96]]],
     ] },
     { id: '12', title: 'Log in', img: '12-login-permission', alt: 'iOS question shown before login', marks: [
       [1, 'idea', 'L', 'words', 1, 'The app\'s internal name. Should be "The Lot Radio".', 'iOS shows "TheLotRadio" here.', '', [[78, 386, 114, 24]]],
@@ -178,8 +167,6 @@ const SECTIONS = [
       [1, 'bug', 'L', 'nav', 3, 'Turn the iPad sideways and the app is gone. Only the video is left.', 'Index, Search, Saved, the lineup and the tracks are out of reach until you turn it back, playing or paused. Open the app with the iPad already sideways, as in a stand or a keyboard case, and you never see them. Apple says people expect an app to stay familiar when they rotate it.', 'layout', [[348, 24, 668, 394]]],
       [2, 'idea', 'L', 'look', 3, 'Sideways is the best shape for this app: video on the left, lineup or tracks on the right.', 'There is room for both, so people can browse while they watch.', '', [[800, 40, 212, 350, 'hatch']]],
       [3, 'apple', 'L', 'play', 2, 'Nothing on this screen takes you back.', 'No close button, and swiping does nothing. Apple says to let people choose when to leave full screen. Add an X, and a full-screen button in the app.', 'going-full-screen', [[352, 28, 60, 52]]],
-      [4, 'good', 'L', 'play', 0, 'A great full-screen player. The controls fade away by themselves.', '', '', [[348, 398, 86, 30]]],
-      [5, 'good', 'L', 'nav', 0, 'Turn it back and you are on the same screen, with your search word still there.', '', '', [[4, 54, 90, 36]]],
     ] },
     { id: '30', title: 'Sideways, with something open', img: '30-ipad-open', alt: 'The filter lying on top of the video, and the keyboard lying on top of the video', crop: { w: 1020, h: 330, unit: 1020, top: 0 }, where: ['ipad'], marks: [
       [1, 'bug', 'L', 'find', 2, 'The filter stays open, on top of the video.', 'Tap Apply, and the results are hidden behind the video.', '', [[252, 297, 246, 18]]],
@@ -189,31 +176,25 @@ const SECTIONS = [
       [1, 'idea', 'L', 'look', 2, 'The phone list, stretched. About 6 sets on a whole iPad, mini or Pro.', 'More than half of every row is empty. Put the date and genres next to the title, or use two columns.', '', [[172, 100, 136, 326, 'hatch']]],
       [2, 'idea', 'L', 'look', 3, 'Grid view: one set fills the iPad.', 'There is room for two or three across.', '', [[349, 98, 322, 262]]],
       [3, 'idea', 'L', 'tap', 1, 'Text and buttons are the same size as on the phone.', 'Go up a step on the iPad.', '', [[3, 31, 94, 18]]],
-      [4, 'good', 'L', 'look', 0, 'Video, story and tracks on one page. Tap the picture for a seek bar and AirPlay.', '', '', [[692, 197, 326, 20]]],
     ] },
     { id: '32', title: 'In a window', img: '32-ipad-window', alt: 'The app in a window on an iPad Pro: the whole app, then only the video in a slightly wider window, and a close-up of the window buttons over the Back button', crop: { w: 1020, h: 400, unit: 1020, top: 0 }, where: ['ipad'], marks: [
       [1, 'apple', 'L', 'nav', 3, 'Make the window a touch wider and the app is gone.', 'At 800 by 807 points it is all there. At 829 by 807 only the video is left, between two black bars. Apple says not to change what an app can do based on the space it has.', 'layout', [[411, 84, 407, 232]]],
       [2, 'apple', 'L', 'nav', 2, 'The window buttons cover the Back button and the start of the title.', 'It reads "ORLD GALAXY". Apple asks to keep the two apart: move the bar over when the window buttons are there.', 'windows', [[836, 14, 84, 48]]],
-      [3, 'good', 'L', 'look', 0, 'A tall window shows the whole app, even with the iPad sideways.', '', '', [[4, 52, 112, 52]]],
     ] },
   ] },
   { id: 'android', title: 'Android', lead: 'It is the same app, with the same strengths. These are the things that are different.', boards: [
     { id: '25', title: 'Search', img: '25-android-search', alt: 'Three Android screens: a search for Disco, a blank white screen, and the message The Lot Radio keeps stopping', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'find', 3, 'Search, and the app goes blank.', 'Open the app, tap Search, type a word, press the search key: a white screen, or "The Lot Radio keeps stopping". It happened in all 12 tries. Only closing the app helps. The log says "Unable to find viewState for tag 424", from React Native.', '', [[284, 647, 40, 38], [375, 290, 270, 130, 'scribble'], [706, 308, 298, 138]]],
-      [2, 'good', 'L', 'find', 0, 'Remembers your searches, and finds Asphodèle without the accent.', '', '', [[6, 166, 167, 32]], ['ipad', 'android']],
     ] },
     { id: '26', title: 'A phone call', img: '26-android-call', alt: 'The Live screen during a phone call and after it, paused in both', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'play', 3, 'After a call, the radio stays silent.', 'Pausing when the phone rings is right. But it never starts again, not even after a missed call. Pick the live show up again when the call ends.', '', [[223, 8, 70, 24], [517, 627, 32, 34]]],
     ] },
     { id: '27', title: 'Playing a set', img: '27-android-set', alt: 'A set with the playing track lit up, a set where every track says 0:00, and the notification with skip buttons', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
-      [1, 'good', 'L', 'play', 0, 'Tap a track and it plays from there. The playing one lights up.', '', '', [[0, 555, 330, 34]], ['ipad', 'android']],
       [2, 'bug', 'L', 'data', 2, 'Every track says 0:00, so every tap starts the set over.', 'It is the set from screen 23. The website shows its wrong times as "-19:-56:-23", the apps as 0:00.', '', [[344, 284, 44, 290]], ['ipad', 'android']],
       [3, 'idea', 'L', 'play', 3, 'The notification has 10-second skip buttons. The app has none.', 'The hard part is done. Put the same two buttons next to Pause.', '', [[697, 125, 28, 28], [984, 125, 28, 28]]],
-      [4, 'good', 'L', 'play', 0, 'Tap the picture for Pause and a seek bar.', '', '', [[348, 220, 324, 34]], ['ipad', 'android']],
     ] },
     { id: '28', title: 'Filter and large text', img: '28-android-filter', alt: 'The filter before and after the first tap on Ambient, and the Index with large text', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'find', 2, 'The first tap on AMBIENT only closes the keyboard.', 'The second tap picks it. Let the first one count.', '', [[7, 220, 90, 28], [352, 220, 90, 28]], ['ipad', 'android']],
-      [2, 'good', 'L', 'look', 0, 'Set your phone to large text and the app follows. It all still fits.', '', '', [[740, 196, 278, 46]]],
     ] },
   ] },
   { id: 'web', title: 'Website', lead: 'It does more than the apps, and it does it well, on a computer, a tablet and a phone. These are the things to fix.', boards: [
@@ -221,31 +202,25 @@ const SECTIONS = [
       [1, 'bug', 'L', 'fast', 3, 'The small, muted picture streams full HD.', 'On every page, even the privacy policy. It takes about 38 MB at the start and 30 MB a minute after that, a lot for a phone plan. There is already a 480p version. Use that one for the small picture.', '', [[4, 471, 231, 125]]],
       [2, 'bug', 'L', 'fast', 2, 'Press Pause, and it keeps downloading.', 'About 30 MB a minute, as before. Stop loading when someone pauses.', '', [[243, 537, 62, 60]]],
       [4, 'idea', 'L', 'words', 1, 'A purple 1. On a wider screen it says THE LOT LIVE.', 'LIVE fits here too.', '', [[312, 537, 60, 60]]],
-      [5, 'good', 'L', 'play', 0, 'The sound never stops while you look around the site.', '', '', [[2, 34, 290, 22]]],
     ] },
     { id: '34', title: 'Opening it on a slow phone', img: '34-web-slow', alt: 'The home page on a slow phone connection: empty after 5, 10 and 15 seconds, and there after 20', crop: { w: 1020, h: 560, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'fast', 3, 'Fifteen seconds of nothing.', 'The page waits for 42 pictures first. 35 of them are the small previews on the Staff Picks cards, far below. Without those it takes 7 seconds, and the Index takes 4. Load them when someone scrolls there.', '', [[4, 36, 748, 520, 'scribble']]],
     ] },
     { id: '35', title: 'The yellow banner', img: '35-web-banner', alt: 'The Events page with the yellow banner, where the pictures cover PAST EVENTS, and without the banner, where they do not', crop: { w: 1020, h: 308, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'look', 2, 'With the banner on, the pictures cover PAST EVENTS.', 'The title moves down for the banner, the pictures do not. It happens on a computer, a tablet and a phone. SHOWS and PLAYLISTS are cut off the same way. Close the banner and all three are fine.', '', [[2, 204, 118, 20]]],
-      [2, 'good', 'L', 'look', 0, 'You can pause the banner or close it. It stands still for people who ask for less motion.', '', '', [[300, 1, 196, 20]]],
     ] },
     { id: '36', title: 'Calendar', img: '36-web-calendar', alt: 'After midnight, the calendar says today is December 28 and the home page says December 29. Below, the lineup for Saturday', crop: { w: 1020, h: 630, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'data', 2, 'Half past midnight, and TODAY is still yesterday.', 'The home page has it right. The calendar is a stored copy from before midnight. Work out the date when the page opens. This might be due to the holiday schedule.', '', [[4, 102, 498, 64], [886, 24, 134, 38]]],
       [2, 'idea', 'L', 'words', 3, 'These are New York times, and the page does not say so.', 'A listener in Paris or Tokyo sees the same 10AM. Write NEW YORK TIME, or show their own time next to it.', '', [[2, 418, 80, 206]]],
-      [3, 'good', 'L', 'find', 0, 'A whole week ahead, with the genres.', '', '', [[4, 322, 500, 66]]],
     ] },
     { id: '37', title: 'A set', img: '37-web-set', alt: 'A set page with the live stream in the bar, the Share box with Share at 0:03, and a close-up of the genres', crop: { w: 1020, h: 388, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'nav', 3, 'Share sends the live stream, not this set.', 'Open a set from a link and the live stream is still in the bar, so Share passes on thelotradio.com. It only works once the set is playing. Put a Share button next to the heart of the set.', '', [[618, 10, 28, 28]]],
       [2, 'idea', 'L', 'play', 2, 'Reload the page, and what you were playing is gone.', 'You are back on the live stream, muted. Remember the set and the minute.', '', [[50, 14, 260, 20]]],
       [3, 'bug', 'L', 'words', 1, 'The genres run together.', 'Add a space after each comma. The Index already has it.', '', [[136, 332, 542, 34]]],
-      [4, 'good', 'L', 'play', 0, 'Share from this minute. This is great!', '', '', [[825, 52, 194, 113]]],
-      [5, 'good', 'L', 'con', 0, 'The grey names are easy to read here: 6.2 to 1. In the apps they are 2.4 to 1.', '', '', [[372, 62, 60, 14]]],
     ] },
     { id: '38', title: 'A link in a message', img: '38-web-share', alt: 'The preview pictures of a shared set and a shared artist', crop: { w: 1020, h: 348, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'idea', 'L', 'nav', 3, 'The link opens the website, even if you have the app.', 'Apple and Google look for a small file on thelotradio.com that lets the app open its links. Both addresses return a normal web page today.', '', [[4, 4, 654, 340]]],
       [2, 'idea', 'L', 'find', 2, 'No page has a description, and there is no sitemap.', 'Search engines use both. The text under THE SESSION is a good description for a set.', '', [[676, 4, 340, 340]]],
-      [3, 'good', 'L', 'look', 0, 'Photo, name, date and genres. You want to tap it.', '', '', [[11, 265, 640, 72]]],
     ] },
     { id: '39', title: 'About', img: '39-web-about', alt: 'How to tune in: website, iOS app, Apple TV app, Apple Music, Sonos, Discord', crop: { w: 1020, h: 362, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'words', 2, 'The Android app is missing.', 'Add the link to Google Play.', '', [[455, 212, 110, 28]]],
@@ -254,13 +229,10 @@ const SECTIONS = [
     { id: '40', title: 'Search', img: '40-web-search', alt: 'Search results for Khadija', crop: { w: 1020, h: 480, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'idea', 'L', 'find', 2, 'The dates are in no clear order, and you cannot sort them.', 'In the Index one click on a column does it. Do the same here.', '', [[504, 224, 62, 246]]],
       [2, 'idea', 'L', 'find', 2, 'Nothing shows up while you type.', 'Results only come after Enter. Show the first few right away.', '', [[850, 1, 62, 24]]],
-      [3, 'good', 'L', 'find', 0, 'It forgives your spelling. "juan mclean" and "kornel kovacs" both work.', '', '', [[248, 78, 524, 60]]],
     ] },
     { id: '41', title: 'Index', img: '41-web-index', alt: 'The Index sorted by name on a computer, and the Index on a tablet', crop: { w: 1020, h: 468, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'data', 2, 'Sort by name, and 30 sets jump the queue.', 'Their names start with a space. Roulette Intermedium has two, so it comes first. Trimming names in the CMS fixes this as well.', '', [[36, 240, 300, 96]]],
       [2, 'idea', 'L', 'look', 2, 'A tablet gets the phone list: 5 sets on a screen.', 'More than half of it is empty. The one-line rows from the computer would fit.', '', [[858, 83, 150, 340, 'hatch']]],
-      [3, 'good', 'L', 'find', 0, 'Go back from a set, and you are in the same spot with your filter still on.', '', '', [[8, 84, 316, 112]]],
-      [4, 'good', 'L', 'nav', 0, 'All of it works from the keyboard, and you always see where you are.', '', '', [[310, 24, 340, 22]]],
     ] },
     { id: '42', title: 'What the apps could borrow', img: '42-web-borrow', alt: 'Four website pages on a phone: the calendar, an artist, a track and the list of artists', crop: { w: 1020, h: 528, unit: 1020, top: 0 }, where: ['app', 'ipad', 'android'], marks: [
       [1, 'idea', 'L', 'find', 3, 'A week of shows. The apps only have today.', 'People tune in for a show. Let them see when it is on.', '', [[4, 64, 240, 300]]],
