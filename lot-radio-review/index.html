@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Lot Radio app review</title>
+<title>Lot Radio review</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="The Lot Radio's website and its iPhone, iPad and Android apps, screen by screen: what to fix and ideas, drawn on the screenshots. Filter by importance, place, kind and topic.">
-<meta property="og:title" content="Lot Radio app review">
-<meta property="og:description" content="The website and the iPhone, iPad and Android apps, screen by screen: what to fix and ideas. Filter by importance, place, kind and topic.">
+<meta name="description" content="The Lot Radio's website and its iPhone, iPad and Android apps, screen by screen: what to fix and suggestions, drawn on the screenshots. Filter by importance, place, kind and topic.">
+<meta property="og:title" content="Lot Radio review">
+<meta property="og:description" content="The website and the iPhone, iPad and Android apps, screen by screen: what to fix and suggestions. Filter by importance, place, kind and topic.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Caveat+Brush&display=swap">
 <style>
@@ -39,14 +39,20 @@ main{color:var(--chalk);--on:#a49bff}
 .lead{margin:12px 0 0;max-width:62ch;color:var(--soft);font-size:17px}
 #first{background:#5145cd}
 #first ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));column-gap:36px}
+#key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:30px clamp(16px,3.2vw,39px) 0;font-size:18px}#key[hidden]{display:none}#key span{display:flex;align-items:center;gap:9px}#key i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--c)}
+[data-vo]{padding:0;text-align:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+#vo{width:min(460px,calc(100vw - 32px));padding:26px 26px 22px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:17px}
+#vo::backdrop{background:#000b}#vo h2{font-size:32px}#vo p{margin:14px 0 0}
+#vo div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}#vo a{font-weight:600;padding:10px 0}
+#vo button{min-height:44px;padding:0 20px;border-radius:3px;background:var(--on);color:var(--onink);font-weight:600}
 #first li{border-top:1.5px solid #ffffff70}
 #first a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:13px 0 15px;text-decoration:none}
 #first a:hover strong{text-decoration:underline}
 #first strong{font-size:18px;line-height:1.3;font-weight:600}
 #first span{grid-column:1;color:#e9e7ff}
 #first em{grid-area:1/2;font-style:normal;font-size:15px;padding-top:3px}
-.board{padding-top:clamp(30px,4vw,48px);scroll-margin-top:0}
-.board h3{font-size:26px;margin-bottom:18px}
+.board{padding-top:clamp(44px,5.5vw,72px);scroll-margin-top:0}
+.board h3{font-size:clamp(30px,3.6vw,42px);margin-bottom:22px}
 .play{position:relative}
 .shot{position:relative;width:300px;margin:0 auto;background:#000}
 .shot img{display:block;width:100%;height:auto;border-radius:4px;outline:2px solid #44444a}
@@ -91,7 +97,7 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
 }
 </style></head><body>
 <header class="side" id="filters">
- <h1>Lot Radio app review</h1>
+ <h1>Lot Radio review</h1>
  <p>An independent review of the website and the iPhone, iPad and Android apps, version 2.1.0, on December 28 and 29, 2026. Not made by The Lot Radio.</p>
  <fieldset><legend>How picky?</legend><div class="chips" id="level"></div></fieldset>
  <fieldset><legend>Where <small>tap to hide</small></legend><div class="chips" id="where"></div></fieldset>
@@ -100,37 +106,44 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
  <div class="tally"><div aria-live="polite"><span id="count"></span></div><div><button id="reset">Show everything</button><button id="back" hidden></button><button id="copy" hidden>Copy my hidden list</button></div></div>
 </header>
 <main>
- <section class="band" id="first"><h2>Start with these</h2><p class="lead" style="color:#e9e7ff">Most of them don't change the design. The sizes are estimates, made without seeing the code.</p><ol></ol></section>
+ <section class="band" id="first"><h2>Start with these</h2><p class="lead" style="color:#e9e7ff">Most of them don't change the design.</p><ol></ol></section>
+ <p class="key" id="key"><span class="k-bug"><i></i>Red: a bug, or something Apple advises against</span><span class="k-idea"><i></i>Yellow: a suggestion</span></p>
  <div id="boards"></div>
  <div id="none" hidden><h2>Nothing matches</h2><button id="none-reset">Show everything</button></div>
  <section class="band" id="how">
   <div><h2>How this was checked</h2><ul>
    <li>The app notes come from one iPhone Air, an iPad mini, an 11-inch iPad Pro, and the Google Play version on Google's Android 16 emulator, all signed out. A note names every place where it was seen. When the iPhone is one of them, the sizes and the picture are the iPhone's.</li>
    <li>The website was checked signed out, in Chrome, at the size of a computer, a tablet and a phone. The slow phone is the one Google's Lighthouse uses: 1.6 megabits a second and a slower chip.</li>
-   <li data-t="data">The data bugs come from the website's full list of sets, shows and artists, more than 4,000 sets. We opened each page shown here to confirm it.</li>
+   <li data-w="data">The CMS bugs come from the website's full list of sets, shows and artists, more than 4,000 sets. We opened each page shown here to confirm it.</li>
    <li>Sizes come from the list of elements the app gives to iOS. Taps just outside a button may still count.</li>
    <li data-t="con">Contrast was measured from the pixels in the screenshots.</li>
-   <li data-t="vo">VoiceOver notes come from the same list of elements, not from listening.</li>
+   <li data-t="vo"><button type="button" data-vo aria-haspopup="dialog">VoiceOver</button> notes come from the same list of elements, not from listening.</li>
    <li>Apple's advice comes from its <a href="https://developer.apple.com/design/human-interface-guidelines/">Human Interface Guidelines</a>. It is guidance, not a rule for getting into the App Store.</li>
-   <li>"Our idea" means it does not go against Apple's advice. It is what we would try next.</li></ul></div>
+   <li>A suggestion is something we would try next. What is there now does not go against Apple's advice.</li></ul></div>
  </section>
 </main>
+<dialog id="vo" aria-labelledby="vo-title"><h2 id="vo-title">What is VoiceOver?</h2>
+ <p>VoiceOver is the screen reader built into every iPhone and iPad. It reads the screen out loud for people who are blind or have low vision.</p>
+ <p>They move from button to button, and VoiceOver says the name of each one. When a button has no name, they can't tell what it does.</p>
+ <p>TalkBack does the same on Android.</p>
+ <div><a href="https://www.apple.com/accessibility/vision/" target="_blank" rel="noopener">Learn more from Apple</a><button type="button" id="vo-close">Close</button></div></dialog>
 <button class="jump" id="jump">Filters</button>
 <script src="issues.js"></script>
 <script>
 {
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Our ideas'},ONE={bug:'Bug',apple:"Apple's advice",idea:'Our idea'};
+const vo=s=>s.replace(/VoiceOver|TalkBack/g,w=>`<button type="button" data-vo aria-haspopup="dialog">${w}</button>`);
+const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Suggestions'},ONE={bug:'Bug',apple:"Apple's advice",idea:'Suggestion'};
 const LEVELS={3:'Big ones',2:'Worth doing',1:'Nit-picks too'};
 const COLOR={bug:'#ff6464',apple:'#ff6464',idea:'#ffd60a'},DARK='#121213';
 const boards=SECTIONS.flatMap(s=>s.boards),byId=Object.fromEntries(boards.map(b=>[b.id,b]));
-const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:where||b.where||['app',...(ALSO_IPAD.includes(b.id+'.'+n)?['ipad']:[]),...(ALSO_ANDROID.includes(b.id+'.'+n)?['android']:[])],id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
+const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:DATA.includes(b.id+'.'+n)?['data']:(where||b.where||['app',...(ALSO_IPAD.includes(b.id+'.'+n)?['ipad']:[]),...(ALSO_ANDROID.includes(b.id+'.'+n)?['android']:[])]),seen:(where||b.where||['app',...(ALSO_IPAD.includes(b.id+'.'+n)?['ipad']:[]),...(ALSO_ANDROID.includes(b.id+'.'+n)?['android']:[])]),id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
 
 // ---- filters, remembered in this browser
-const KEY='lot-review-filters-5',OLD=['lot-review-filters-4','lot-review-filters-3','lot-review-filters-2','lot-review-filters'],fresh=()=>({level:2,where:Object.keys(PLACES),kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
+const KEY='lot-review-filters-6',OLD=['lot-review-filters-5','lot-review-filters-4','lot-review-filters-3','lot-review-filters-2','lot-review-filters'],fresh=()=>({level:2,where:Object.keys(PLACES),kinds:Object.keys(KINDS),topics:Object.keys(TOPICS),hide:[]});
 let F=fresh();
-try{let o=JSON.parse(localStorage.getItem(KEY));if(!o){const v=OLD.findIndex(k=>localStorage.getItem(k));if(v>=0){o=JSON.parse(localStorage.getItem(OLD[v]));if(v)o.where=Object.keys(PLACES);if(v===3)o.topics.push('data');o.topics.push('fast')}}if(o)F={level:+o.level||2,where:o.where.filter(w=>PLACES[w]),kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
+try{let o=JSON.parse(localStorage.getItem(KEY));if(!o){const v=OLD.findIndex(k=>localStorage.getItem(k));if(v>=0){o=JSON.parse(localStorage.getItem(OLD[v]));if(v)o.where=Object.keys(PLACES);else o.where.push('data');if(v)o.topics.push('fast')}}if(o)F={level:+o.level||2,where:o.where.filter(w=>PLACES[w]),kinds:o.kinds.filter(k=>KINDS[k]),topics:o.topics.filter(t=>TOPICS[t]),hide:o.hide.filter(i=>marks.some(m=>m.id===i))}}catch{}
 const kindOk=m=>F.kinds.includes(m.kind),topicOk=m=>F.topics.includes(m.topic),levelOk=m=>m.level>=F.level,whereOk=m=>m.where.some(w=>F.where.includes(w)),kept=m=>!F.hide.includes(m.id)&&whereOk(m);
 const shown=m=>kindOk(m)&&topicOk(m)&&levelOk(m)&&kept(m);
 const flip=(a,xs)=>{const all=xs.every(x=>a.includes(x));return all?a.filter(x=>!xs.includes(x)):[...new Set([...a,...xs])]};
@@ -141,7 +154,7 @@ $('#level').innerHTML=[3,2,1].map(l=>chip(l,LEVELS[l])).join('');
 $('#where').innerHTML=Object.keys(PLACES).map(w=>chip(w,PLACES[w]+'<i></i>')).join('');
 $('#kind').innerHTML=Object.keys(KINDS).map(k=>chip(k,KINDS[k]+'<i></i>')).join('');
 $('#topic').innerHTML=chip('a11y','All accessibility<i></i>')+Object.keys(TOPICS).map(t=>chip(t,TOPICS[t]+'<i></i>')).join('');
-$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?.w||840}" height="${b.crop?.h||1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${esc(m.note)}</span></p>${m.fix?`<p class="fix">${esc(m.fix)}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${TOPICS[m.topic]}</span><span>${m.where.map(w=>PLACES[w].replace(' app','')).join(' + ')}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
+$('#boards').innerHTML=SECTIONS.map(s=>`<section class="band" id="${s.id}"><h2>${s.title}</h2><p class="lead">${esc(s.lead)}</p>${s.boards.map(b=>`<article class="board" id="s${b.id}"><h3>${b.id==='00'?'':+b.id+'. '}${esc(b.title)}</h3><div class="play${b.crop?' wide':''}"><div class="shot"><img src="img/${b.img}.jpg" width="${b.crop?.w||840}" height="${b.crop?.h||1824}" alt="${esc(b.alt)}" loading="lazy"></div><ol class="notes">${b.marks.map(m=>`<li class="${m.side} k-${m.kind}" data-id="${m.id}"><span class="n" aria-hidden="true">${m.n}</span><p class="say"><span>${vo(esc(m.note))}</span></p>${m.fix?`<p class="fix">${vo(esc(m.fix))}</p>`:''}<p class="tag">${m.kind==='apple'&&m.page?`<a href="${HIG+m.page}">Apple's advice</a>`:`<span>${ONE[m.kind]}</span>`}<span>${vo(TOPICS[m.topic])}</span><span>${m.where[0]==='data'?'CMS, seen on ':''}${m.seen.map(w=>PLACES[w].replace(' app','')).join(' + ')}</span>${m.kind==='idea'&&m.page?`<a href="${HIG+m.page}">Apple's page</a>`:''}<button type="button" data-hide="${m.id}" aria-label="Hide note ${m.key}">Hide</button></p></li>`).join('')}</ol><svg aria-hidden="true"></svg></div></article>`).join('')}</section>`).join('');
 
 // ---- marker strokes: seeded, so each one keeps its wobble
 const rng=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(a=0,b=1)=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return a+(h>>>0)/4294967296*(b-a)}};
@@ -200,11 +213,12 @@ function draw(){
   for(const e of $$('.notes li'))e.hidden=!vis.has(e.dataset.id);
   for(const b of boards)$('#s'+b.id).hidden=!b.marks.some(m=>vis.has(m.id));
   for(const s of SECTIONS)$('#'+s.id).hidden=!s.boards.some(b=>b.marks.some(m=>vis.has(m.id)));
-  const first=FIRST.map(f=>[f,f[3].find(r=>vis.has(r))]).filter(x=>x[1]);
+  const first=FIRST.map(f=>[f,f[2].find(r=>vis.has(r))]).filter(x=>x[1]);
   $('#first').hidden=!first.length;
-  $('#first ol').innerHTML=first.map(([[t,why,size],r])=>`<li><a href="#s${r.split('.')[0]}"><strong>${esc(t)}</strong><span>${esc(why)}</span><em>${size}</em></a></li>`).join('');
-  $('#none').hidden=vis.size>0;
+  $('#first ol').innerHTML=first.map(([[t,why],r])=>`<li><a href="#s${r.split('.')[0]}"><strong>${esc(t)}</strong><span>${esc(why)}</span></a></li>`).join('');
+  $('#none').hidden=vis.size>0;$('#key').hidden=!vis.size;
   for(const e of $$('#how [data-t]'))e.hidden=!F.topics.includes(e.dataset.t);
+  for(const e of $$('#how [data-w]'))e.hidden=!F.where.includes(e.dataset.w);
   // chips: each number is what that chip adds with the other filters as they are
   for(const e of $$('#level button'))e.setAttribute('aria-pressed',+e.dataset.v===F.level);
   for(const e of $$('#where button')){const w=e.dataset.v;e.setAttribute('aria-pressed',F.where.includes(w));$('i',e).textContent=marks.filter(m=>m.where.includes(w)&&kindOk(m)&&topicOk(m)&&levelOk(m)&&!F.hide.includes(m.id)).length}
@@ -222,6 +236,9 @@ $('#where').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({
 $('#kind').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({kinds:flip(F.kinds,[v])})};
 $('#topic').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v)set({topics:flip(F.topics,v==='a11y'?ACCESSIBILITY:[v])})};
 $('#boards').onclick=e=>{const id=e.target.closest('[data-hide]')?.dataset.hide;if(id)set({hide:[...F.hide,id]})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-vo]'))$('#vo').showModal()});
+$('#vo-close').onclick=()=>$('#vo').close();
+$('#vo').onclick=e=>{if(e.target===e.currentTarget){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('#reset').onclick=$('#none-reset').onclick=()=>set({...fresh(),level:1});
 $('#back').onclick=()=>set({hide:[]});
 $('#copy').onclick=async e=>{const t='Hide these notes: '+marks.filter(m=>F.hide.includes(m.id)).map(m=>m.key).join(', ');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch{e.target.textContent=t}};
