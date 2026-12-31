@@ -125,7 +125,7 @@ const SECTIONS = [
       [5, 'idea', 'R', 'play', 1, 'No visible full-screen or AirPlay button.', 'Put both buttons on the picture.', 'playing-video', [[330, 290, 80, 44]]],
     ] },
     { id: '19', title: 'Paused', img: '19-episode-paused', alt: 'Episode page with the set paused', marks: [
-      [1, 'bug', 'R', 'play', 2, "Apple's text scanner pops up over your video. One setting turns it off.", 'Turn off allowsVideoFrameAnalysis on the video view.', '', [[375, 299, 40, 40]]],
+      [1, 'bug', 'R', 'play', 1, "Apple's text scanner pops up over your video. One setting turns it off.", 'Turn off allowsVideoFrameAnalysis on the video view.', '', [[375, 299, 40, 40]]],
       [2, 'idea', 'L', 'play', 2, 'The big Play button is gone. Only the tiny one at the bottom is left.', 'Show the big one whenever the set is paused.', '', [[180, 196, 60, 60, 'dash'], [0, 802, 40, 44]]],
     ] },
   ] },
@@ -247,7 +247,6 @@ const FIRST = [
   ['Stop cutting the accents off names', 'Sazón, León, Pérez and Âme are shown misspelled.', ['02.3']],
   ['Make the pale grey text darker', 'It measures 2.4 to 1. Apple asks for 4.5 to 1.', ['03.1']],
   ['Let the filter find every artist, and count right', 'It only knows 100 names, and Ambient says 429 but gives 443.', ['24.1', '07.1']],
-  ['Turn off the text scanner on paused video', 'An Apple button covers the picture.', ['19.1']],
   ['Show more than one set at a time on the iPad', 'Its list and grid are the phone ones, stretched.', ['31.2', '31.1']],
   ['Fill the empty Search screen', 'It is blank until you type. Offer genres, shows and staff picks.', ['13.1']],
   ['Let links open in the app', 'People who have the app still land on the website.', ['38.1']],
