@@ -81,7 +81,7 @@ const SECTIONS = [
       [5, 'idea', 'R', 'tap', 1, 'The search box is only 28 pt tall.', "That is Apple's minimum. 44 pt is easier to hit.", 'accessibility', [[225, 230, 182, 28]]],
     ] },
     { id: '07', title: 'Filter, genres', img: '07-filter-genres', alt: 'Filter sheet listing genres with counts', marks: [
-      [1, 'bug', 'R', 'find', 2, 'Says 429. Tap it and you get 443.', 'The two numbers should match. On the website, all 30 genres we checked were off.', '', [[223, 267, 104, 28]], ['app', 'android', 'web']],
+      [1, 'bug', 'R', 'find', 2, 'Says 429. Tap it and you get 443.', 'The two numbers should match. On the website, all 30 genres I checked were off.', '', [[223, 267, 104, 28]], ['app', 'android', 'web']],
     ] },
     { id: '08', title: 'Filter, locations', img: '08-filter-locations', alt: 'Filter sheet listing six locations', marks: [
       [1, 'idea', 'L', 'find', 2, '3,983 of 4,166 sets are from one place. The other five are the story: call it ON THE ROAD.', 'Turn the other five into a collection.', '', [[12, 267, 182, 28]]],
