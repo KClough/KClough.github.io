@@ -23,7 +23,7 @@ const HIG = 'https://developer.apple.com/design/human-interface-guidelines/';
 const SECTIONS = [
   { id: 'every', title: 'On every screen', lead: 'The bottom bars are on almost every screen, so each fix here improves the whole app.', boards: [
     { id: '00', title: 'The bottom bars', img: '00-every-screen', alt: 'Close-up of the mini player and the tab bar', crop: { w: 1260, h: 501, unit: 420, top: 745 }, marks: [
-      [1, 'apple', 'L', 'tap', 3, 'Bottom 34 pt belongs to the home bar. The icons sit half in it.', "Move the buttons above that zone. Let only the background reach the edge.", 'layout', [[0, 878, 420, 34, 'hatch']]],
+      [1, 'apple', 'L', 'tap', 2, 'Bottom 34 pt belongs to the home bar. The icons sit half in it.', "Move the buttons above that zone. Let only the background reach the edge.", 'layout', [[0, 878, 420, 34, 'hatch']]],
       [3, 'apple', 'R', 'con', 2, 'Grey icons: 2.9 to 1. Even the loosest standard asks for 3.', 'Use a darker grey.', 'accessibility', [[347, 860, 40, 38]]],
       [4, 'bug', 'L', 'vo', 2, 'VoiceOver counts 5 tabs. There are 4.', 'Take the hidden fifth tab out of the count.', '', [[32, 860, 40, 38]]],
       [5, 'apple', 'L', 'vo', 2, 'Pause and Share have no name for VoiceOver.', 'Name them. Pause is the main button in a radio app. TalkBack on Android gets no name either.', 'voiceover', [[163, 804, 38, 40], [383, 804, 34, 40]]],
@@ -39,7 +39,7 @@ const SECTIONS = [
   ] },
   { id: 'browse', title: 'Browse, filter and search', lead: 'The archive holds more than 4,000 sets, and fewer than four fit on a screen.', boards: [
     { id: '02', title: 'Index, list', img: '02-index-list', alt: 'Index as a list of sets', marks: [
-      [1, 'apple', 'L', 'tap', 3, "Only 24 pt tall. Apple's minimum is 28, its default 44.", 'Make the touch areas of Filter and Staff Choice 44 pt tall. The look can stay.', 'accessibility', [[8, 110, 202, 32]]],
+      [1, 'apple', 'L', 'tap', 2, "Only 24 pt tall. Apple's minimum is 28, its default 44.", 'Make the touch areas of Filter and Staff Choice 44 pt tall. The look can stay.', 'accessibility', [[8, 110, 202, 32]]],
       [2, 'idea', 'R', 'tap', 1, "32 pt: over Apple's minimum, under its default. And 0 pt apart.", 'Use one switch button, or two of 44 pt.', 'accessibility', [[344, 108, 66, 36]]],
       [3, 'bug', 'R', 'words', 2, "It's SAZÓN. The accent is cut off.", 'Give capital letters more line height. The same thing happens to León, Pérez and Âme.', '', [[62, 392, 46, 20]]],
       [4, 'idea', 'L', 'look', 2, "Same place on nearly every row. Only show it when it's somewhere else.", '3,983 of 4,166 sets were played at The Lot Radio, NYC.', '', [[8, 334, 136, 16], [8, 467, 136, 16], [8, 600, 136, 16]]],
@@ -47,10 +47,10 @@ const SECTIONS = [
       [6, 'idea', 'R', 'look', 2, 'Fewer than 4 sets fit on a screen. The list has 4,166.', 'Each row is 133 pt tall. Put the date and genres on one line.', '', [[404, 520, 12, 130, 'bracket']]],
     ] },
     { id: '03', title: 'Index, grid', img: '03-index-grid', alt: 'Index as large cards with photos', marks: [
-      [1, 'apple', 'R', 'con', 3, 'Too pale: 2.4 to 1. Apple asks for 4.5 to 1.', 'Pick one darker grey and use it on every screen.', 'accessibility', [[210, 277, 126, 16]]],
+      [1, 'apple', 'R', 'con', 2, 'Too pale: 2.4 to 1. Apple asks for 4.5 to 1.', 'Pick one darker grey and use it on every screen.', 'accessibility', [[210, 277, 126, 16]]],
       [2, 'idea', 'L', 'look', 2, 'Empty gap on every card.', 'Close the 90 pt of empty space above PLAY.', '', [[30, 310, 330, 76, 'scribble']]],
       [3, 'idea', 'R', 'look', 2, 'The icon promises a grid. You get one card per row.', 'Show two cards per row.', '', [[376, 110, 32, 32]]],
-      [4, 'apple', 'R', 'tap', 3, "24 x 24 pt heart. Below Apple's 28 pt minimum.", 'The heart can look the same. Make the invisible area around it that reacts to a tap bigger: 44 x 44 pt, on every screen.', 'accessibility', [[370, 400, 28, 28]]],
+      [4, 'apple', 'R', 'tap', 2, "24 x 24 pt heart. Below Apple's 28 pt minimum.", 'The heart can look the same. Make the invisible area around it that reacts to a tap bigger: 44 x 44 pt, on every screen.', 'accessibility', [[370, 400, 28, 28]]],
     ] },
     { id: '04', title: 'Index, Staff Choice', img: '04-index-staff-choice', alt: 'Index with Staff Choice turned on', marks: [
       [1, 'apple', 'L', 'vo', 2, 'On or off, VoiceOver gets the same words. No "selected".', 'Mark the button as selected when it is on.', 'voiceover', [[88, 112, 122, 28]]],
@@ -72,7 +72,7 @@ const SECTIONS = [
       [5, 'idea', 'R', 'tap', 1, 'The search box is only 28 pt tall.', "That is Apple's minimum. 44 pt is easier to hit.", 'accessibility', [[225, 230, 182, 28]]],
     ] },
     { id: '07', title: 'Filter, genres', img: '07-filter-genres', alt: 'Filter sheet listing genres with counts', marks: [
-      [1, 'bug', 'R', 'find', 3, 'Says 429. Tap it and you get 443.', 'The two numbers should match. On the website, all 30 genres we checked were off.', '', [[223, 267, 104, 28]], ['app', 'android', 'web']],
+      [1, 'bug', 'R', 'find', 2, 'Says 429. Tap it and you get 443.', 'The two numbers should match. On the website, all 30 genres we checked were off.', '', [[223, 267, 104, 28]], ['app', 'android', 'web']],
     ] },
     { id: '08', title: 'Filter, locations', img: '08-filter-locations', alt: 'Filter sheet listing six locations', marks: [
       [1, 'idea', 'L', 'find', 2, '3,983 of 4,166 sets are from one place. The other five are the story: call it ON THE ROAD.', 'Turn the other five into a collection.', '', [[12, 267, 182, 28]]],
@@ -85,7 +85,7 @@ const SECTIONS = [
       [3, 'idea', 'R', 'find', 1, 'Nothing marks why these match. Highlight AMBIENT.', 'Highlight the matching genre in each row.', '', [[36, 353, 62, 18], [256, 486, 52, 18], [8, 619, 54, 18]]],
     ] },
     { id: '13', title: 'Search', img: '13-search', alt: 'Empty search page with the keyboard open', marks: [
-      [1, 'idea', 'R', 'find', 3, 'Blank on a first visit. Offer genres, shows and staff picks.', 'Recent searches do appear later. Apple suggests offering ideas before people type.', 'searching', [[40, 230, 340, 250, 'scribble']]],
+      [1, 'idea', 'R', 'find', 2, 'Blank on a first visit. Offer genres, shows and staff picks.', 'Recent searches do appear later. Apple suggests offering ideas before people type.', 'searching', [[40, 230, 340, 250, 'scribble']]],
       [2, 'idea', 'L', 'words', 1, 'SESSIONS here, episodes and shows elsewhere. Pick one word.', 'Use the same word on every screen.', '', [[136, 120, 156, 40]]],
     ] },
     { id: '14', title: 'Search results', img: '14-search-results', alt: 'Search results for Disco as a list', marks: [
@@ -125,7 +125,7 @@ const SECTIONS = [
       [5, 'idea', 'R', 'play', 1, 'No visible full-screen or AirPlay button.', 'Put both buttons on the picture.', 'playing-video', [[330, 290, 80, 44]]],
     ] },
     { id: '19', title: 'Paused', img: '19-episode-paused', alt: 'Episode page with the set paused', marks: [
-      [1, 'bug', 'R', 'play', 3, "Apple's text scanner pops up over your video. One setting turns it off.", 'Turn off allowsVideoFrameAnalysis on the video view.', '', [[375, 299, 40, 40]]],
+      [1, 'bug', 'R', 'play', 2, "Apple's text scanner pops up over your video. One setting turns it off.", 'Turn off allowsVideoFrameAnalysis on the video view.', '', [[375, 299, 40, 40]]],
       [2, 'idea', 'L', 'play', 2, 'The big Play button is gone. Only the tiny one at the bottom is left.', 'Show the big one whenever the set is paused.', '', [[180, 196, 60, 60, 'dash'], [0, 802, 40, 44]]],
     ] },
   ] },
@@ -151,7 +151,7 @@ const SECTIONS = [
   { id: 'ipad', title: 'iPad', lead: 'It fills the screen, and held upright it works well. Sideways is where it goes wrong.', boards: [
     { id: '29', title: 'Turned sideways', img: '29-ipad-sideways', alt: 'The Index on an upright iPad, and the same iPad turned sideways, showing only the video', crop: { w: 1020, h: 503, unit: 1020, top: 0 }, where: ['ipad'], marks: [
       [1, 'bug', 'L', 'nav', 3, 'Turn the iPad sideways and the app is gone. Only the video is left.', 'Index, Search, Saved, the lineup and the tracks are out of reach until you turn it back, playing or paused. Open the app with the iPad already sideways, as in a stand or a keyboard case, and you never see them. Apple says people expect an app to stay familiar when they rotate it.', 'layout', [[348, 24, 668, 394]]],
-      [2, 'idea', 'L', 'look', 3, 'Sideways is the best shape for this app: video on the left, lineup or tracks on the right.', 'There is room for both, so people can browse while they watch.', '', [[800, 40, 212, 350, 'hatch']]],
+      [2, 'idea', 'L', 'look', 2, 'Sideways is the best shape for this app: video on the left, lineup or tracks on the right.', 'There is room for both, so people can browse while they watch.', '', [[800, 40, 212, 350, 'hatch']]],
       [3, 'apple', 'L', 'play', 2, 'Nothing on this screen takes you back.', 'No close button, and swiping does nothing. Apple says to let people choose when to leave full screen. Add an X, and a full-screen button in the app.', 'going-full-screen', [[352, 28, 60, 52]]],
     ] },
     { id: '30', title: 'Sideways, with something open', img: '30-ipad-open', alt: 'The filter lying on top of the video, and the keyboard lying on top of the video', crop: { w: 1020, h: 330, unit: 1020, top: 0 }, where: ['ipad'], marks: [
@@ -160,7 +160,7 @@ const SECTIONS = [
     ] },
     { id: '31', title: 'Upright', img: '31-ipad-upright', alt: 'Three iPad screens: the Index as a list, as a grid, and a set', crop: { w: 1020, h: 503, unit: 1020, top: 0 }, where: ['ipad'], marks: [
       [1, 'idea', 'L', 'look', 2, 'The phone list, stretched. About 6 sets on a whole iPad, mini or Pro.', 'More than half of every row is empty. Put the date and genres next to the title, or use two columns.', '', [[172, 100, 136, 326, 'hatch']]],
-      [2, 'idea', 'L', 'look', 3, 'Grid view: one set fills the iPad.', 'There is room for two or three across.', '', [[349, 98, 322, 262]]],
+      [2, 'idea', 'L', 'look', 2, 'Grid view: one set fills the iPad.', 'There is room for two or three across.', '', [[349, 98, 322, 262]]],
       [3, 'idea', 'L', 'tap', 1, 'Text and buttons are the same size as on the phone.', 'Go up a step on the iPad.', '', [[3, 31, 94, 18]]],
     ] },
     { id: '32', title: 'In a window', img: '32-ipad-window', alt: 'The app in a window on an iPad Pro: the whole app, then only the video in a slightly wider window, and a close-up of the window buttons over the Back button', crop: { w: 1020, h: 400, unit: 1020, top: 0 }, where: ['ipad'], marks: [
@@ -177,7 +177,7 @@ const SECTIONS = [
     ] },
     { id: '27', title: 'Playing a set', img: '27-android-set', alt: 'A set with the playing track lit up, a set where every track says 0:00, and the notification with skip buttons', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [2, 'bug', 'L', 'play', 1, 'Every track says 0:00, so every tap starts the set over.', 'Rare: all the times are wrong in 4 of more than 4,000 sets. Fix the times in Contentful.', '', [[344, 284, 44, 290]], ['ipad', 'android']],
-      [3, 'idea', 'L', 'play', 3, 'The notification has 10-second skip buttons. The app has none.', 'The hard part is done. Put the same two buttons next to Pause.', '', [[697, 125, 28, 28], [984, 125, 28, 28]]],
+      [3, 'idea', 'L', 'play', 2, 'The notification has 10-second skip buttons. The app has none.', 'The hard part is done. Put the same two buttons next to Pause.', '', [[697, 125, 28, 28], [984, 125, 28, 28]]],
     ] },
     { id: '28', title: 'Filter and large text', img: '28-android-filter', alt: 'The filter before and after the first tap on Ambient, and the Index with large text', crop: { w: 1020, h: 733, unit: 1020, top: 0 }, where: ['android'], marks: [
       [1, 'bug', 'L', 'find', 2, 'The first tap on AMBIENT only closes the keyboard.', 'The second tap picks it. Let the first one count.', '', [[7, 220, 90, 28], [352, 220, 90, 28]], ['ipad', 'android']],
@@ -205,7 +205,7 @@ const SECTIONS = [
       [3, 'bug', 'L', 'words', 1, 'The genres run together.', 'Add a space after each comma. The Index already has it.', '', [[136, 332, 542, 34]]],
     ] },
     { id: '38', title: 'A link in a message', img: '38-web-share', alt: 'The preview pictures of a shared set and a shared artist', crop: { w: 1020, h: 348, unit: 1020, top: 0 }, where: ['web'], marks: [
-      [1, 'idea', 'L', 'nav', 3, 'The link opens the website, even if you have the app.', 'Apple and Google look for a small file on thelotradio.com that lets the app open its links. Both addresses return a normal web page today.', '', [[4, 4, 654, 340]]],
+      [1, 'idea', 'L', 'nav', 2, 'The link opens the website, even if you have the app.', 'Apple and Google look for a small file on thelotradio.com that lets the app open its links. Both addresses return a normal web page today.', '', [[4, 4, 654, 340]]],
       [2, 'idea', 'L', 'find', 2, 'No page has a description, and there is no sitemap.', 'Search engines use both. The text under THE SESSION is a good description for a set.', '', [[676, 4, 340, 340]]],
     ] },
     { id: '39', title: 'About', img: '39-web-about', alt: 'How to tune in: website, iOS app, Apple TV app, Apple Music, Sonos, Discord', crop: { w: 1020, h: 362, unit: 1020, top: 0 }, where: ['web'], marks: [
