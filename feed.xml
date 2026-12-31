@@ -574,9 +574,10 @@
     <updated>2026-12-19T00:00:00Z</updated>
     <id>https://kclough.github.io/wipeout-3-rg-ds-plus/</id>
     <content type="html">&lt;p&gt;Ship3out rebuilds WipEout 3: Special Edition for modern systems, with a Classic renderer and a sharper Remastered one. I wanted Remastered on the RG DS Plus at the screen&#39;s full 1024×768. We tried rendering at 768×576, and I ruled it out. The GPU work had to get cheaper instead.&lt;/p&gt;
-&lt;p&gt;Remastered needs Vulkan, so the game ships with its own build of Mesa&#39;s driver for the handheld&#39;s Mali GPU.&lt;/p&gt;
-&lt;h2&gt;Finding the time&lt;/h2&gt;
-&lt;p&gt;We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below leaves the picture identical, pixel for pixel.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Updated for version 0.2.0:&lt;/strong&gt; races now run at 30 fps. The first version averaged 27.5.&lt;/p&gt;
+&lt;h2&gt;The first version&lt;/h2&gt;
+&lt;p&gt;Remastered needed Vulkan at the time, so the game shipped with its own build of Mesa&#39;s driver for the handheld&#39;s Mali GPU.&lt;/p&gt;
+&lt;p&gt;We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below left the picture identical, pixel for pixel.&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -599,14 +600,48 @@
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Measured over whole demo laps with the game&#39;s frame log, races average 27.5 fps against the 30 fps limit. Most of the time the picture keeps up; about one frame in four is late, and the close-up trackside camera drops furthest, to between 23 and 28.&lt;/p&gt;
-&lt;p&gt;Later we looked for more. On this GPU the track takes 8 to 13 ms of a frame, the 3D models 5 to 7, the see-through effects 4 to 6, and the sky and the HUD about 3 each. Two more ideas, letting the models skip their own depth writes and drawing see-through faces only once, saved nothing measurable, so they were dropped.&lt;/p&gt;
+&lt;p&gt;That still wasn&#39;t enough. Over whole demo laps, about one frame in four was late. The corkscrew on Mega Mall, which I measured later, ran at only 20.8 fps.&lt;/p&gt;
+&lt;h2&gt;Getting to 30&lt;/h2&gt;
+&lt;p&gt;Then hueponik added an OpenGL ES 2.0 version of the Remastered renderer to ship3out. It runs on the graphics driver BananaOS already has, so the extra Vulkan driver is gone and the download is half the size.&lt;/p&gt;
+&lt;p&gt;It was also faster on this handheld, at the same resolution:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Measured at 1024×768, with a 30 fps limit&lt;/th&gt;
+&lt;th&gt;Vulkan&lt;/th&gt;
+&lt;th&gt;OpenGL ES 2.0&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Demo laps, average&lt;/td&gt;
+&lt;td&gt;27.5 fps&lt;/td&gt;
+&lt;td&gt;29.9 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Mega Mall&#39;s corkscrew&lt;/td&gt;
+&lt;td&gt;20.8 fps&lt;/td&gt;
+&lt;td&gt;30.0 fps&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I moved the port over to it, along with the music screen. An overnight test then raced all 16 tracks on autopilot in Vector, the slowest speed class, with 12 ships. Every track averaged 30.0 fps.&lt;/p&gt;
+&lt;p&gt;A few hitches are left:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The first picture of each race takes 0.12 to 0.2 seconds.&lt;/li&gt;
+&lt;li&gt;The last second at the finish drops to about 28 fps on Sampa Run and 27 on Gare d&#39;Europa.&lt;/li&gt;
+&lt;li&gt;Each race had between one and eight late pictures. The longest took 64 ms, about twice as long as it should.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2&gt;The music on the bottom screen&lt;/h2&gt;
-&lt;p&gt;The bottom screen now shows the music, laid out like the 3DS version: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-3-rgds-music.jpg&quot; alt=&quot;The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen during a race.&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;The page is drawn only when something on it changes, and frame rates were the same with it on and off. I checked the taps with a script; it hasn&#39;t been tried by hand yet.&lt;/p&gt;
-&lt;h2&gt;Rumble&lt;/h2&gt;
-&lt;p&gt;The original game&#39;s vibration setting can&#39;t be reached from ship3out&#39;s new menus, so rumble couldn&#39;t be turned off. We added an on/off setting for each player and sent it upstream, and hueponik has merged it into ship3out.&lt;/p&gt;
+&lt;p&gt;The bottom screen shows the music, laid out like the &lt;a href=&quot;https://kclough.github.io/wipeout-3-3ds/&quot;&gt;3DS version&lt;/a&gt;: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&quot;https://kclough.github.io/img/wipeout-3-rgds-music.jpg&quot; alt=&quot;The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;The bottom screen during a race, in the first version. The greys are slightly different now.&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;h2&gt;Sent back to ship3out&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Rumble.&lt;/strong&gt; The original game&#39;s vibration setting can&#39;t be reached from ship3out&#39;s new menus, so rumble couldn&#39;t be turned off. We added an on/off setting for each player, and hueponik has merged it.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Saving replays.&lt;/strong&gt; Saving a replay always failed on this handheld&#39;s exFAT card, because the game used a file operation exFAT doesn&#39;t have. The fix is in 0.2.0, and I&#39;ve sent it upstream too.&lt;/p&gt;
+&lt;h2&gt;What&#39;s been tested&lt;/h2&gt;
+&lt;p&gt;The speeds above come from unattended tests on the handheld. The autopilot finished 13 of the 16 races. On P-Mar Project, Manor Top and Phenitia Park it got stuck in the second lap, after driving nearly all of the track. The game didn&#39;t crash in any of them. The test also saved a replay and played it back.&lt;/p&gt;
+&lt;p&gt;I haven&#39;t measured the faster speed classes or two-player races, or played the game from start to finish. I checked the music screen&#39;s taps with a script, not yet by hand.&lt;/p&gt;
+&lt;p&gt;You need your own disc image of the European Special Edition. The download contains no game data, and its notes cover installing it.&lt;/p&gt;
 </content>
   </entry>
   <entry>

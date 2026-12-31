@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WipEout 3 at native resolution on the RG DS Plus | Kevin Clough</title>
-<meta name="description" content="The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.">
+<meta name="description" content="The Remastered renderer at the full 1024×768 and 30 fps on a small handheld, with the music on the bottom screen.">
 <meta property="og:title" content="WipEout 3 at native resolution on the RG DS Plus">
-<meta property="og:description" content="The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.">
+<meta property="og:description" content="The Remastered renderer at the full 1024×768 and 30 fps on a small handheld, with the music on the bottom screen.">
 <meta property="og:image" content="https://kclough.github.io/img/wipeout-3-rgds-music.jpg">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,19 +29,20 @@
   <header class="title">
     <p><time datetime="2026-12-19">December 19, 2026</time> <a href="/platform/linux-handhelds/">Linux handhelds</a></p>
     <h1>WipEout 3 at native resolution on the RG DS Plus</h1>
-    <p class="lede">The Remastered renderer at the full 1024×768 on a small handheld, close to 30 fps, with the music on the bottom screen.</p>
+    <p class="lede">The Remastered renderer at the full 1024×768 and 30 fps on a small handheld, with the music on the bottom screen.</p>
   </header>
   <dl class="facts">
-    <div><dt>State</dt><dd>Available in my fork, rumble setting merged</dd></div>
-    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus</dd></div>
+    <div><dt>State</dt><dd>Work in progress, ready-made download</dd></div>
+    <div><dt>Tested on</dt><dd>Anbernic RG DS Plus with BananaOS</dd></div>
     <div><dt>Original project</dt><dd><a href="https://codeberg.org/hueponik/ship3out">ship3out by hueponik</a></dd></div>
-    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ship3out/tree/rgds">Source, rgds branch</a><a href="https://codeberg.org/hueponik/ship3out/pulls/4">Rumble, pull request 4</a></dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/KClough/ship3out/releases/tag/rgds-v0.2.0">Download, rgds-v0.2.0</a><a href="https://github.com/KClough/ship3out/tree/rgds">Source, rgds branch</a><a href="https://codeberg.org/hueponik/ship3out/pulls/8">Replay fix, pull request 8</a></dd></div>
   </dl>
   <div class="prose">
 <p>Ship3out rebuilds WipEout 3: Special Edition for modern systems, with a Classic renderer and a sharper Remastered one. I wanted Remastered on the RG DS Plus at the screen's full 1024×768. We tried rendering at 768×576, and I ruled it out. The GPU work had to get cheaper instead.</p>
-<p>Remastered needs Vulkan, so the game ships with its own build of Mesa's driver for the handheld's Mali GPU.</p>
-<h2>Finding the time</h2>
-<p>We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below leaves the picture identical, pixel for pixel.</p>
+<p><strong>Updated for version 0.2.0:</strong> races now run at 30 fps. The first version averaged 27.5.</p>
+<h2>The first version</h2>
+<p>Remastered needed Vulkan at the time, so the game shipped with its own build of Mesa's driver for the handheld's Mali GPU.</p>
+<p>We froze the game on its slowest frame and switched off parts of the drawing one by one. Each fix below left the picture identical, pixel for pixel.</p>
 <table>
 <thead>
 <tr>
@@ -64,14 +65,48 @@
 </tr>
 </tbody>
 </table>
-<p>Measured over whole demo laps with the game's frame log, races average 27.5 fps against the 30 fps limit. Most of the time the picture keeps up; about one frame in four is late, and the close-up trackside camera drops furthest, to between 23 and 28.</p>
-<p>Later we looked for more. On this GPU the track takes 8 to 13 ms of a frame, the 3D models 5 to 7, the see-through effects 4 to 6, and the sky and the HUD about 3 each. Two more ideas, letting the models skip their own depth writes and drawing see-through faces only once, saved nothing measurable, so they were dropped.</p>
+<p>That still wasn't enough. Over whole demo laps, about one frame in four was late. The corkscrew on Mega Mall, which I measured later, ran at only 20.8 fps.</p>
+<h2>Getting to 30</h2>
+<p>Then hueponik added an OpenGL ES 2.0 version of the Remastered renderer to ship3out. It runs on the graphics driver BananaOS already has, so the extra Vulkan driver is gone and the download is half the size.</p>
+<p>It was also faster on this handheld, at the same resolution:</p>
+<table>
+<thead>
+<tr>
+<th>Measured at 1024×768, with a 30 fps limit</th>
+<th>Vulkan</th>
+<th>OpenGL ES 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demo laps, average</td>
+<td>27.5 fps</td>
+<td>29.9 fps</td>
+</tr>
+<tr>
+<td>Mega Mall's corkscrew</td>
+<td>20.8 fps</td>
+<td>30.0 fps</td>
+</tr>
+</tbody>
+</table>
+<p>I moved the port over to it, along with the music screen. An overnight test then raced all 16 tracks on autopilot in Vector, the slowest speed class, with 12 ships. Every track averaged 30.0 fps.</p>
+<p>A few hitches are left:</p>
+<ul>
+<li>The first picture of each race takes 0.12 to 0.2 seconds.</li>
+<li>The last second at the finish drops to about 28 fps on Sampa Run and 27 on Gare d'Europa.</li>
+<li>Each race had between one and eight late pictures. The longest took 64 ms, about twice as long as it should.</li>
+</ul>
 <h2>The music on the bottom screen</h2>
-<p>The bottom screen now shows the music, laid out like the 3DS version: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.</p>
-<figure><img src="/img/wipeout-3-rgds-music.jpg" alt="The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons" loading="lazy"><figcaption>The bottom screen during a race.</figcaption></figure>
-<p>The page is drawn only when something on it changes, and frame rates were the same with it on and off. I checked the taps with a script; it hasn't been tried by hand yet.</p>
-<h2>Rumble</h2>
-<p>The original game's vibration setting can't be reached from ship3out's new menus, so rumble couldn't be turned off. We added an on/off setting for each player and sent it upstream, and hueponik has merged it into ship3out.</p>
+<p>The bottom screen shows the music, laid out like the <a href="/wipeout-3-3ds/">3DS version</a>: the track, the time, the song and the artist, and PREV, RANDOM and NEXT to tap. Tapping RANDOM switches it to REPEAT. A pick lasts one race, and otherwise every race starts on a random song. The pop-ups that named the song at the start of a race are gone.</p>
+<figure><img src="/img/wipeout-3-rgds-music.jpg" alt="The music page: track 10 of 13, Pirhana by Sasha, with PREV, RANDOM and NEXT buttons" loading="lazy"><figcaption>The bottom screen during a race, in the first version. The greys are slightly different now.</figcaption></figure>
+<h2>Sent back to ship3out</h2>
+<p><strong>Rumble.</strong> The original game's vibration setting can't be reached from ship3out's new menus, so rumble couldn't be turned off. We added an on/off setting for each player, and hueponik has merged it.</p>
+<p><strong>Saving replays.</strong> Saving a replay always failed on this handheld's exFAT card, because the game used a file operation exFAT doesn't have. The fix is in 0.2.0, and I've sent it upstream too.</p>
+<h2>What's been tested</h2>
+<p>The speeds above come from unattended tests on the handheld. The autopilot finished 13 of the 16 races. On P-Mar Project, Manor Top and Phenitia Park it got stuck in the second lap, after driving nearly all of the track. The game didn't crash in any of them. The test also saved a replay and played it back.</p>
+<p>I haven't measured the faster speed classes or two-player races, or played the game from start to finish. I checked the music screen's taps with a script, not yet by hand.</p>
+<p>You need your own disc image of the European Special Edition. The download contains no game data, and its notes cover installing it.</p>
 
   </div>
 </article>
