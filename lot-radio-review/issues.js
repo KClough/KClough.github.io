@@ -190,7 +190,7 @@ const SECTIONS = [
       [4, 'idea', 'L', 'words', 1, 'A purple 1. On a wider screen it says THE LOT LIVE.', 'LIVE fits here too.', '', [[312, 537, 60, 60]]],
     ] },
     { id: '34', title: 'Opening it on a slow phone', img: '34-web-slow', alt: 'The home page on a slow phone connection: empty after 5, 10 and 15 seconds, and there after 20', crop: { w: 1020, h: 560, unit: 1020, top: 0 }, where: ['web'], marks: [
-      [1, 'bug', 'L', 'fast', 3, 'Fifteen seconds of nothing.', 'The page waits for 42 pictures first. 35 of them are the small previews on the Staff Picks cards, far below. Without those it takes 7 seconds, and the Index takes 4. Load them when someone scrolls there.', '', [[4, 36, 748, 520, 'scribble']]],
+      [1, 'bug', 'L', 'fast', 3, 'Fifteen seconds of nothing. Show a loader until the page is ready.', 'This is a slow phone connection. The website does not have to get smaller or faster: people just need to see that it is coming. Loading the pictures far down the page later would help too.', '', [[4, 36, 748, 520, 'scribble']]],
     ] },
     { id: '35', title: 'The yellow banner', img: '35-web-banner', alt: 'The Events page with the yellow banner, where the pictures cover PAST EVENTS, and without the banner, where they do not', crop: { w: 1020, h: 308, unit: 1020, top: 0 }, where: ['web'], marks: [
       [1, 'bug', 'L', 'look', 2, 'With the banner on, the pictures cover PAST EVENTS.', 'The title moves down for the banner, the pictures do not. It happens on a computer, a tablet and a phone. SHOWS and PLAYLISTS are cut off the same way. Close the banner and all three are fine.', '', [[2, 204, 118, 20]]],
@@ -234,7 +234,7 @@ const FIRST = [
   ['Fix the search crash on Android', 'Search right after opening the app, and the screen goes blank.', ['25.1']],
   ['Make the app work with the iPad sideways', 'Today it shows the video and nothing else, even when you open it that way or in a wide window.', ['29.1', '29.2', '32.1']],
   ['Stop sending full HD to the small, muted picture', 'Every page of the website does it: 30 MB a minute, even while paused.', ['33.1', '33.2']],
-  ['Show the home page before its small pictures', 'On a slow phone connection it stays empty for 15 seconds.', ['34.1']],
+  ['Show a loader while the home page opens', 'On a slow phone connection it stays empty for 15 seconds.', ['34.1']],
   ['Start the radio again after a phone call', 'On Android it stays silent until you press Play.', ['26.1']],
   ['Lift the tab bar out of the home bar zone', 'It is on every screen, and swiping home starts in the same place.', ['00.1']],
   ['Add skip buttons and next track', 'Some sets run nearly two hours. The Android notification already has skip buttons.', ['18.3', '27.3']],
