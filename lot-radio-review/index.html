@@ -122,7 +122,7 @@ svg text{font:22px "Caveat Brush","Marker Felt",cursive;text-anchor:middle}
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const KINDS={bug:'Bugs',apple:"Apple's advice",idea:'Our ideas'},ONE={bug:'Bug',apple:"Apple's advice",idea:'Our idea'};
-const LEVELS={3:'Big ones',2:'Skip nit-picks',1:'Everything'};
+const LEVELS={3:'Big ones',2:'Worth doing',1:'Nit-picks too'};
 const COLOR={bug:'#ff6464',apple:'#ff6464',idea:'#ffd60a'},DARK='#121213';
 const boards=SECTIONS.flatMap(s=>s.boards),byId=Object.fromEntries(boards.map(b=>[b.id,b]));
 const marks=boards.flatMap(b=>b.marks=b.marks.map(([n,kind,side,topic,level,note,fix,page,at,where])=>({where:where||b.where||['app',...(ALSO_IPAD.includes(b.id+'.'+n)?['ipad']:[]),...(ALSO_ANDROID.includes(b.id+'.'+n)?['android']:[])],id:b.id+'.'+n,key:+b.id+'.'+n,n,kind,side,topic,level,note,fix,page,at})));
