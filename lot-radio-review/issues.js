@@ -26,7 +26,7 @@ const SECTIONS = [
       [1, 'apple', 'L', 'tap', 3, 'Bottom 34 pt belongs to the home bar. The icons sit half in it.', "Move the buttons above that zone. Let only the background reach the edge.", 'layout', [[0, 878, 420, 34, 'hatch']]],
       [3, 'apple', 'R', 'con', 2, 'Grey icons: 2.9 to 1. Even the loosest standard asks for 3.', 'Use a darker grey.', 'accessibility', [[347, 860, 40, 38]]],
       [4, 'bug', 'L', 'vo', 2, 'VoiceOver counts 5 tabs. There are 4.', 'Take the hidden fifth tab out of the count.', '', [[32, 860, 40, 38]]],
-      [5, 'apple', 'L', 'vo', 3, 'Pause and Share have no name for VoiceOver.', 'Name them. Pause is the main button in a radio app. TalkBack on Android gets no name either.', 'voiceover', [[163, 804, 38, 40], [383, 804, 34, 40]]],
+      [5, 'apple', 'L', 'vo', 2, 'Pause and Share have no name for VoiceOver.', 'Name them. Pause is the main button in a radio app. TalkBack on Android gets no name either.', 'voiceover', [[163, 804, 38, 40], [383, 804, 34, 40]]],
       [6, 'idea', 'R', 'play', 2, 'When you are already live, LIVE should look like a label, not a button.', 'Keep the button for when it says BACK TO LIVE.', '', [[272, 814, 38, 20]]],
     ] },
   ] },
